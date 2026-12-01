@@ -45,8 +45,7 @@
     {
       "version": "1.0.9-2",
       "changes": [
-        "修复插件设置页加载及更新检查异常，恢复线路选择。",
-        "新增 SpringBoard 故障保护开关，并显示已安装的基座版本。"
+        "新增 SpringBoard 故障保护开关与基座版本显示。"
       ]
     },
     {
@@ -134,8 +133,7 @@
         {
           "version": "1.0.9-2",
           "changes": [
-            "Fix issues loading tweak settings and checking for updates, and restore route selection.",
-            "Add a SpringBoard crash-protection toggle and display the installed base version."
+            "Add a SpringBoard crash-protection toggle and base version display."
           ]
         },
         {
