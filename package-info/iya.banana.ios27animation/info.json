@@ -31,7 +31,8 @@
     "iOS 15–18 手势插件唤起通知中心后支持桌面图标收回动画",
     "新增锁屏数字密码键盘展开动画，跟随「解锁」动画设置。",
     "应用内菜单、桌面快捷菜单和底部操作表开合动画，可分别选择配置",
-    "可选通知中心下拉透明背景与松手后的桌面图标发散动画"
+    "可选通知中心下拉透明背景与松手后的桌面图标发散动画",
+    "App 打开与最小化可分别选择“神奇效果”，沿用各自时长倍率"
   ],
   "compatibility": [
     "iOS15–18",
@@ -45,10 +46,19 @@
     "换机前请在原设备选择“反激活当前设备”，联网完成后即可释放名额。原设备不可用时，请保留激活码和恢复码并联系管理员。",
     "设置中可复制QQ群号及Banana源地址，并打开Discord社区：https://discord.gg/vzWgenGeX6",
     "升级后请重新载入桌面，并关闭后重新打开系统“设置”。首次使用请保持联网；原有授权无需重新激活，如出现时间校验提示，请点击“立即续签”。 如使用Choicy，请允许本插件向SpringBoard注入，否则无法读取授权状态。",
-    "菜单动画可按类别分别设置；“启用下拉动画”默认关闭，可在通知中心动画设置中开启。"
+    "菜单动画可按类别分别设置；“启用下拉动画”默认关闭，可在通知中心动画设置中开启。",
+    "在 App 打开动画或 App 关闭动画中选择“神奇效果”即可启用；两个方向可独立选择，原有动画选项保留。"
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "1.0.15",
+      "changes": [
+        "新增“神奇效果”，打开与最小化 App 可分别选择。",
+        "完善神奇效果的窗口边缘、图标比例、角标与 Dock 收尾衔接。",
+        "神奇效果的打开与最小化分别跟随各自动画时长倍率。"
+      ]
+    },
     {
       "version": "1.0.14-1",
       "changes": [
@@ -230,7 +240,8 @@
         "Home Screen icon animation after dismissing Notification Center opened by gesture tweaks on iOS 15–18",
         "Adds an entrance animation for the Lock Screen passcode keypad that follows the Unlock animation setting.",
         "Opening and closing animations for in-app menus, Home Screen quick actions, and action sheets, with independent configuration",
-        "Optional transparent Notification Center pull-down with a quick Home Screen icon spread after release"
+        "Optional transparent Notification Center pull-down with a quick Home Screen icon spread after release",
+        "Independent Magic Lamp options for app opening and minimizing, using their respective duration multipliers"
       ],
       "compatibility": [
         "iOS15–18",
@@ -244,9 +255,18 @@
         "Before switching devices, choose “Deactivate This Device” on the old device and complete the operation online to release its slot. If the old device is unavailable, keep your activation and recovery codes and contact the administrator.",
         "Settings includes the QQ group, Banana repository, and Discord community: https://discord.gg/vzWgenGeX6",
         "After updating, respring, then fully close and reopen the system Settings app. Stay online for the first use. Existing licenses do not need reactivation; if a time-check message appears, tap “Renew Now”. If you use Choicy, allow this tweak to load in SpringBoard so license status can be read.",
-        "Configure menu animations separately by category. The optional pull-down animation is off by default and can be enabled in Notification Center animation settings."
+        "Configure menu animations separately by category. The optional pull-down animation is off by default and can be enabled in Notification Center animation settings.",
+        "Choose Magic Lamp in App Opening Animation or App Closing Animation. Each direction can be configured independently, and existing animation choices remain available."
       ],
       "changelog": [
+        {
+          "version": "1.0.15",
+          "changes": [
+            "Adds Magic Lamp as a separate choice for opening and minimizing apps.",
+            "Refines window edges, icon proportions, badges, and Dock handoff for Magic Lamp.",
+            "Magic Lamp opening and minimizing use their respective duration multipliers."
+          ]
+        },
         {
           "version": "1.0.14-1",
           "changes": [
