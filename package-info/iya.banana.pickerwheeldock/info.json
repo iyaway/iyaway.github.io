@@ -2,15 +2,16 @@
   "package": "iya.banana.pickerwheeldock",
   "name": "KineticDock",
   "web_name": "灵动程序坞",
-  "tagline": "叠放、放大、滚筒与转盘，让 iPhone 程序坞动起来。",
+  "tagline": "经典玻璃托架、叠放、放大、滚筒与转盘，让 iPhone 程序坞动起来。",
   "developer": "Banana",
   "tint": "#7B55EB",
   "description": [
-    "灵动程序坞为 iPhone Dock 提供叠放、放大、滚筒和转盘四种模式。滚筒只显示当前一段图标，两端逐渐缩小；转盘按可用宽度展开圆弧，图标随盘移动与倾斜。快速滑动后惯性减速并自动吸附，轻点图标即可打开应用。",
+    "灵动程序坞为 iPhone Dock 提供经典玻璃托架、叠放、放大、滚筒和转盘五种模式。经典托架自带台面和图标倒影，可选轻点弹跳两次后打开应用。叠放、滚筒和转盘支持快速滑动、惯性减速与自动吸附；放大支持滑动选择与松手打开。",
     "可通过独立应用列表选择与排序最多 24 个应用；列表为空时跟随原生 Dock。关闭插件可恢复原生界面。"
   ],
   "features": [
-    "Duo 主屏幕侧栏，可放在左侧或右侧，支持全部四种动效，可调长度，并可独立显示星环、搜索和状态栏",
+    "Duo 主屏幕侧栏，可放在左侧或右侧，支持全部五种模式，可调长度，并可独立显示星环、搜索和状态栏",
+    "独立经典玻璃托架，自带台面与随动倒影；轻点双弹跳可在设置关闭",
     "设置滑块可拖动，也可点击数值直接输入",
     "叠放：前后层次、惯性减速、自动吸附与旋转位置保存",
     "放大模式：中心最大、两侧递减；空间不足自动缩小避让，支持松手打开与移出取消",
@@ -29,10 +30,11 @@
     "RootHide",
     "普通 Dock / 已开启的浮动 Dock"
   ],
-  "notice": "Duo 用于 iPhone 竖屏主屏幕，可直接搭配普通 Dock。部分 iOS 16 设备在返回桌面时仍可能出现图标短暂跳位。iOS 18 和 iOS 26 为实验兼容，浮动 Dock 由其他插件开启。",
+  "notice": "Duo 用于 iPhone 竖屏主屏幕，可直接搭配普通 Dock。部分 iOS 16 设备在返回桌面时仍可能出现图标短暂跳位。iOS 18 和 iOS 26 为实验兼容，浮动 Dock 由其他插件开启。经典托架资源与倒影遮罩改编自 Zane Kleinberg 的 OldOS（CC BY 4.0）。",
   "usage": [
     "安装后进入“设置 → 灵动程序坞”，开启总开关。",
-    "选择“叠放”“放大”“滚筒”或“转盘”模式，按需调整外观与交互选项。",
+    "在“Dock 模式”选择经典玻璃托架、叠放、放大、滚筒或转盘。",
+    "经典托盘自动隐藏系统 Dock 背景，显示自己的台面和倒影；“经典托盘弹跳”默认开启，关闭后轻点立即打开。",
     "在“Dock 布局”选择 Duo 左侧或右侧，并按需调整栏长度、星环、搜索和状态栏。",
     "在“外观”中开启“隐藏 Dock 背景”；长按图标使用系统菜单，可从菜单进入“编辑主屏幕”。",
     "在“应用列表”中选择和排序应用；清空列表即可跟随原生 Dock。",
@@ -41,6 +43,14 @@
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "0.1.8",
+      "changes": [
+        "新增独立“经典玻璃托架”模式，自带台面和随动倒影，自动隐藏系统 Dock 背景。",
+        "经典托盘支持轻点弹跳两次后打开应用，可在设置关闭弹跳并立即打开。",
+        "修复部分设备解锁后 Duo 桌面保持四列、需滑动才恢复的问题。"
+      ]
+    },
     {
       "version": "0.1.7-2",
       "changes": [
@@ -118,13 +128,14 @@
   "locales": {
     "en": {
       "name": "KineticDock",
-      "tagline": "Stack, Magnification, Drum, and Turntable for your iPhone Dock.",
+      "tagline": "Classic Glass Shelf, Stack, Magnification, Drum, and Turntable for your iPhone Dock.",
       "description": [
-        "KineticDock adds four iPhone Dock modes: Stack, Magnification, Drum, and Turntable. Drum scrolls a single visible strip with smaller icons toward the edges. Turntable adapts its arc to the available width, with icons moving and tilting together. Flick to coast and snap into place, or tap an icon to open.",
+        "KineticDock adds five iPhone Dock modes: Classic Glass Shelf, Stack, Magnification, Drum, and Turntable. Classic Shelf has its own platform and icon reflections, with optional two-bounce launch feedback. Stack, Drum, and Turntable support flick inertia and snapping; Magnification supports slide selection and release-to-open.",
         "Choose and reorder up to 24 apps in a separate list, or leave it empty to follow the native Dock. Turning KineticDock off restores the native interface."
       ],
       "features": [
-        "Duo Home Screen Dock on either side, with all four effects, adjustable length, and independent controls for the status ring, Search, and status bar",
+        "Duo Home Screen Dock on either side, with all five modes, adjustable length, and independent controls for the status ring, Search, and status bar",
+        "A standalone Classic Glass Shelf with moving icon reflections and optional two-bounce launch feedback",
         "Drag Settings sliders or tap their values to enter a number",
         "Stack with depth, inertia, snapping, and saved rotation",
         "Magnification with graduated icon sizes, adaptive spacing, optional release-to-open, and move-away cancellation",
@@ -143,10 +154,11 @@
         "RootHide",
         "Standard Dock / externally enabled Floating Dock"
       ],
-      "notice": "Duo works on the iPhone Home Screen in portrait with the standard Dock. Some iOS 16 devices may still show a brief icon jump when returning to the Home Screen. iOS 18 and iOS 26 support is experimental. A separate tweak can enable the optional Floating Dock.",
+      "notice": "Duo works on the iPhone Home Screen in portrait with the standard Dock. Some iOS 16 devices may still show a brief icon jump when returning to the Home Screen. iOS 18 and iOS 26 support is experimental. A separate tweak can enable the optional Floating Dock. Classic shelf artwork and reflection mask adapted from OldOS by Zane Kleinberg (CC BY 4.0).",
       "usage": [
         "Open Settings → KineticDock after installation and turn on the main switch.",
-        "Choose Stack, Magnification, Drum, or Turntable, then adjust appearance and interaction options.",
+        "Under Dock Mode, choose Classic Glass Shelf, Stack, Magnification, Drum, or Turntable.",
+        "Classic Shelf automatically hides the system Dock background and displays its own shelf and reflections. Classic Shelf Bounce is enabled by default; disable it to open apps immediately.",
         "Under Dock Layout, choose Duo Left or Duo Right, then adjust Dock length and the status ring, Search, and status bar options.",
         "Enable Hide Dock Background under Appearance. Long-press an icon for system quick actions and choose Edit Home Screen for native editing.",
         "Select and reorder apps under Applications; leave the list empty to follow the native Dock.",
@@ -154,6 +166,14 @@
         "RootHide users on an older version should upgrade directly to this release before uninstalling; do not uninstall the older version first."
       ],
       "changelog": [
+        {
+          "version": "0.1.8",
+          "changes": [
+            "Added a standalone Classic Glass Shelf mode with its own platform and moving icon reflections, automatically hiding the system Dock background.",
+            "Classic Shelf can bounce icons twice before opening an app. Disable Classic Shelf Bounce in Settings to open immediately.",
+            "Fixed an issue where Duo could keep the four-column Home Screen layout after unlocking until the next swipe."
+          ]
+        },
         {
           "version": "0.1.7-2",
           "changes": [
