@@ -1,15 +1,16 @@
 {
   "package": "com.banana.ipadkeyboard",
   "name": "FlickBar",
-  "tagline": "保留 iPhone 原生键盘，加入底部快捷工具栏与按键下滑输入。",
+  "tagline": "保留 iPhone 原生键盘，加入快捷工具栏与按键下滑输入。",
   "developer": "Banana",
   "tint": "#1485F5",
   "description": [
-    "FlickBar 为 iPhone 系统键盘加入底部编辑快捷工具栏，提供撤销、重做、剪切、复制和粘贴。",
-    "下滑带提示的按键即可输入对应数字或符号；支持英文 QWERTY、简体拼音全键盘及九宫格。普通点击保持原生输入，候选栏独立显示，不增加键盘高度。"
+    "FlickBar 为 iPhone 系统键盘加入编辑快捷工具栏，提供收起键盘、撤销、重做、剪切、复制和粘贴，可放在底部或候选栏下方。",
+    "下滑带提示的按键即可输入对应数字或符号；支持英文 QWERTY、简体拼音全键盘及九宫格。普通点击保持原生输入，候选栏独立显示。默认底部模式保持原键盘高度，上方模式额外增加独立工具栏。"
   ],
   "features": [
-    "底部小图标工具栏：撤销、重做、剪切、复制、粘贴",
+    "快捷工具栏：收起键盘、撤销、重做、剪切、复制、粘贴",
+    "工具栏可选底部或候选栏下方；上方按钮采用透明底，可选细描边",
     "英文字母 QWERTY 与简体拼音全键盘下滑输入数字或符号",
     "系统简体拼音九宫格下滑输入数字：标点键 1、字母分组键 2–9、空格键 0",
     "保留 iPhone 原生按键布局和完整候选栏",
@@ -25,7 +26,8 @@
   ],
   "usage": [
     "安装后打开“设置”→ FlickBar，手动开启总开关。",
-    "按需开启底部编辑工具栏和按键下滑输入。",
+    "按需开启编辑工具栏和按键下滑输入，在“工具栏布局”中选择底部或按键上方，以及是否显示上方按钮描边。",
+    "点击收起键盘按钮即可隐藏键盘，再点输入框可继续输入。",
     "下滑带提示的按键，例如全键盘 q 下滑输入 1；九宫格标点键下滑为 1、字母分组为 2–9、空格为 0。普通点击保持原生输入。",
     "选中文字后使用剪切、复制；撤销跟随系统编辑分组，可能一次回退连续输入的一整段。",
     "避免同时开启强制更改系统键盘布局的插件。"
@@ -35,6 +37,14 @@
     "flickbar-keyboard.png"
   ],
   "changelog": [
+    {
+      "version": "0.1.2",
+      "changes": [
+        "新增收起键盘按钮，点击隐藏键盘，再点输入框即可继续输入。",
+        "工具栏支持底部或候选栏下方显示，上方按钮采用透明背景并可选细描边。",
+        "统一工具栏图标风格与尺寸，数字和符号角标向内调整，适配圆角键盘美化。"
+      ]
+    },
     {
       "version": "0.1.1",
       "changes": [
@@ -54,13 +64,14 @@
   "locales": {
     "en": {
       "name": "FlickBar",
-      "tagline": "Keep the native iPhone keyboard with a bottom editing toolbar and key flicks.",
+      "tagline": "Keep the native iPhone keyboard with an editing toolbar and key flicks.",
       "description": [
-        "FlickBar adds a compact bottom toolbar to the iPhone system keyboard with undo, redo, cut, copy, and paste.",
-        "Flick down on a hinted key to enter its number or symbol. Supports English QWERTY, Simplified Chinese Pinyin full keyboards, and Pinyin 9-key. Normal taps stay native; the candidate row stays separate and the keyboard height is unchanged."
+        "FlickBar adds an editing toolbar to the iPhone system keyboard with hide keyboard, undo, redo, cut, copy, and paste. Place it at the bottom or below the candidate row.",
+        "Flick down on a hinted key to enter its number or symbol. Supports English QWERTY, Simplified Chinese Pinyin full keyboards, and Pinyin 9-key. Normal taps stay native and the candidate row stays separate. The default bottom mode keeps the original keyboard height; top mode adds a separate toolbar row."
       ],
       "features": [
-        "Compact bottom icons for undo, redo, cut, copy, and paste",
+        "Editing shortcuts for hide keyboard, undo, redo, cut, copy, and paste",
+        "Bottom or below-candidate toolbar placement; transparent top buttons with optional thin borders",
         "Number and symbol flicks on English QWERTY and Simplified Chinese Pinyin letter keys",
         "Digit flicks on system Simplified Chinese Pinyin 9-key: punctuation for 1, letter groups for 2–9, and space for 0",
         "Native iPhone key layout and full-width candidate row",
@@ -76,13 +87,22 @@
       ],
       "usage": [
         "Open Settings → FlickBar after installation and enable the main switch.",
-        "Enable the editing toolbar and key flicks as needed.",
+        "Enable the editing toolbar and key flicks as needed. Choose bottom or above-key placement and optional top button borders under Toolbar layout.",
+        "Tap Hide keyboard to dismiss the keyboard; tap the input field to type again.",
         "Flick down on a hinted key, such as q for 1 on a full keyboard. On Pinyin 9-key, flick punctuation for 1, letter groups for 2–9, or space for 0. Normal taps stay native.",
         "Select text before cutting or copying. Undo follows system editing groups and may revert a whole continuous typing session.",
         "Avoid simultaneously enabling tweaks that force a different system keyboard layout."
       ],
       "notice": "Disabled on first installation; explicitly enabled settings from this release series are preserved on upgrade. The glass and background styling in the screenshot are not supplied by FlickBar.",
       "changelog": [
+        {
+          "version": "0.1.2",
+          "changes": [
+            "Added a hide keyboard button; tap the input field to type again.",
+            "Place the toolbar at the bottom or below candidates, with transparent top buttons and optional thin borders.",
+            "Unified toolbar icon styling and sizes, and inset number and symbol hints for rounded keyboard themes."
+          ]
+        },
         {
           "version": "0.1.1",
           "changes": [
