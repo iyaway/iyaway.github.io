@@ -10,12 +10,13 @@
   "features": [
     "星环／胶囊两种样式、独立整体缩放与展开动画",
     "电量、Wi-Fi、蜂窝与单／双 SIM 状态；星环电量可选左侧／顶部／右侧",
+    "可选蜂窝／Wi-Fi 强度伪装与 5G-A 标记，支持无卡蜂窝显示，覆盖原生展开与控制中心状态栏",
     "电池流光、自定义配色与文字反色",
     "胶囊时间、日期、农历、两行文字与可选自动缩小",
     "胶囊宽高与圆角重算、文字对齐、上下／左右偏移与灵动岛避让",
     "桌面、App 与可选锁屏显示，独立解锁／控制中心恢复动画；控制中心使用原生图标",
     "可选第三方电池长按兼容，保留普通短按展开",
-    "设置内一键导出版本、系统信息及已有动画记录"
+    "设置内一键导出当前避让配置、边界、布局与最近变化，以及单独标记的已有动画记录"
   ],
   "notice": "与 SingleVPN 冲突。Lunora V1 或 V2 开启时本插件自动让位；两者关闭后按本插件自己的开关恢复。建议使用刘海／灵动岛布局。iOS 26 及不同设备尚未全面验证。 个别设备曾反馈点击后停留在系统图标，仍在排查，尚未确认彻底修复；遇到时可下拉控制中心恢复。",
   "compatibility": [
@@ -31,12 +32,21 @@
     "在首页设置锁屏显示及两项恢复动画；关闭锁屏显示后，解锁可从系统图标动画恢复星环／胶囊。",
     "使用本插件时先关闭 Lunora V1 与 V2 的总开关。",
     "在电池页开启「兼容电池长按」前，请先在第三方插件中开启其电池长按功能；本插件不提供电池详情面板。",
-    "在「电量百分比 → 星环电量位置」选择左侧、顶部或右侧；主页面底部可一键导出诊断。"
+    "在「电量百分比 → 星环电量位置」选择左侧、顶部或右侧；主页面底部可一键导出诊断。",
+    "在「信号强度显示」页开启所需选项：蜂窝 0–4 格、已连接 Wi-Fi 0–3 格，5G-A 标记独立控制；三个开关默认关闭，仅改变显示。"
   ],
   "screenshots": [],
   "tint": "#248CFF",
   "notice_style": "warning",
   "changelog": [
+    {
+      "version": "0.1.7",
+      "changes": [
+        "新增蜂窝／Wi-Fi 强度伪装与 5G-A 标记，支持无卡蜂窝显示，并覆盖展开和控制中心的原生状态图标。",
+        "修正灵动岛避让关闭、展开时星环的位移与缩放，补齐一键导出的避让诊断。",
+        "优化状态栏刷新，减少重复更新，保留现有动画与电池流光。"
+      ]
+    },
     {
       "version": "0.1.6",
       "changes": [
@@ -88,12 +98,13 @@
       "features": [
         "Orbit and Capsule styles, independent overall scaling and reveal animations",
         "Battery, Wi-Fi, cellular and single- or dual-SIM status; Orbit percentage positions on the left, top or right",
+        "Optional cellular/Wi-Fi strength overrides and a 5G-A marker, including cellular display without a SIM and native expanded/Control Center status icons",
         "Battery flow, custom colors and inverted text",
         "Capsule time, date, lunar date, two-line text and optional automatic text shrinking",
         "Capsule width and height with recalculated rounded ends, text alignment, vertical/horizontal offsets and Dynamic Island avoidance",
         "Home Screen, in-app and optional Lock Screen display, with independent unlock and Control Center return animations; native icons in Control Center",
         "Optional third-party battery long-press compatibility with normal tap-to-expand retained",
-        "One-tap export of version/system information and saved animation records in Settings"
+        "One-tap export of current avoidance settings, boundaries, layout and recent changes, with saved animation records labeled separately"
       ],
       "notice": "Conflicts with SingleVPN. Yields while Lunora V1 or V2 is enabled and resumes according to its own switch after both are off. A notch or Dynamic Island layout is recommended. iOS 26 and all device configurations have not been fully validated. Some devices have reported native icons remaining after a tap. This is still under investigation; opening Control Center can restore the display.",
       "compatibility": [
@@ -109,9 +120,18 @@
         "Set Lock Screen display and the two return animation switches on the main page. With Lock Screen display off, unlocking can animate native icons back into Orbit or Capsule.",
         "Disable the main switches in Lunora V1 and V2 when using DuoIcon.",
         "Before enabling battery long-press compatibility on the Battery page, enable battery long-press behavior in the third-party tweak. DuoIcon does not provide a battery details panel.",
-        "Choose Left, Top or Right under Battery Percentage → Orbit Percentage Position. Export diagnostics from the bottom of the main page."
+        "Choose Left, Top or Right under Battery Percentage → Orbit Percentage Position. Export diagnostics from the bottom of the main page.",
+        "Open Signal Strength Display to enable cellular levels 0–4, connected Wi-Fi levels 0–3 and the separate 5G-A marker. All three switches are off by default and change display only."
       ],
       "changelog": [
+        {
+          "version": "0.1.7",
+          "changes": [
+            "Added cellular/Wi-Fi strength overrides and a 5G-A marker, including cellular display without a SIM and native indicators in expanded views and Control Center.",
+            "Corrected Orbit movement and scaling when avoidance is disabled or Dynamic Island expands, and expanded one-tap avoidance diagnostics.",
+            "Optimized status-bar refreshing to reduce redundant updates while retaining animations and battery flow."
+          ]
+        },
         {
           "version": "0.1.6",
           "changes": [
