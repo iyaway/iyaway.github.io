@@ -5,7 +5,7 @@
   "tint": "#3185E8",
   "tagline": "为 iOS 15–18 带来可独立调节的液态玻璃界面。",
   "notice_style": "warning",
-  "notice": "插件设有崩溃保护，如果发现安装后无玻璃效果，请看插件设置最上方是否有退出保护的字样。如果有请退出保护，如果不能退出，请提供相关诊断文件和 ips 文件。",
+  "notice": "如安装后没有玻璃效果，请先查看插件设置顶部的渲染状态。显示保护状态时按提示处理；若显示初始化异常或状态未知，请导出诊断文件，并附上相关 .ips 日志。",
   "description": [
     "LiquidGlass27 为系统界面及 App 中的标准组件带来液态玻璃外观，可按喜好统一调整，也可为不同模块单独配置。",
     "覆盖导航与工具栏、底栏、按钮、搜索、菜单、桌面及锁屏等场景，保留原生内容与交互；具体功能随系统版本、机型和 App 使用的组件而变化。"
@@ -25,7 +25,8 @@
     "简体中文、繁體中文和 English 设置",
     "在支持的载荷中，可单独开启状态栏玻璃胶囊。",
     "支持动态设置，组件选项随已安装的载荷更新。",
-    "简体中文设置支持国际／国内线路切换，购买与授权共用所选线路。"
+    "简体中文设置支持国际／国内线路切换，购买与授权共用所选线路。",
+    "支持载荷提供的网页入口，可从第三方支持打开独立适配插件下载页。"
   ],
   "compatibility": [
     "iOS 15／16／17；iOS 18 实验性支持",
@@ -42,6 +43,14 @@
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "1.1.0",
+      "changes": [
+        "完善渲染保护及异常状态提示，改进重启服务执行结果确认。",
+        "开放图标设置入口，并将繁体重启按钮文案缩短为「重啟服務」。",
+        "支持载荷提供的网页入口，可从第三方支持打开独立适配插件下载页。"
+      ]
+    },
     {
       "version": "1.0.9-2",
       "changes": [
@@ -95,7 +104,7 @@
     "en": {
       "name": "LiquidGlass27",
       "tagline": "Customizable Liquid Glass styling for iOS 15–18.",
-      "notice": "This tweak includes crash protection. If glass effects are missing after installation, check the top of its Settings page for “Exit Protection”. If shown, exit protection. If you cannot exit, please provide the relevant diagnostic files and .ips logs.",
+      "notice": "If glass effects are missing after installation, check the rendering status at the top of the tweak’s Settings page. Follow the instructions for a protection state. For initialization errors or an unknown state, export diagnostics and include relevant .ips logs.",
       "description": [
         "LiquidGlass27 brings Liquid Glass styling to system interfaces and standard app components, with shared settings or independent adjustments for each component.",
         "Styles navigation and toolbars, tab bars, buttons, search, menus, the Home Screen, and the Lock Screen while preserving native content and interaction. Availability varies by iOS version, device, and app components."
@@ -114,7 +123,8 @@
         "Startup/unlock protection, a separate SpringBoard crash-protection toggle, visible protection status, and manual recovery",
         "English, Simplified Chinese, and Traditional Chinese settings",
         "An optional Status Bar Glass Capsules switch for compatible payloads.",
-        "Component settings can update with the installed payload."
+        "Component settings can update with the installed payload.",
+        "Supports payload-provided web links, including independent compatibility-plugin download pages under Third-party Support."
       ],
       "compatibility": [
         "iOS 15/16/17; experimental iOS 18 support",
@@ -130,6 +140,14 @@
         "QQ group: 1126594257; Discord: https://discord.gg/vzWgenGeX6 ; Banana repository: https://iyaway.github.io/"
       ],
       "changelog": [
+        {
+          "version": "1.1.0",
+          "changes": [
+            "Improve rendering protection and error status messages, and confirmation of service restarts.",
+            "Expose icon customization settings and shorten the Traditional Chinese restart-button label.",
+            "Support payload-provided web links for independent compatibility-plugin downloads."
+          ]
+        },
         {
           "version": "1.0.9-2",
           "changes": [
