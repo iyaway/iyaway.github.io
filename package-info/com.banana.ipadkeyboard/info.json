@@ -5,12 +5,15 @@
   "developer": "Banana",
   "tint": "#1485F5",
   "description": [
-    "FlickBar 为 iPhone 系统键盘加入编辑快捷工具栏，提供收起键盘、撤销、重做、剪切、复制和粘贴，可放在底部或候选栏下方。",
+    "FlickBar 为 iPhone 键盘加入可选编辑工具栏，提供收起键盘、撤销、重做、全选、剪切、复制、粘贴、左右移动光标、清空输入及可选剪贴板历史。工具栏可放在底部或系统键盘候选栏下方。",
     "下滑带提示的按键即可输入对应数字或符号；支持英文 QWERTY、简体拼音全键盘及九宫格。普通点击保持原生输入，候选栏独立显示。默认底部模式保持原键盘高度，上方模式额外增加独立工具栏。"
   ],
   "features": [
-    "快捷工具栏：收起键盘、撤销、重做、剪切、复制、粘贴",
-    "工具栏可选底部或候选栏下方；上方按钮采用透明底，可选细描边",
+    "逐项选择工具栏按钮；未勾选的按钮完全隐藏",
+    "空间不足时可选更多菜单或无滚动条横向滑动，上下方布局均适用",
+    "全选、左右光标、清空输入框及可选剪贴板历史",
+    "系统标记的密码／验证码输入框默认隐藏工具栏",
+    "兼容保留系统底部区域的第三方键盘；系统键盘可选底部或候选栏下方，透明上方按钮可选细描边",
     "英文字母 QWERTY 与简体拼音全键盘下滑输入数字或符号",
     "系统简体拼音九宫格下滑输入数字：标点键 1、字母分组键 2–9、空格键 0",
     "保留 iPhone 原生按键布局和完整候选栏",
@@ -18,25 +21,35 @@
     "English、简体中文、繁體中文设置"
   ],
   "compatibility": [
-    "iOS 15–17，iPhone 系统键盘",
+    "iOS 15–17，iPhone 系统键盘及兼容的第三方键盘底部区域",
     "Rootless 与 RootHide",
-    "底部工具栏需要地球键与麦克风之间的原生留白；部分 Home 键机型、横屏或其他布局可能隐藏工具栏",
-    "其他键盘布局保持原样；第三方输入法不保证支持",
+    "底部工具栏需要系统底栏锚点与可用留白；部分 Home 键机型、横屏或其他布局可能隐藏工具栏",
+    "第三方键盘仅增强系统底部区域；数字／符号下滑仍只支持已有系统布局，不改变第三方按键布局",
     "实机覆盖仍有限，iOS 16 尚未完成真机验证"
   ],
   "usage": [
     "安装后打开“设置”→ FlickBar，手动开启总开关。",
-    "按需开启编辑工具栏和按键下滑输入，在“工具栏布局”中选择底部或按键上方，以及是否显示上方按钮描边。",
+    "在“工具栏按钮”逐项选择要显示的按钮，在“工具栏布局”选择位置、上方描边及空间不足时的更多菜单／横向滚动。",
+    "剪贴板历史默认关闭；开启后仅缓存本次会话内最多 20 条文本，不写入磁盘，跨 App 不保证共享。系统标记的密码／验证码输入上下文暂停采集。",
     "点击收起键盘按钮即可隐藏键盘，再点输入框可继续输入。",
     "下滑带提示的按键，例如全键盘 q 下滑输入 1；九宫格标点键下滑为 1、字母分组为 2–9、空格为 0。普通点击保持原生输入。",
     "选中文字后使用剪切、复制；撤销跟随系统编辑分组，可能一次回退连续输入的一整段。",
-    "避免同时开启强制更改系统键盘布局的插件。"
+    "避免同时开启强制更改系统键盘布局的插件。",
+    "更新后按包管理器提示重新载入并重开测试 App；第三方输入法优先选择底部模式。"
   ],
   "notice": "首次安装默认关闭，升级保留本版本系列中已明确开启的设置。截图中的玻璃和背景美化不属于 FlickBar 提供的功能。",
   "screenshots": [
     "flickbar-keyboard.png"
   ],
   "changelog": [
+    {
+      "version": "0.1.3",
+      "changes": [
+        "新增全选、左右光标、清空输入与可选剪贴板历史，系统标记的密码／验证码输入框可自动隐藏工具栏。",
+        "支持逐项选择按钮，空间不足时可选更多菜单或无滚动条横向滑动，上下方布局均适用。",
+        "扩展兼容的第三方键盘底部支持，改善底栏显示、入场动画与上方收起残留。"
+      ]
+    },
     {
       "version": "0.1.2",
       "changes": [
@@ -66,12 +79,15 @@
       "name": "FlickBar",
       "tagline": "Keep the native iPhone keyboard with an editing toolbar and key flicks.",
       "description": [
-        "FlickBar adds an editing toolbar to the iPhone system keyboard with hide keyboard, undo, redo, cut, copy, and paste. Place it at the bottom or below the candidate row.",
+        "FlickBar adds an optional editing toolbar with hide keyboard, undo, redo, select all, cut, copy, paste, cursor movement, clear input, and optional clipboard history. Place it at the bottom or below the candidate row on the system keyboard.",
         "Flick down on a hinted key to enter its number or symbol. Supports English QWERTY, Simplified Chinese Pinyin full keyboards, and Pinyin 9-key. Normal taps stay native and the candidate row stays separate. The default bottom mode keeps the original keyboard height; top mode adds a separate toolbar row."
       ],
       "features": [
-        "Editing shortcuts for hide keyboard, undo, redo, cut, copy, and paste",
-        "Bottom or below-candidate toolbar placement; transparent top buttons with optional thin borders",
+        "Choose toolbar buttons individually; unchecked buttons are hidden everywhere",
+        "Use a More menu or horizontal scrolling without scroll indicators when buttons do not fit, in either position",
+        "Select all, cursor movement, clear input, and optional clipboard history",
+        "Automatically hide the toolbar for system-marked password and verification-code inputs",
+        "Compatible third-party system bottom docks; bottom or below-candidate placement on Apple keyboards, with transparent top buttons and optional borders",
         "Number and symbol flicks on English QWERTY and Simplified Chinese Pinyin letter keys",
         "Digit flicks on system Simplified Chinese Pinyin 9-key: punctuation for 1, letter groups for 2–9, and space for 0",
         "Native iPhone key layout and full-width candidate row",
@@ -79,22 +95,32 @@
         "English, Simplified Chinese, and Traditional Chinese settings"
       ],
       "compatibility": [
-        "iOS 15–17, iPhone system keyboard",
+        "iOS 15–17, iPhone system keyboards and compatible third-party bottom docks",
         "Rootless and RootHide",
-        "The toolbar requires native space between the globe and microphone; some Home-button devices, landscape modes, or other layouts may hide it",
-        "Other layouts remain unchanged; third-party keyboards are not guaranteed",
+        "The bottom toolbar requires system dock anchors and available space; some Home-button devices, landscape modes, or other layouts may hide it",
+        "Third-party support covers the system bottom dock only; number and symbol flicks remain limited to existing supported Apple layouts",
         "Physical-device coverage remains limited; iOS 16 has not been validated on a physical device"
       ],
       "usage": [
         "Open Settings → FlickBar after installation and enable the main switch.",
-        "Enable the editing toolbar and key flicks as needed. Choose bottom or above-key placement and optional top button borders under Toolbar layout.",
+        "Choose buttons under Toolbar buttons, and select placement, top borders, and the More-menu or horizontal-scrolling overflow style under Toolbar layout.",
+        "Clipboard history is off by default and caches up to 20 text entries for this session only, without disk storage or guaranteed sharing between apps. Capture pauses in system-marked password and verification-code inputs.",
         "Tap Hide keyboard to dismiss the keyboard; tap the input field to type again.",
         "Flick down on a hinted key, such as q for 1 on a full keyboard. On Pinyin 9-key, flick punctuation for 1, letter groups for 2–9, or space for 0. Normal taps stay native.",
         "Select text before cutting or copying. Undo follows system editing groups and may revert a whole continuous typing session.",
-        "Avoid simultaneously enabling tweaks that force a different system keyboard layout."
+        "Avoid simultaneously enabling tweaks that force a different system keyboard layout.",
+        "After updating, reload as prompted by the package manager and reopen the app. Choose bottom mode when testing third-party keyboards."
       ],
       "notice": "Disabled on first installation; explicitly enabled settings from this release series are preserved on upgrade. The glass and background styling in the screenshot are not supplied by FlickBar.",
       "changelog": [
+        {
+          "version": "0.1.3",
+          "changes": [
+            "Added select all, cursor movement, clear input, optional clipboard history, and automatic hiding for system-marked password or verification-code fields.",
+            "Choose buttons individually and use a More menu or horizontal scrolling without indicators when space is limited, in either position.",
+            "Extended compatible third-party bottom-dock support and improved toolbar visibility, entry motion, and top-toolbar dismissal."
+          ]
+        },
         {
           "version": "0.1.2",
           "changes": [
