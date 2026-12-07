@@ -44,6 +44,12 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "1.1.0-1",
+      "changes": [
+        "开放图标功能"
+      ]
+    },
+    {
       "version": "1.1.0",
       "changes": [
         "完善渲染保护及异常状态提示，改进重启服务执行结果确认。",
@@ -140,6 +146,12 @@
         "QQ group: 1126594257; Discord: https://discord.gg/vzWgenGeX6 ; Banana repository: https://iyaway.github.io/"
       ],
       "changelog": [
+        {
+          "version": "1.1.0-1",
+          "changes": [
+            "Enable icon customization."
+          ]
+        },
         {
           "version": "1.1.0",
           "changes": [
