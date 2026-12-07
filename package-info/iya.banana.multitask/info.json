@@ -70,6 +70,14 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "0.1.11",
+      "changes": [
+        "改善从多任务与通知打开小窗的稳定性，保留通知原本的目标页面。",
+        "修复与 iOS27Animation 的动画兼容问题，减少不必要的后台开销。",
+        "优化小窗显示衔接，并明确台前调度的标题栏位置设置。"
+      ]
+    },
+    {
       "version": "0.1.10",
       "changes": [
         "新增「显示侧栏把手」开关，关闭后隐藏侧栏入口，并停用对应热区与手势。"
@@ -233,6 +241,14 @@
         "Turn off Show sidebar handle in Split settings → Handle interaction to hide the sidebar and disable its touch area and gestures. Turn it back on to restore it; existing windows and other launch methods are unchanged."
       ],
       "changelog": [
+        {
+          "version": "0.1.11",
+          "changes": [
+            "Improve floating-window launches from the app switcher and notifications while preserving notification destinations.",
+            "Fix animation compatibility with iOS27Animation and reduce unnecessary background work.",
+            "Improve window presentation transitions and clarify title-bar placement settings for Stage windows."
+          ]
+        },
         {
           "version": "0.1.10",
           "changes": [
