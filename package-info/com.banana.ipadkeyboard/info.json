@@ -5,10 +5,15 @@
   "developer": "Banana",
   "tint": "#1485F5",
   "description": [
-    "FlickBar 为 iPhone 键盘加入可选编辑工具栏，提供收起键盘、撤销、重做、全选、剪切、复制、粘贴、左右移动光标、清空输入及可选剪贴板历史。工具栏可放在底部或系统键盘候选栏下方。",
+    "FlickBar 为 iPhone 键盘加入可选编辑工具栏，提供收起键盘、撤销、重做、全选、剪切、复制、粘贴、左右移动光标、清空输入、真正换行、常用语及可选剪贴板历史。工具栏可放在底部或系统键盘候选栏下方。",
     "下滑带提示的按键即可输入对应数字或符号；支持英文 QWERTY、简体拼音全键盘及九宫格。普通点击保持原生输入，候选栏独立显示。默认底部模式保持原键盘高度，上方模式额外增加独立工具栏。"
   ],
   "features": [
+    "按钮拖动排序与恢复默认，顺序适用于常驻、更多菜单和横滑工具栏",
+    "图标或文字显示，文字随系统语言支持简体中文、繁體中文和 English",
+    "真正换行按钮：在兼容多行输入框插入换行，不触发发送或搜索",
+    "常用语点选填入；设置中支持编辑、删除、排序和批量添加",
+    "展开系统候选列表时隐藏上方工具栏，收回后恢复",
     "逐项选择工具栏按钮；未勾选的按钮完全隐藏",
     "空间不足时可选更多菜单或无滚动条横向滑动，上下方布局均适用",
     "全选、左右光标、清空输入框及可选剪贴板历史",
@@ -29,7 +34,9 @@
   ],
   "usage": [
     "安装后打开“设置”→ FlickBar，手动开启总开关。",
-    "在“工具栏按钮”逐项选择要显示的按钮，在“工具栏布局”选择位置、上方描边及空间不足时的更多菜单／横向滚动。",
+    "在“工具栏按钮”选择要显示的按钮，进入“按钮排序”拖动调整顺序；在“工具栏布局”选择位置、图标／文字显示、上方描边及更多菜单／横向滚动。",
+    "新增换行和常用语按钮默认关闭，需要在按钮列表中手动勾选。换行仅适用于兼容的多行输入框，不代替发送或搜索。",
+    "在设置中管理常用语，支持逐条编辑、删除、拖动排序和按行批量添加；最多 32 条，受 4 KB 存储上限限制。选择后在光标处填入，不自动发送。",
     "剪贴板历史默认关闭；开启后仅缓存本次会话内最多 20 条文本，不写入磁盘，跨 App 不保证共享。系统标记的密码／验证码输入上下文暂停采集。",
     "点击收起键盘按钮即可隐藏键盘，再点输入框可继续输入。",
     "下滑带提示的按键，例如全键盘 q 下滑输入 1；九宫格标点键下滑为 1、字母分组为 2–9、空格为 0。普通点击保持原生输入。",
@@ -37,11 +44,19 @@
     "避免同时开启强制更改系统键盘布局的插件。",
     "更新后按包管理器提示重新载入并重开测试 App；第三方输入法优先选择底部模式。"
   ],
-  "notice": "首次安装默认关闭，升级保留本版本系列中已明确开启的设置。截图中的玻璃和背景美化不属于 FlickBar 提供的功能。",
+  "notice": "首次安装默认关闭，升级保留本版本系列中已明确开启的设置。截图中的玻璃和背景美化不属于 FlickBar 提供的功能。 顶部模式在少数设备或 App 中仍可能偶发错位，遇到时请先切换底部模式。",
   "screenshots": [
     "flickbar-keyboard.png"
   ],
   "changelog": [
+    {
+      "version": "0.1.4",
+      "changes": [
+        "新增按钮拖动排序、真正换行和简／繁／EN 文字显示模式。",
+        "新增常用语：工具栏点选填入，设置内支持编辑、排序和批量添加。",
+        "修复展开候选时误触工具栏，增强上方配色；顶部模式仍有少量偶发错位反馈，可暂用底部模式。"
+      ]
+    },
     {
       "version": "0.1.3",
       "changes": [
@@ -79,10 +94,15 @@
       "name": "FlickBar",
       "tagline": "Keep the native iPhone keyboard with an editing toolbar and key flicks.",
       "description": [
-        "FlickBar adds an optional editing toolbar with hide keyboard, undo, redo, select all, cut, copy, paste, cursor movement, clear input, and optional clipboard history. Place it at the bottom or below the candidate row on the system keyboard.",
+        "FlickBar adds an optional editing toolbar with hide keyboard, undo, redo, select all, cut, copy, paste, cursor movement, clear input, literal line breaks, common phrases, and optional clipboard history. Place it at the bottom or below the candidate row on the system keyboard.",
         "Flick down on a hinted key to enter its number or symbol. Supports English QWERTY, Simplified Chinese Pinyin full keyboards, and Pinyin 9-key. Normal taps stay native and the candidate row stays separate. The default bottom mode keeps the original keyboard height; top mode adds a separate toolbar row."
       ],
       "features": [
+        "Drag to reorder buttons or restore the default order across the toolbar, More menu, and scrolling row",
+        "Choose icons or text labels following the system language in English, Simplified Chinese, and Traditional Chinese",
+        "Insert literal line breaks in compatible multiline inputs without sending or searching",
+        "Tap to insert common phrases; edit, delete, reorder, or batch-add them in Settings",
+        "Hide the top toolbar while the system candidate list is expanded and restore it when collapsed",
         "Choose toolbar buttons individually; unchecked buttons are hidden everywhere",
         "Use a More menu or horizontal scrolling without scroll indicators when buttons do not fit, in either position",
         "Select all, cursor movement, clear input, and optional clipboard history",
@@ -103,7 +123,9 @@
       ],
       "usage": [
         "Open Settings → FlickBar after installation and enable the main switch.",
-        "Choose buttons under Toolbar buttons, and select placement, top borders, and the More-menu or horizontal-scrolling overflow style under Toolbar layout.",
+        "Choose visible buttons under Toolbar buttons and drag them in Button order. Select placement, icons or text, top borders, and More-menu or horizontal-scrolling overflow under Toolbar layout.",
+        "Newline and common-phrase buttons start disabled; enable them in the button list. Newline works only with compatible multiline inputs and does not replace Send or Search.",
+        "Manage common phrases in Settings with editing, deleting, dragging, and one-per-line batch entry. Up to 32 phrases are supported within a 4 KB storage limit. Selection inserts at the cursor without sending.",
         "Clipboard history is off by default and caches up to 20 text entries for this session only, without disk storage or guaranteed sharing between apps. Capture pauses in system-marked password and verification-code inputs.",
         "Tap Hide keyboard to dismiss the keyboard; tap the input field to type again.",
         "Flick down on a hinted key, such as q for 1 on a full keyboard. On Pinyin 9-key, flick punctuation for 1, letter groups for 2–9, or space for 0. Normal taps stay native.",
@@ -111,8 +133,16 @@
         "Avoid simultaneously enabling tweaks that force a different system keyboard layout.",
         "After updating, reload as prompted by the package manager and reopen the app. Choose bottom mode when testing third-party keyboards."
       ],
-      "notice": "Disabled on first installation; explicitly enabled settings from this release series are preserved on upgrade. The glass and background styling in the screenshot are not supplied by FlickBar.",
+      "notice": "Disabled on first installation; explicitly enabled settings from this release series are preserved on upgrade. The glass and background styling in the screenshot are not supplied by FlickBar. Occasional top-mode misalignment is still reported on some devices or apps; switch to bottom mode if affected.",
       "changelog": [
+        {
+          "version": "0.1.4",
+          "changes": [
+            "Added drag-to-reorder buttons, literal line breaks, and text labels in English, Simplified Chinese, and Traditional Chinese.",
+            "Added common phrases with tap-to-insert, editing, sorting, and batch entry in Settings.",
+            "Fixed toolbar interference with expanded candidates and improved top-toolbar contrast. Occasional top-mode misalignment is still reported; use bottom mode if affected."
+          ]
+        },
         {
           "version": "0.1.3",
           "changes": [
