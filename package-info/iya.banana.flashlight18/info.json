@@ -5,7 +5,7 @@
   "tagline": "iOS18 风格手电筒控制，带来顺滑调光与已适配机型的光束宽度调节。",
   "developer": "Banana",
   "tint": "#B4A3EE",
-  "notice": "本插件目前已适配 iPhone 14 Pro、14 Pro Max、15 Pro、15 Pro Max 的光束宽度调节，适用 iOS 16–17。这是插件适配范围，不是硬件能力上限。已在15 Pro／iOS17.3.1／RootHide实测，其他组合待验证。",
+  "notice": "本插件目前已适配 iPhone 14 Pro、14 Pro Max、15 Pro、15 Pro Max 的光束宽度调节，适用 iOS 16–17。这是插件适配范围，不是硬件能力上限。已在15 Pro／iOS17.3.1／RootHide实测，其他组合待验证。 1.0.1新增重载按钮尚未完成真机权限验证；若重载失败，请使用越狱工具重启用户空间。",
   "description": [
     "在 iOS15–17 上使用 iOS18 风格的手电筒面板，直接开关灯、调节亮度，并在已适配机型上改变实际照明光斑的宽度。",
     "有原生手电筒灵动岛活动时从岛内展开；无原生活动或无灵动岛时使用类似胶囊的入口。"
@@ -14,7 +14,8 @@
     "点击图标开关灯，上下拖动调节亮度；支持亮度百分比输入。",
     "已适配机型可左右拖动图标或顶部横条，调节实际光束宽度。",
     "连续拖动跟手、光斑同步；起手锁定方向，斜移不误串动另一项。",
-    "即时插件开关，简体中文／繁体中文／英文设置。"
+    "即时插件开关，简体中文／繁体中文／英文设置。",
+    "设置内提供“重载面板与光束服务”入口，带操作确认、重复点击保护和失败提示。"
   ],
   "compatibility": [
     "面板与亮度：具备系统手电筒的iPhone，适配目标为iOS15–17；不适用于iOS18及更新。",
@@ -24,13 +25,20 @@
     "用户已实测15 Pro／iOS17.3.1／RootHide的开关、亮度、真实光束、跟手及防误触；其他机型／系统与Rootless待完整真机验证。"
   ],
   "usage": [
-    "首次安装后请重启用户空间，使面板与光束功能完整加载；只重新载入界面可能尚未加载光束功能。",
+    "首次安装或光束后端未就绪时，可在设置中尝试“重载面板与光束服务”。操作会中断手电筒、播放或拍摄并重载界面；若提示失败，请使用越狱工具重启用户空间。",
     "进入“设置 → Flashlight18”，插件默认开启。光束宽度默认关闭，已适配机型需另行开启。",
     "从系统入口开灯，点击或长按顶部入口展开。点击大手电筒开关灯，上下拖动调亮度，左右拖动调宽度。",
     "起手确定主方向后，本次拖动锁定该轴；换方向需抬手重拖。长按右侧亮度条可输入百分比。"
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "1.0.1",
+      "changes": [
+        "新增“重载面板与光束服务”按钮，方便安装后或光束未就绪时尝试重新加载。",
+        "重载前提供确认，增加重复点击保护和失败提示。"
+      ]
+    },
     {
       "version": "1.0.0",
       "changes": [
@@ -44,7 +52,7 @@
     "en": {
       "name": "Flashlight18",
       "tagline": "iOS 18-style flashlight controls with responsive brightness and beam width on adapted models.",
-      "notice": "This tweak currently adapts beam-width control for iPhone 14 Pro, 14 Pro Max, 15 Pro and 15 Pro Max on iOS 16–17. This is the tweak's adaptation range, not a hardware capability limit. Verified on 15 Pro / iOS 17.3.1 / RootHide; other combinations await testing.",
+      "notice": "This tweak currently adapts beam-width control for iPhone 14 Pro, 14 Pro Max, 15 Pro and 15 Pro Max on iOS 16–17. This is the tweak's adaptation range, not a hardware capability limit. Verified on 15 Pro / iOS 17.3.1 / RootHide; other combinations await testing. The reload button added in 1.0.1 has not been permission-tested on device. If it fails, reboot userspace with your jailbreak tool.",
       "description": [
         "An iOS 18-style flashlight panel for iOS 15–17, with direct on/off, brightness adjustment and real beam-width control on adapted models.",
         "Expands inside the native flashlight Dynamic Island activity when available; otherwise uses a capsule-style entry."
@@ -53,7 +61,8 @@
         "Tap the icon to toggle; drag vertically for brightness, or enter a brightness percentage.",
         "Drag horizontally on the icon or top rail to adjust real beam width on adapted models.",
         "Responsive continuous dragging and synchronized light output; direction locking prevents cross-axis mistakes.",
-        "Instant enable switch with English, Simplified Chinese and Traditional Chinese settings."
+        "Instant enable switch with English, Simplified Chinese and Traditional Chinese settings.",
+        "Settings reload entry with confirmation, duplicate-tap protection and failure messages."
       ],
       "compatibility": [
         "Panel and brightness target iPhones with a system flashlight on iOS 15–17; iOS 18 and later are outside this tweak's scope.",
@@ -63,12 +72,19 @@
         "On/off, brightness, physical beam width, responsiveness and direction locking were user-tested on 15 Pro / iOS 17.3.1 / RootHide. Other devices, systems and Rootless await full device testing."
       ],
       "usage": [
-        "After first installation, reboot userspace to load the complete panel and beam functionality. A respring alone may leave beam control unloaded.",
+        "After first installation or when beam control is not ready, try Reload panel and beam services in Settings. It interrupts the flashlight, playback or recording and reloads the interface. If it fails, reboot userspace with your jailbreak tool.",
         "Open Settings → Flashlight18. The tweak is enabled by default; enable beam width separately on adapted models, as it is off by default.",
         "Turn on the flashlight, then tap or hold the top entry. Tap the large icon to toggle, drag vertically for brightness and horizontally for width.",
         "Each drag locks its starting direction; lift to switch axes. Hold the right brightness rail to enter a percentage."
       ],
       "changelog": [
+        {
+          "version": "1.0.1",
+          "changes": [
+            "Adds Reload panel and beam services in Settings for use after installation or when beam control is not ready.",
+            "Adds confirmation, duplicate-tap protection and failure messages for reloading."
+          ]
+        },
         {
           "version": "1.0.0",
           "changes": [
