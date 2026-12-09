@@ -2,43 +2,55 @@
   "package": "com.iyaway.swapmem",
   "name": "SwapMem",
   "web_name": "SwapMem",
-  "tagline": "手动调整 swap 容量与冻结策略，并管理 App 后台保护名单。",
+  "tagline": "自动或手动调整 swap 与冻结策略，并恢复 App 后台保护。",
   "developer": "gavin & Banana",
   "tint": "#FF3B30",
   "notice_style": "warning",
-  "notice": "内核参数调整可能导致重启或数据风险。用户已反馈 iOS 15–18 实机测试通过，已测机型见兼容性。",
+  "notice": "自动模式默认开启：安装或升级并加载服务后，会尝试应用已保存参数，可在设置关闭。内核调整可能导致重启或数据风险。已列机型为既有版本用户实测；1.1.0 新增自动流程、连续 Panic 熔断及应用级交换开关尚未完成实机验证。",
   "description": [
-    "SwapMem 通过可手动应用的 swap 容量与冻结策略设置缓解内存压力，并提供独立的 App 后台保护名单。swap 容量是上限，不是新增物理内存，也不会立即预分配全部空间。",
-    "保护名单提高挂起 App 的保留优先级，系统仍可能终止 App。参数应用和后台保护均需手动操作，没有开机自启动。",
+    "SwapMem 提供 swap 容量、冻结策略与 App 保护名单。容量是上限，不是新增物理内存，也不预分配全部空间；保护提高挂起 App 的保留优先级，系统仍可能终止它们。",
+    "自动模式默认开启，在越狱环境启动后校验并应用保存配置，恢复此前已开启的 App 保护；手动停止的名单不自动拉起。可关闭自动模式，当前已应用的参数不会因此回滚。",
+    "连续两次已识别的 Panic 后禁止继续写入；未知重启原因或未确认写入也会暂停。熔断不会因升级、重启或开关切换自行清除，解除前需先排查原因。",
     "特别感谢：更多LCD护眼交流，关注B站「Gavin小明」"
   ],
   "features": [
-    "提供 640 MB、1 GB、2 GB、4 GB 四档容量上限",
-    "只读检测、手动应用、读回确认与分阶段状态反馈",
-    "App 保护名单支持手动开启、更新、停止与状态查看",
-    "首次功能说明与红色可用应用按钮，明确区分检测和实际应用",
-    "完整重启后不自动应用参数或启动保护",
-    "支持简体中文、繁體中文与 English"
+    "640 MB、1 GB、2 GB、4 GB 四档容量上限",
+    "默认开启、可关闭的自动应用与保护恢复",
+    "连续 Panic 熔断、异常状态暂停与手动解除",
+    "升级先停止旧管理，再按之前运行状态恢复；熔断优先",
+    "iOS 16–18 的应用级内存交换开关，初始跟随系统当前值",
+    "只读检测、手动应用、读回确认及分阶段状态",
+    "首次功能说明、红色应用按钮、作者主页及社区入口",
+    "简体中文、繁體中文与 English"
   ],
   "compatibility": [
     "iOS 15–18",
     "Rootless / RootHide",
     "需要提供内核读写能力的完整越狱环境",
-    "用户实测：iOS 15 · iPhone 8 Plus",
-    "用户实测：iOS 16 · iPhone XS Max",
-    "用户实测：iOS 17 · iPhone 13 Pro Max",
-    "用户实测：iOS 18 · iPhone 11 Pro"
+    "既有版本用户实测：iOS 15 · iPhone 8 Plus",
+    "既有版本用户实测：iOS 16 · iPhone XS Max",
+    "既有版本用户实测：iOS 17 · iPhone 13 Pro Max",
+    "既有版本用户实测：iOS 18 · iPhone 11 Pro"
   ],
   "usage": [
-    "安装后彻底关闭并重新打开设置，通常无需 respring。",
-    "选择容量，完成只读检测；通过后点击红色“应用本次设置”并确认。",
-    "等待“修改成功 · 已读回确认”，检测通过本身不会应用。",
-    "需要 App 保护时，选择名单后手动开启或更新；已冻结的 App 请先打开一次再切后台。",
-    "升级或卸载 SwapMem 前先停止保护。完整重启后按需重新手动应用和开启。",
-    "整 App 换出模式在 iOS 15 跳过，在 iOS 16–18 保留系统当前状态。"
+    "安装后彻底关闭并重开设置，通常无需 respring。自动模式默认开启，服务加载约 15 秒后会尝试自动应用；不需要时请关闭。",
+    "手动更改容量或应用级交换目标后，先只读检测，再点击红色“应用本次设置”并确认；保存选项和检测本身不写内核。",
+    "首次使用 App 保护时，选择名单并手动开启；以后自动模式恢复此前开启的名单。已冻结的 App 先打开一次再切后台。",
+    "连续 Panic 或异常暂停时查看自动状态与日志，排查后明确解除写入保护；解除本身不立即写内核。",
+    "升级会停止旧管理，并按升级前实际状态恢复；此前未运行则不启动，受熔断保护时暂停恢复。",
+    "应用级交换开关在 iOS 15 隐藏且不写入，16–18 可选开启或关闭；实际换出能力取决于平台支持。",
+    "与原 SwapFix 避免并行使用，曾安装者先卸载并完整重启。"
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "1.1.0",
+      "changes": [
+        "新增默认开启的自动模式，应用保存配置并恢复此前开启的 App 保护，可在设置关闭。",
+        "新增连续两次 Panic 后的写入熔断；升级先停止旧管理，再按原状态恢复，熔断优先。",
+        "新增 iOS 16–18 应用级内存交换开关，并加入作者主页与 Banana 社区入口。"
+      ]
+    },
     {
       "version": "1.0.0",
       "changes": [
@@ -51,39 +63,51 @@
   "locales": {
     "en": {
       "name": "SwapMem",
-      "tagline": "Manually configure swap capacity, freezer behavior, and background app protection.",
-      "notice": "Changing kernel parameters may cause a reboot or data loss. The user reports successful device testing on iOS 15–18; tested models are listed under compatibility.",
+      "tagline": "Automatically or manually configure swap, freezer behavior, and background app protection.",
+      "notice": "Automatic mode defaults on and attempts to apply saved settings after installation or upgrade when its service loads. Disable it in Settings if desired. Kernel changes may cause a reboot or data loss. Listed models reflect user tests of earlier releases; the new 1.1.0 startup path, panic cutoff, and application-level swap switch have not completed device validation.",
       "description": [
-        "SwapMem offers manually applied swap capacity and freezer settings to ease memory pressure, plus a separate background app protection list. Capacity is a limit, not additional physical RAM, and is not fully preallocated.",
-        "Protection raises the retention priority of suspended apps; the system can still terminate them. Applying parameters and starting protection are manual actions, with no boot startup.",
+        "SwapMem provides swap capacity, freezer settings, and an app protection list. Capacity is a limit, not additional physical RAM, and is not preallocated. Protection raises suspended apps’ retention priority; the system can still terminate them.",
+        "Automatic mode defaults on. At jailbreak startup it checks and applies saved settings and restores previously started app protection. A manually stopped list is not restored. Turning automatic mode off does not undo current kernel changes.",
+        "Two identified consecutive panics block further writes. Unknown reboot causes and unconfirmed writes also pause writing. Rebooting, upgrading, or toggling the switch does not clear a latched cutoff; investigate before resetting it.",
         "Special thanks to the original author: 更多LCD护眼交流，关注B站「Gavin小明」"
       ],
       "features": [
         "640 MB, 1 GB, 2 GB, and 4 GB capacity limits",
+        "Optional automatic application and protection restoration, enabled by default",
+        "Consecutive-panic cutoff, abnormal-state pauses, and manual recovery",
+        "Upgrades stop the old manager and restore its prior running state; safety cutoffs take priority",
+        "Application-level memory swapping switch on iOS 16–18, initially following the system value",
         "Read-only checks, manual application, readback confirmation, and detailed status",
-        "Manually start, update, stop, and review background app protection",
-        "First-entry usage guide and a red enabled Apply button distinguish checks from application",
-        "No automatic application or protection startup after a full reboot",
+        "First-entry guide, red Apply button, author profile, and community links",
         "English, Simplified Chinese, and Traditional Chinese"
       ],
       "compatibility": [
         "iOS 15–18",
         "Rootless / RootHide",
         "Requires a full jailbreak with kernel read/write support",
-        "User tested: iOS 15 · iPhone 8 Plus",
-        "User tested: iOS 16 · iPhone XS Max",
-        "User tested: iOS 17 · iPhone 13 Pro Max",
-        "User tested: iOS 18 · iPhone 11 Pro"
+        "Earlier-release user test: iOS 15 · iPhone 8 Plus",
+        "Earlier-release user test: iOS 16 · iPhone XS Max",
+        "Earlier-release user test: iOS 17 · iPhone 13 Pro Max",
+        "Earlier-release user test: iOS 18 · iPhone 11 Pro"
       ],
       "usage": [
-        "Fully close and reopen Settings after installation; a respring is normally unnecessary.",
-        "Choose a capacity and run a read-only check, then press the red Apply button and confirm.",
-        "Wait for confirmed write-and-readback success; passing a check does not apply changes.",
-        "To protect apps, select a list and start or update protection manually. Open an already-frozen app once before backgrounding it.",
-        "Stop protection before upgrading or uninstalling SwapMem. Apply and start again manually after a full reboot if needed.",
-        "Full-app swap mode is skipped on iOS 15 and preserved as configured by the system on iOS 16–18."
+        "Fully close and reopen Settings after installation; a respring is normally unnecessary. Automatic mode defaults on and attempts application about 15 seconds after the service loads. Disable it if desired.",
+        "After changing capacity or application-level swap settings, run a read-only check and confirm with the red Apply button. Saving options and checking alone do not write to the kernel.",
+        "To first protect apps, select a list and start it manually. Automatic mode subsequently restores previously started protection. Open frozen apps once before backgrounding them.",
+        "If panic or abnormal-state protection pauses writes, inspect status and diagnostics, investigate, then explicitly reset protection. Resetting does not immediately write.",
+        "Upgrades stop the old manager and restore its actual previous running state. A stopped manager stays stopped, and safety cutoffs defer restoration.",
+        "The application-level swap switch is hidden and never written on iOS 15. On iOS 16–18 it can request on or off; actual swapping capabilities depend on the platform.",
+        "Avoid running alongside the original SwapFix. Remove it and fully reboot before switching."
       ],
       "changelog": [
+        {
+          "version": "1.1.0",
+          "changes": [
+            "Added automatic mode, enabled by default, to apply saved settings and restore previously started app protection; it can be disabled in Settings.",
+            "Added a write cutoff after two consecutive panics; upgrades stop the old manager and restore its previous state, with safety cutoffs taking priority.",
+            "Added an application-level memory swapping switch for iOS 16–18, plus the author profile and Banana community links."
+          ]
+        },
         {
           "version": "1.0.0",
           "changes": [
