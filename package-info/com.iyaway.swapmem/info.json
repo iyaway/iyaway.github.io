@@ -1,0 +1,92 @@
+{
+  "package": "com.iyaway.swapmem",
+  "name": "SwapMem",
+  "web_name": "SwapMem",
+  "tagline": "手动调整 swap 容量与冻结策略，并管理 App 后台保护名单。",
+  "developer": "gavin & Banana",
+  "tint": "#FF3B30",
+  "notice_style": "warning",
+  "notice": "内核参数调整可能导致重启或数据风险。iOS 15 已有用户反馈应用成功；iOS 16–18 的写入和保护效果仍待实机验证。",
+  "description": [
+    "SwapMem 通过可手动应用的 swap 容量与冻结策略设置缓解内存压力，并提供独立的 App 后台保护名单。swap 容量是上限，不是新增物理内存，也不会立即预分配全部空间。",
+    "保护名单提高挂起 App 的保留优先级，系统仍可能终止 App。参数应用和后台保护均需手动操作，没有开机自启动。",
+    "特别感谢：更多LCD护眼交流，关注B站「Gavin小明」"
+  ],
+  "features": [
+    "提供 640 MB、1 GB、2 GB、4 GB 四档容量上限",
+    "只读检测、手动应用、读回确认与分阶段状态反馈",
+    "App 保护名单支持手动开启、更新、停止与状态查看",
+    "首次功能说明与红色可用应用按钮，明确区分检测和实际应用",
+    "完整重启后不自动应用参数或启动保护",
+    "支持简体中文、繁體中文与 English"
+  ],
+  "compatibility": [
+    "iOS 15–18",
+    "Rootless / RootHide",
+    "需要提供内核读写能力的完整越狱环境",
+    "iOS 16–18 实机写入与保护效果待验证"
+  ],
+  "usage": [
+    "安装后彻底关闭并重新打开设置，通常无需 respring。",
+    "选择容量，完成只读检测；通过后点击红色“应用本次设置”并确认。",
+    "等待“修改成功 · 已读回确认”，检测通过本身不会应用。",
+    "需要 App 保护时，选择名单后手动开启或更新；已冻结的 App 请先打开一次再切后台。",
+    "升级或卸载 SwapMem 前先停止保护。完整重启后按需重新手动应用和开启。",
+    "整 App 换出模式在 iOS 15 跳过，在 iOS 16–18 保留系统当前状态。"
+  ],
+  "screenshots": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "changes": [
+        "提供 iOS 15–18 的 swap 容量与冻结策略设置，支持只读检测、手动应用和状态反馈。",
+        "加入 App 保护名单，支持手动开启、更新与停止，无开机自启动。",
+        "加入首次功能说明和红色应用按钮，区分检测通过与实际应用。"
+      ]
+    }
+  ],
+  "locales": {
+    "en": {
+      "name": "SwapMem",
+      "tagline": "Manually configure swap capacity, freezer behavior, and background app protection.",
+      "notice": "Changing kernel parameters may cause a reboot or data loss. Users have reported successful application on iOS 15; writes and protection on iOS 16–18 still require device testing.",
+      "description": [
+        "SwapMem offers manually applied swap capacity and freezer settings to ease memory pressure, plus a separate background app protection list. Capacity is a limit, not additional physical RAM, and is not fully preallocated.",
+        "Protection raises the retention priority of suspended apps; the system can still terminate them. Applying parameters and starting protection are manual actions, with no boot startup.",
+        "Special thanks to the original author: 更多LCD护眼交流，关注B站「Gavin小明」"
+      ],
+      "features": [
+        "640 MB, 1 GB, 2 GB, and 4 GB capacity limits",
+        "Read-only checks, manual application, readback confirmation, and detailed status",
+        "Manually start, update, stop, and review background app protection",
+        "First-entry usage guide and a red enabled Apply button distinguish checks from application",
+        "No automatic application or protection startup after a full reboot",
+        "English, Simplified Chinese, and Traditional Chinese"
+      ],
+      "compatibility": [
+        "iOS 15–18",
+        "Rootless / RootHide",
+        "Requires a full jailbreak with kernel read/write support",
+        "iOS 16–18 writes and protection still require device testing"
+      ],
+      "usage": [
+        "Fully close and reopen Settings after installation; a respring is normally unnecessary.",
+        "Choose a capacity and run a read-only check, then press the red Apply button and confirm.",
+        "Wait for confirmed write-and-readback success; passing a check does not apply changes.",
+        "To protect apps, select a list and start or update protection manually. Open an already-frozen app once before backgrounding it.",
+        "Stop protection before upgrading or uninstalling SwapMem. Apply and start again manually after a full reboot if needed.",
+        "Full-app swap mode is skipped on iOS 15 and preserved as configured by the system on iOS 16–18."
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "changes": [
+            "Added swap capacity and freezer settings for iOS 15–18, with read-only checks, manual application, and status feedback.",
+            "Added an app protection list with manual start, update, and stop controls, with no boot startup.",
+            "Added a first-entry usage guide and a red Apply button to distinguish successful checks from applied changes."
+          ]
+        }
+      ]
+    }
+  }
+}
