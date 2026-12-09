@@ -6,7 +6,7 @@
   "developer": "gavin & Banana",
   "tint": "#FF3B30",
   "notice_style": "warning",
-  "notice": "内核参数调整可能导致重启或数据风险。iOS 15 已有用户反馈应用成功；iOS 16–18 的写入和保护效果仍待实机验证。",
+  "notice": "内核参数调整可能导致重启或数据风险。用户已反馈 iOS 15–18 实机测试通过，已测机型见兼容性。",
   "description": [
     "SwapMem 通过可手动应用的 swap 容量与冻结策略设置缓解内存压力，并提供独立的 App 后台保护名单。swap 容量是上限，不是新增物理内存，也不会立即预分配全部空间。",
     "保护名单提高挂起 App 的保留优先级，系统仍可能终止 App。参数应用和后台保护均需手动操作，没有开机自启动。",
@@ -24,7 +24,10 @@
     "iOS 15–18",
     "Rootless / RootHide",
     "需要提供内核读写能力的完整越狱环境",
-    "iOS 16–18 实机写入与保护效果待验证"
+    "用户实测：iOS 15 · iPhone 8 Plus",
+    "用户实测：iOS 16 · iPhone XS Max",
+    "用户实测：iOS 17 · iPhone 13 Pro Max",
+    "用户实测：iOS 18 · iPhone 11 Pro"
   ],
   "usage": [
     "安装后彻底关闭并重新打开设置，通常无需 respring。",
@@ -49,7 +52,7 @@
     "en": {
       "name": "SwapMem",
       "tagline": "Manually configure swap capacity, freezer behavior, and background app protection.",
-      "notice": "Changing kernel parameters may cause a reboot or data loss. Users have reported successful application on iOS 15; writes and protection on iOS 16–18 still require device testing.",
+      "notice": "Changing kernel parameters may cause a reboot or data loss. The user reports successful device testing on iOS 15–18; tested models are listed under compatibility.",
       "description": [
         "SwapMem offers manually applied swap capacity and freezer settings to ease memory pressure, plus a separate background app protection list. Capacity is a limit, not additional physical RAM, and is not fully preallocated.",
         "Protection raises the retention priority of suspended apps; the system can still terminate them. Applying parameters and starting protection are manual actions, with no boot startup.",
@@ -67,7 +70,10 @@
         "iOS 15–18",
         "Rootless / RootHide",
         "Requires a full jailbreak with kernel read/write support",
-        "iOS 16–18 writes and protection still require device testing"
+        "User tested: iOS 15 · iPhone 8 Plus",
+        "User tested: iOS 16 · iPhone XS Max",
+        "User tested: iOS 17 · iPhone 13 Pro Max",
+        "User tested: iOS 18 · iPhone 11 Pro"
       ],
       "usage": [
         "Fully close and reopen Settings after installation; a respring is normally unnecessary.",
