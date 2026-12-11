@@ -46,10 +46,10 @@
   "screenshots": [],
   "changelog": [
     {
-      "version": "1.1.0-2",
+      "version": "1.1.0-3",
       "changes": [
-        "自动续签离线授权，并在解锁或网络恢复后重试。",
-        "显示离线到期时间，到期提示刷新授权。",
+        "新增离线授权自动续签，支持解锁或网络恢复后重试。",
+        "显示离线到期时间，到期以红字提示刷新授权。",
         "完善 iOS18 图标设置入口。"
       ]
     },
@@ -159,10 +159,10 @@
       ],
       "changelog": [
         {
-          "version": "1.1.0-2",
+          "version": "1.1.0-3",
           "changes": [
-            "Automatically renew offline authorization and retry after unlock or network recovery.",
-            "Show offline expiry and prompt to refresh when expired.",
+            "Add automatic offline authorization renewal, with retries after unlock or network recovery.",
+            "Show offline expiry and a red prompt to refresh authorization when expired.",
             "Enable the matching icon settings entry on iOS18."
           ]
         },
