@@ -26,7 +26,9 @@
     "在支持的载荷中，可单独开启状态栏玻璃胶囊。",
     "支持动态设置，组件选项随已安装的载荷更新。",
     "简体中文设置支持国际／国内线路切换，购买与授权共用所选线路。",
-    "支持载荷提供的网页入口，可从第三方支持打开独立适配插件下载页。"
+    "支持载荷提供的网页入口，可从第三方支持打开独立适配插件下载页。",
+    "自动续签离线授权，在解锁或网络恢复后重试；显示离线到期时间与到期刷新提示。",
+    "iOS18可显示配套载荷提供的图标设置入口。"
   ],
   "compatibility": [
     "iOS 15／16／17；iOS 18 实验性支持",
@@ -35,7 +37,7 @@
     "iOS 15／16 的 iMessage 候选条覆盖与键盘闪烁为已知问题"
   ],
   "usage": [
-    "首次安装后，联网打开「设置 → LiquidGlass27」并输入激活码。已激活的用户可直接覆盖升级，需要续期时点「刷新授权」。",
+    "首次安装请联网打开「设置 → LiquidGlass27」输入激活码。已有授权可直接升级基座；系统会尝试自动续签离线授权，到期后也可点击红色提示手动刷新授权。",
     "基座和载荷分别更新。「更新通道」默认正式版；要试用新载荷，请选择「测试版」并点「更新版本」，完成后按提示重启服务。",
     "大多数选项即时生效，部分系统缓存界面需要重新打开；启用模块独立参数后可分别调整该模块。",
     "简体中文设置可选择「国际线路」或「国内线路」，购买与授权共用所选线路。国内线路流量有限，不可用时请配置代理后切换国际线路。其他语言自动使用国际线路。",
@@ -43,6 +45,14 @@
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "1.1.0-2",
+      "changes": [
+        "自动续签离线授权，并在解锁或网络恢复后重试。",
+        "显示离线到期时间，到期提示刷新授权。",
+        "完善 iOS18 图标设置入口。"
+      ]
+    },
     {
       "version": "1.1.0-1",
       "changes": [
@@ -130,7 +140,9 @@
         "English, Simplified Chinese, and Traditional Chinese settings",
         "An optional Status Bar Glass Capsules switch for compatible payloads.",
         "Component settings can update with the installed payload.",
-        "Supports payload-provided web links, including independent compatibility-plugin download pages under Third-party Support."
+        "Supports payload-provided web links, including independent compatibility-plugin download pages under Third-party Support.",
+        "Automatic offline authorization renewal with retries after unlock or network recovery, an expiry display, and an expired-authorization prompt.",
+        "Matching iOS18 payloads can expose their icon settings entry."
       ],
       "compatibility": [
         "iOS 15/16/17; experimental iOS 18 support",
@@ -139,13 +151,21 @@
         "iMessage candidate-strip coverage and keyboard flicker on iOS 15/16 are known issues"
       ],
       "usage": [
-        "For a first installation, open Settings → LiquidGlass27 while online and enter your activation code. If already activated, install the update over your existing version and use Refresh Authorization when renewal is needed.",
+        "For a first installation, open Settings → LiquidGlass27 while online and enter your activation code. Existing users can update the base directly. Offline authorization renews automatically when possible; tap the red refresh prompt if it expires.",
         "The base package and payload update separately. Stable is the default channel. To try a beta payload, select Beta, tap Update Version, and restart services when prompted.",
         "Most options apply immediately; some cached system views may need to be reopened. Enable independent parameters to adjust a component separately.",
         "International purchases currently support PayPal only. If PayPal is available in your region, send a direct message on Discord: https://discord.gg/vzWgenGeX6 .",
         "QQ group: 1126594257; Discord: https://discord.gg/vzWgenGeX6 ; Banana repository: https://iyaway.github.io/"
       ],
       "changelog": [
+        {
+          "version": "1.1.0-2",
+          "changes": [
+            "Automatically renew offline authorization and retry after unlock or network recovery.",
+            "Show offline expiry and prompt to refresh when expired.",
+            "Enable the matching icon settings entry on iOS18."
+          ]
+        },
         {
           "version": "1.1.0-1",
           "changes": [
