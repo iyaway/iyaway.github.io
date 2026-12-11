@@ -5,12 +5,14 @@
   "tagline": "iOS27 风格手电筒面板，斜拖同时调节亮度与已适配机型的光束宽度。",
   "developer": "Banana",
   "tint": "#B4A3EE",
-  "notice": "本插件目前已适配 iPhone 14 Pro、14 Pro Max、15 Pro、15 Pro Max 的光束宽度调节，适用 iOS 16–17。这是插件适配范围，不是硬件能力上限。既有光束功能已在15 Pro／iOS17.3.1／RootHide实测；1.1.0新界面与二维拖动仅完成本地界面验证，iOS15–17真机兼容和同时调光同步仍待验证。设置重载按钮也未完成真机权限验证；若失败，请使用越狱工具重启用户空间。",
+  "notice": "本插件目前已适配 iPhone 14 Pro、14 Pro Max、15 Pro、15 Pro Max 的光束宽度调节，适用 iOS 16–17。这是插件适配范围，不是硬件能力上限。既有光束功能已在15 Pro／iOS17.3.1／RootHide实测。修订后已有用户反馈暂未再卡 watchdog，观察时间有限，不代表长期稳定性已完全验证。横屏、自动展开及其他机型／系统仍待完整真机验收。设置重载按钮也未完成真机权限验证；若失败，请使用越狱工具重启用户空间。",
   "description": [
     "在 iOS15–17 上使用 iOS27 风格的手电筒面板，直接开关灯、调节亮度，并在已适配机型上改变实际照明光斑的宽度。",
     "有原生手电筒灵动岛活动时从岛内展开；无原生活动或无灵动岛时使用类似胶囊的入口。"
   ],
   "features": [
+    "亮灯后自动展开默认开启，可在设置中关闭；关闭后仍可手动展开。",
+    "支持左右横屏，面板从侧边弹性展开与收起，旋转时保持显示。",
     "紧凑面板、彩边光束、弧形刻度与触摸回弹动画。",
     "点击图标开关灯；上下拖动调亮度，左右拖动调宽度，斜拖同时改变两项。",
     "小幅抖动过滤，拖动松手不触发开关；长按图标可输入亮度百分比。",
@@ -22,16 +24,24 @@
     "光束宽度：本插件目前适配14 Pro／14 Pro Max／15 Pro／15 Pro Max，适用iOS16–17。",
     "当前版本在其他目标机型仅提供亮度；不据此判断更新机型的硬件能力。",
     "Rootless／RootHide，分别安装对应包；需要PreferenceLoader。",
-    "既有版本的开关、亮度与真实光束已由用户在15 Pro／iOS17.3.1／RootHide实测。1.1.0新界面与二维拖动的iOS15–17真机效果，以及其他机型／系统与Rootless，待完整验证；新界面资源不可用时回退旧绘制。"
+    "既有版本的开关、亮度与真实光束已由用户在15 Pro／iOS17.3.1／RootHide实测。修订后有用户反馈暂未再卡 watchdog，长期稳定性仍在观察；横屏、自动展开、其他机型／系统与Rootless待完整真机验收。新界面资源不可用时回退旧绘制。"
   ],
   "usage": [
     "首次安装或光束后端未就绪时，可在设置中尝试“重载面板与光束服务”。操作会中断手电筒、播放或拍摄并重载界面；若提示失败，请使用越狱工具重启用户空间。",
-    "进入“设置 → Flashlight18”，插件默认开启。光束宽度默认关闭，已适配机型需另行开启。",
-    "从系统入口开灯，点击或长按顶部入口展开。点击大手电筒开关灯，上下拖动调亮度，左右拖动调宽度；斜拖可同时改变两项。",
+    "进入“设置 → Flashlight18”，插件及“亮灯后自动展开”默认开启。光束宽度默认关闭，已适配机型需另行开启。",
+    "从系统入口开灯后自动展开面板；关闭自动展开设置后，可点击或长按顶部／侧边入口手动展开。点击大手电筒开关灯，上下拖动调亮度，左右拖动调宽度；斜拖可同时改变两项。",
     "拖动松手不会触发开关；新界面长按大手电筒可输入亮度百分比。光束宽度仅在已适配机型开启对应设置后生效。"
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "1.2.0",
+      "changes": [
+        "新增“亮灯后自动展开”设置，默认开启，可随时关闭。",
+        "支持左右横屏与侧边弹性展开、收起，旋转时保持面板显示。",
+        "改善手电筒关闭过程中的稳定性。"
+      ]
+    },
     {
       "version": "1.1.0",
       "changes": [
@@ -60,12 +70,14 @@
     "en": {
       "name": "Flashlight18",
       "tagline": "An iOS 27-style flashlight panel with simultaneous brightness and beam-width dragging on adapted models.",
-      "notice": "This tweak currently adapts beam-width control for iPhone 14 Pro, 14 Pro Max, 15 Pro and 15 Pro Max on iOS 16–17. This is the tweak's adaptation range, not a hardware capability limit. Existing beam control was tested on 15 Pro / iOS 17.3.1 / RootHide. The new 1.1.0 interface and two-axis gestures have local UI validation only; iOS 15–17 device compatibility and simultaneous light-output synchronization await testing. The reload button also awaits on-device permission testing. If it fails, reboot userspace with your jailbreak tool.",
+      "notice": "This tweak currently adapts beam-width control for iPhone 14 Pro, 14 Pro Max, 15 Pro and 15 Pro Max on iOS 16–17. This is the tweak's adaptation range, not a hardware capability limit. Existing beam control was tested on 15 Pro / iOS 17.3.1 / RootHide. A user reports no further watchdog stalls so far after the revision; observation is limited and does not establish long-term stability. Landscape, automatic expansion and other device/system combinations await full device validation. The reload button also awaits on-device permission testing. If it fails, reboot userspace with your jailbreak tool.",
       "description": [
         "An iOS 27-style flashlight panel for iOS 15–17, with direct on/off, brightness adjustment and real beam-width control on adapted models.",
         "Expands inside the native flashlight Dynamic Island activity when available; otherwise uses a capsule-style entry."
       ],
       "features": [
+        "Automatic expansion when lit is on by default and can be disabled in Settings; manual expansion remains available.",
+        "Supports both landscape orientations with spring opening and closing at the side, keeping the panel visible during rotation.",
         "Compact panel with a rainbow-edged beam, curved indicators and touch-return animations.",
         "Tap to toggle; drag vertically for brightness, horizontally for width, or diagonally to adjust both.",
         "Filters small movements and prevents toggling on drag release. Hold the icon to enter a brightness percentage.",
@@ -77,15 +89,23 @@
         "Beam-width adaptation currently covers iPhone 14 Pro / 14 Pro Max / 15 Pro / 15 Pro Max on iOS 16–17.",
         "This release provides brightness only on other target models; the adaptation list does not limit newer hardware capabilities.",
         "Rootless / RootHide: install the matching package. Requires PreferenceLoader.",
-        "Existing on/off, brightness and physical beam control were user-tested on 15 Pro / iOS 17.3.1 / RootHide. The new 1.1.0 interface and two-axis gestures on iOS 15–17, other devices and Rootless await full device validation. Unavailable interface resources fall back to the previous drawing."
+        "Existing on/off, brightness and physical beam control were user-tested on 15 Pro / iOS 17.3.1 / RootHide. A user reports no further watchdog stalls so far after the revision; long-term stability remains under observation. Landscape, automatic expansion, other devices/systems and Rootless await full device validation. Unavailable interface resources fall back to the previous drawing."
       ],
       "usage": [
         "After first installation or when beam control is not ready, try Reload panel and beam services in Settings. It interrupts the flashlight, playback or recording and reloads the interface. If it fails, reboot userspace with your jailbreak tool.",
-        "Open Settings → Flashlight18. The tweak is enabled by default; enable beam width separately on adapted models, as it is off by default.",
-        "Turn on the flashlight, then tap or hold the top entry. Tap the large icon to toggle, drag vertically for brightness, horizontally for width, or diagonally to adjust both.",
+        "Open Settings → Flashlight18. The tweak and automatic expansion when lit are on by default. Enable beam width separately on adapted models, as it is off by default.",
+        "Turn on the flashlight to expand automatically. With that setting off, tap or hold the top/side entry to expand manually. Tap the large icon to toggle, drag vertically for brightness, horizontally for width, or diagonally to adjust both.",
         "Releasing a drag does not toggle the light. Hold the large icon in the new interface to enter a brightness percentage. Beam width requires an adapted model and its separate setting to be enabled."
       ],
       "changelog": [
+        {
+          "version": "1.2.0",
+          "changes": [
+            "Adds automatic expansion when the flashlight turns on, enabled by default and adjustable in Settings.",
+            "Supports both landscape orientations with spring opening and closing at the side, keeping the panel visible during rotation.",
+            "Improves stability when turning off the flashlight."
+          ]
+        },
         {
           "version": "1.1.0",
           "changes": [
