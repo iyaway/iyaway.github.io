@@ -47,6 +47,16 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "1.1.1-5",
+      "changes": [
+        "修复部分iOS 15设备启动或导出渲染诊断时异常重启的问题，保留原有诊断与性能统计。",
+        "加载异常改为醒目红字提示，方便发现问题并导出诊断。",
+        "完善加载诊断，补充组件版本、方案及失败文件，区分读取失败与完整性校验失败。",
+        "改善启动阶段文件暂时不可读时的自动重试处理。",
+        "调整离线授权提醒：仅到期当天显示“离线授权今天到期”，过期后提示刷新授权。"
+      ]
+    },
+    {
       "version": "1.1.1",
       "changes": [
         "加载异常改为醒目红字提示，方便发现问题并导出诊断。",
@@ -169,6 +179,16 @@
         "QQ group: 1126594257; Discord: https://discord.gg/vzWgenGeX6 ; Banana repository: https://iyaway.github.io/"
       ],
       "changelog": [
+        {
+          "version": "1.1.1-5",
+          "changes": [
+            "Fix unexpected restarts during startup or rendering diagnostic export on some iOS 15 devices, while preserving existing diagnostics and performance statistics.",
+            "Show prominent red warnings for loading errors, making issues easier to identify and diagnostics easier to export.",
+            "Expand loading diagnostics with component versions, variants and affected files, distinguishing read failures from integrity failures.",
+            "Improve automatic retries when files are temporarily unreadable during startup.",
+            "Show the red “Offline authorization expires today” reminder only on the expiry day, and prompt a refresh after expiry."
+          ]
+        },
         {
           "version": "1.1.1",
           "changes": [
