@@ -2,11 +2,11 @@
   "package": "com.iyaway.swapmem",
   "name": "SwapMem",
   "web_name": "SwapMem",
-  "tagline": "自动或手动调整 swap 与冻结策略，并恢复 App 后台保护。",
+  "tagline": "可选 SWAP 回收策略，查看实际用量，并维护 App 后台保护。",
   "developer": "gavin & Banana",
   "tint": "#FF3B30",
   "notice_style": "warning",
-  "notice": "自动模式默认开启：安装或升级并加载服务后，会尝试应用已保存参数，可在设置关闭。内核调整可能导致重启或数据风险。已列机型为既有版本用户实测，不代表本版全部功能已验证；新增多开兼容尚未完成实机验证，连续 Panic 熔断未主动触发验证。",
+  "notice": "自动模式默认开启：安装或升级后可能应用保存配置，可在设置关闭，熔断记录保留。新增自然回收效果与实际目录识别尚待实机验证；此前特定设备的 Panic 尚未定因，本版不宣称修复。内核调整可能导致重启或数据风险。",
   "description": [
     "SwapMem 提供 swap 容量、冻结策略与 App 保护名单。容量是上限，不是新增物理内存，也不预分配全部空间；保护提高挂起 App 的保留优先级，系统仍可能终止它们。",
     "自动模式默认开启，在越狱环境启动后校验并应用保存配置，恢复此前已开启的 App 保护；手动停止的名单不自动拉起。可关闭自动模式，当前已应用的参数不会因此回滚。",
@@ -15,6 +15,8 @@
   ],
   "features": [
     "640 MB、1 GB、2 GB、4 GB 四档容量上限",
+    "自然回收／保留文件可选，默认沿用保留文件",
+    "实际已分配、已用、空闲与磁盘文件数，另列检测时的内核在用数",
     "兼容更多 App 与多开场景，保护名单选择更清晰",
     "默认开启、可关闭的自动应用与保护恢复",
     "连续 Panic 熔断、异常状态暂停与手动解除",
@@ -23,7 +25,8 @@
     "只读检测、手动应用、读回确认及分阶段状态",
     "首次功能说明、红色应用按钮、作者主页及社区入口",
     "简体中文、繁體中文与 English",
-    "更完整的失败原因、写入保护提示与运行依赖"
+    "更完整的失败原因、写入保护提示与运行依赖",
+    "只读统计刷新、采样时间与策略更改后的重新检测"
   ],
   "compatibility": [
     "iOS 15–18",
@@ -37,16 +40,26 @@
   ],
   "usage": [
     "安装后彻底关闭并重开设置，通常无需 respring。自动模式默认开启，服务加载约 15 秒后会尝试自动应用；不需要时请关闭。",
-    "手动更改容量或应用级交换目标后，先只读检测，再点击红色“应用本次设置”并确认；保存选项和检测本身不写内核。",
+    "手动更改容量、回收策略或应用级交换目标后，先只读检测，再点击红色“应用本次设置”并确认；保存选项和检测本身不写内核。",
+    "自然回收恢复本机已验证的默认阈值，由系统按需回收空闲文件；保留文件禁止常规回收。选择不会立即执行，文件数也不保证马上下降。",
     "首次使用 App 保护时，选择名单并手动开启；以后自动模式恢复此前开启的名单。已冻结的 App 先打开一次再切后台。",
     "连续 Panic 或异常暂停时查看自动状态与日志，排查后明确解除写入保护；解除本身不立即写内核。",
     "升级会停止旧管理，并按升级前实际状态恢复；此前未运行则不启动，受熔断保护时暂停恢复。",
     "应用级交换开关在 iOS 15 隐藏且不写入，16–18 可选开启或关闭；实际换出能力取决于平台支持。",
     "与原 SwapFix 避免并行使用，曾安装者先卸载并完整重启。",
-    "“已保护”数量表示当前被管理器确认保护的 App 数量，不是阻止系统终止 App 的累计次数。"
+    "“已保护”数量表示当前被管理器确认保护的 App 数量，不是阻止系统终止 App 的累计次数。",
+    "实际用量按系统当前读数显示。磁盘文件数可能含旧文件，不等于内核在用数；后者仅在完整检测时核对。刷新统计只读，各项采样时间分别显示。"
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "1.2.0",
+      "changes": [
+        "新增 SWAP 回收策略，可选自然回收或保留文件，默认沿用保留文件。",
+        "新增实际 SWAP 用量与文件数显示，区分系统已分配、已用和检测时的内核在用数量。",
+        "新增只读统计刷新与采样时间；切换策略后需重新检测，写入保护持续生效。"
+      ]
+    },
     {
       "version": "1.1.1",
       "changes": [
@@ -75,8 +88,8 @@
   "locales": {
     "en": {
       "name": "SwapMem",
-      "tagline": "Automatically or manually configure swap, freezer behavior, and background app protection.",
-      "notice": "Automatic mode defaults on and attempts to apply saved settings after installation or upgrade when its service loads. Disable it in Settings if desired. Kernel changes may cause a reboot or data loss. Listed models reflect earlier-release user tests, not validation of every feature in this release. The new cloned-app compatibility has not completed device validation, and the consecutive-panic cutoff has not been deliberately triggered for testing.",
+      "tagline": "Choose swap reclamation behavior, view actual usage, and maintain background app protection.",
+      "notice": "Automatic mode defaults on and may apply saved settings after installation or upgrade. It can be disabled in Settings, and safety cutoff records are retained. Natural reclamation effects and actual directory detection still need device validation. Previously reported panics on a specific device remain unresolved; this release does not claim a fix. Kernel changes may cause reboots or data loss.",
       "description": [
         "SwapMem provides swap capacity, freezer settings, and an app protection list. Capacity is a limit, not additional physical RAM, and is not preallocated. Protection raises suspended apps’ retention priority; the system can still terminate them.",
         "Automatic mode defaults on. At jailbreak startup it checks and applies saved settings and restores previously started app protection. A manually stopped list is not restored. Turning automatic mode off does not undo current kernel changes.",
@@ -85,6 +98,8 @@
       ],
       "features": [
         "640 MB, 1 GB, 2 GB, and 4 GB capacity limits",
+        "Choose natural reclamation or retain files; retaining files remains the default",
+        "Actual allocated, used, and available swap plus disk file counts, separate from active files verified at the last check",
         "Compatibility with more apps and cloned-app setups, with clearer protection list selection",
         "Optional automatic application and protection restoration, enabled by default",
         "Consecutive-panic cutoff, abnormal-state pauses, and manual recovery",
@@ -93,7 +108,8 @@
         "Read-only checks, manual application, readback confirmation, and detailed status",
         "First-entry guide, red Apply button, author profile, and community links",
         "English, Simplified Chinese, and Traditional Chinese",
-        "More complete failure reasons, write-protection messages, and runtime dependencies"
+        "More complete failure reasons, write-protection messages, and runtime dependencies",
+        "Read-only usage refresh, sample times, and a new check after changing policy"
       ],
       "compatibility": [
         "iOS 15–18",
@@ -107,15 +123,25 @@
       ],
       "usage": [
         "Fully close and reopen Settings after installation; a respring is normally unnecessary. Automatic mode defaults on and attempts application about 15 seconds after the service loads. Disable it if desired.",
-        "After changing capacity or application-level swap settings, run a read-only check and confirm with the red Apply button. Saving options and checking alone do not write to the kernel.",
+        "After changing capacity, reclamation policy, or application-level swap settings, run a read-only check and confirm with the red Apply button. Saving options and checking alone do not write to the kernel.",
+        "Natural reclamation restores this kernel’s verified default thresholds so the system can reclaim idle files when needed. Retain files disables normal reclamation. Selecting does not apply immediately, and file counts need not drop at once.",
         "To first protect apps, select a list and start it manually. Automatic mode subsequently restores previously started protection. Open frozen apps once before backgrounding them.",
         "If panic or abnormal-state protection pauses writes, inspect status and diagnostics, investigate, then explicitly reset protection. Resetting does not immediately write.",
         "Upgrades stop the old manager and restore its actual previous running state. A stopped manager stays stopped, and safety cutoffs defer restoration.",
         "The application-level swap switch is hidden and never written on iOS 15. On iOS 16–18 it can request on or off; actual swapping capabilities depend on the platform.",
         "Avoid running alongside the original SwapFix. Remove it and fully reboot before switching.",
-        "The protected-app count shows apps currently confirmed as protected by the manager; it is not a cumulative count of prevented terminations."
+        "The protected-app count shows apps currently confirmed as protected by the manager; it is not a cumulative count of prevented terminations.",
+        "Actual usage comes from current system readings. Disk entries may include old files and differ from the active kernel count, which is verified only during a full check. Usage refresh is read-only, with separate sample times."
       ],
       "changelog": [
+        {
+          "version": "1.2.0",
+          "changes": [
+            "Added a choice between natural swap reclamation and retaining files; retaining files remains the default.",
+            "Added actual swap usage and file counts, distinguishing system allocation, usage, and active files verified at the last check.",
+            "Added read-only usage refresh and sample times; changing policy requires a new check and preserves write protection."
+          ]
+        },
         {
           "version": "1.1.1",
           "changes": [
