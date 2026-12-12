@@ -5,7 +5,7 @@
   "tint": "#3185E8",
   "tagline": "为 iOS 15–18 带来可独立调节的液态玻璃界面。",
   "notice_style": "warning",
-  "notice": "如安装后没有玻璃效果，请先查看插件设置顶部的渲染状态。显示保护状态时按提示处理；若显示初始化异常或状态未知，请导出诊断文件，并附上相关 .ips 日志。",
+  "notice": "如安装后没有玻璃效果，请查看设置顶部的渲染状态与红字提示。按提示处理保护状态；若玻璃未正常加载，请导出渲染诊断给开发者。发生崩溃时可附上已有的 .ips 日志。",
   "description": [
     "LiquidGlass27 为系统界面及 App 中的标准组件带来液态玻璃外观，可按喜好统一调整，也可为不同模块单独配置。",
     "覆盖导航与工具栏、底栏、按钮、搜索、菜单、桌面及锁屏等场景，保留原生内容与交互；具体功能随系统版本、机型和 App 使用的组件而变化。"
@@ -27,8 +27,9 @@
     "支持动态设置，组件选项随已安装的载荷更新。",
     "简体中文设置支持国际／国内线路切换，购买与授权共用所选线路。",
     "支持载荷提供的网页入口，可从第三方支持打开独立适配插件下载页。",
-    "自动续签离线授权，在解锁或网络恢复后重试；显示离线到期时间与到期刷新提示。",
-    "iOS18可显示配套载荷提供的图标设置入口。"
+    "自动续签离线授权，在解锁或网络恢复后重试；仅到期当天显示红字提醒，过期后提示刷新授权。",
+    "iOS18可显示配套载荷提供的图标设置入口。",
+    "醒目的玻璃加载异常提示及更完整的可导出加载诊断。"
   ],
   "compatibility": [
     "iOS 15／16／17；iOS 18 实验性支持",
@@ -37,7 +38,7 @@
     "iOS 15／16 的 iMessage 候选条覆盖与键盘闪烁为已知问题"
   ],
   "usage": [
-    "首次安装请联网打开「设置 → LiquidGlass27」输入激活码。已有授权可直接升级基座；系统会尝试自动续签离线授权，到期后也可点击红色提示手动刷新授权。",
+    "首次安装请联网打开「设置 → LiquidGlass27」输入激活码。已有授权可直接升级基座；系统会尝试自动续签离线授权，到期后也可在设置中手动刷新授权。",
     "基座和载荷分别更新。「更新通道」默认正式版；要试用新载荷，请选择「测试版」并点「更新版本」，完成后按提示重启服务。",
     "大多数选项即时生效，部分系统缓存界面需要重新打开；启用模块独立参数后可分别调整该模块。",
     "简体中文设置可选择「国际线路」或「国内线路」，购买与授权共用所选线路。国内线路流量有限，不可用时请配置代理后切换国际线路。其他语言自动使用国际线路。",
@@ -45,6 +46,15 @@
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "1.1.1",
+      "changes": [
+        "加载异常改为醒目红字提示，方便发现问题并导出诊断。",
+        "完善加载诊断，补充组件版本、方案及失败文件，区分读取失败与完整性校验失败。",
+        "改善启动阶段文件暂时不可读时的自动重试处理。",
+        "调整离线授权提醒：仅到期当天显示“离线授权今天到期”，过期后提示刷新授权。"
+      ]
+    },
     {
       "version": "1.1.0-3",
       "changes": [
@@ -120,7 +130,7 @@
     "en": {
       "name": "LiquidGlass27",
       "tagline": "Customizable Liquid Glass styling for iOS 15–18.",
-      "notice": "If glass effects are missing after installation, check the rendering status at the top of the tweak’s Settings page. Follow the instructions for a protection state. For initialization errors or an unknown state, export diagnostics and include relevant .ips logs.",
+      "notice": "If glass effects are missing after installation, check the rendering status and red warning at the top of Settings. Follow the protection-state instructions when shown. If glass has not loaded correctly, export rendering diagnostics for the developer. Include an existing .ips log if a crash occurred.",
       "description": [
         "LiquidGlass27 brings Liquid Glass styling to system interfaces and standard app components, with shared settings or independent adjustments for each component.",
         "Styles navigation and toolbars, tab bars, buttons, search, menus, the Home Screen, and the Lock Screen while preserving native content and interaction. Availability varies by iOS version, device, and app components."
@@ -141,8 +151,9 @@
         "An optional Status Bar Glass Capsules switch for compatible payloads.",
         "Component settings can update with the installed payload.",
         "Supports payload-provided web links, including independent compatibility-plugin download pages under Third-party Support.",
-        "Automatic offline authorization renewal with retries after unlock or network recovery, an expiry display, and an expired-authorization prompt.",
-        "Matching iOS18 payloads can expose their icon settings entry."
+        "Automatic offline authorization renewal with retries after unlock or network recovery, a red reminder on the expiry day, and a refresh prompt after expiry.",
+        "Matching iOS18 payloads can expose their icon settings entry.",
+        "Prominent glass-loading error warnings and more detailed exportable loading diagnostics."
       ],
       "compatibility": [
         "iOS 15/16/17; experimental iOS 18 support",
@@ -151,13 +162,22 @@
         "iMessage candidate-strip coverage and keyboard flicker on iOS 15/16 are known issues"
       ],
       "usage": [
-        "For a first installation, open Settings → LiquidGlass27 while online and enter your activation code. Existing users can update the base directly. Offline authorization renews automatically when possible; tap the red refresh prompt if it expires.",
+        "For a first installation, open Settings → LiquidGlass27 while online and enter your activation code. Existing users can update the base directly. Offline authorization renews automatically when possible; use Refresh Authorization in Settings if it expires.",
         "The base package and payload update separately. Stable is the default channel. To try a beta payload, select Beta, tap Update Version, and restart services when prompted.",
         "Most options apply immediately; some cached system views may need to be reopened. Enable independent parameters to adjust a component separately.",
         "International purchases currently support PayPal only. If PayPal is available in your region, send a direct message on Discord: https://discord.gg/vzWgenGeX6 .",
         "QQ group: 1126594257; Discord: https://discord.gg/vzWgenGeX6 ; Banana repository: https://iyaway.github.io/"
       ],
       "changelog": [
+        {
+          "version": "1.1.1",
+          "changes": [
+            "Show prominent red warnings for loading errors, making issues easier to identify and diagnostics easier to export.",
+            "Expand loading diagnostics with component versions, variants and affected files, distinguishing read failures from integrity failures.",
+            "Improve automatic retries when files are temporarily unreadable during startup.",
+            "Show the red “Offline authorization expires today” reminder only on the expiry day, and prompt a refresh after expiry."
+          ]
+        },
         {
           "version": "1.1.0-3",
           "changes": [
