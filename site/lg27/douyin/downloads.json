@@ -1,0 +1,45 @@
+{
+  "package": "iya.banana.liquidglass27.dy",
+  "versions": [
+    "0.1.11"
+  ],
+  "compatibility": {
+    "minimumIOS": "15.0",
+    "maximumIOSExclusive": "18.0",
+    "supportedIOSMajors": [
+      15,
+      16,
+      17
+    ],
+    "unsupportedIOSMajors": [
+      18
+    ],
+    "notice": {
+      "zh-Hans": "本版本不支持 iOS18，请勿在 iOS18 安装。",
+      "zh-Hant": "此版本不支援 iOS18，請勿在 iOS18 安裝。",
+      "en": "This version does not support iOS18. Do not install it on iOS18."
+    },
+    "deviceFeedback": "iOS17 user tested",
+    "glassRuntime": "LG27 Dev70 or a later payload providing equivalent SDK support"
+  },
+  "files": [
+    {
+      "version": "0.1.11",
+      "scheme": "roothide",
+      "path": "lg27/douyin/debs/0.1.11/LiquidGlass27Douyin_0.1.11_roothide.deb",
+      "sha256": "7846e68856e9dd71103d38857f2ff4f41c3d0abba72b0e178370872ea29218bb",
+      "bytes": 119270,
+      "package": "iya.banana.liquidglass27.dy",
+      "architecture": "iphoneos-arm64e"
+    },
+    {
+      "version": "0.1.11",
+      "scheme": "rootless",
+      "path": "lg27/douyin/debs/0.1.11/LiquidGlass27Douyin_0.1.11_rootless.deb",
+      "sha256": "055067b9c370bbd36b3108f7bbee1a86d13069ac7a056e5367bcd6a172a2417a",
+      "bytes": 119402,
+      "package": "iya.banana.liquidglass27.dy",
+      "architecture": "iphoneos-arm64"
+    }
+  ]
+}
