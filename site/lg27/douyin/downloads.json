@@ -20,7 +20,7 @@
       "en": "This version does not support iOS18. Do not install it on iOS18."
     },
     "deviceFeedback": "iOS17 user tested",
-    "glassRuntime": "LG27 Dev70 or a later payload providing equivalent SDK support"
+    "glassRuntime": "LG27 Dev70, 1.1.1 Beta1, or a newer payload providing equivalent SDK support"
   },
   "files": [
     {
