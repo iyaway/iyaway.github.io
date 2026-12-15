@@ -1,6 +1,7 @@
 {
   "package": "iya.banana.liquidglass27.dy",
   "versions": [
+    "0.1.13",
     "0.1.12-1",
     "0.1.11"
   ],
@@ -20,10 +21,28 @@
       "zh-Hant": "此版本不支援 iOS18，請勿在 iOS18 安裝。",
       "en": "This version does not support iOS18. Do not install it on iOS18."
     },
-    "deviceFeedback": "iOS17 feedback applies to 0.1.11; 0.1.12-1 device validation is pending",
+    "deviceFeedback": "iOS17 feedback applies to 0.1.11; 0.1.13 device validation is pending",
     "glassRuntime": "LG27 Dev70, 1.1.1 Beta1, or a newer payload providing equivalent SDK support"
   },
   "files": [
+    {
+      "version": "0.1.13",
+      "scheme": "roothide",
+      "path": "lg27/douyin/debs/0.1.13/LiquidGlass27Douyin_0.1.13_roothide.deb",
+      "sha256": "b752fcc90e6471138fd4c24ffc50b019b7f309584750228ce6ffece13d495795",
+      "bytes": 126998,
+      "package": "iya.banana.liquidglass27.dy",
+      "architecture": "iphoneos-arm64e"
+    },
+    {
+      "version": "0.1.13",
+      "scheme": "rootless",
+      "path": "lg27/douyin/debs/0.1.13/LiquidGlass27Douyin_0.1.13_rootless.deb",
+      "sha256": "32eb0b2767f06b4d02e9dffbba28effd4bf50e308d22219446a1db6ee2a51821",
+      "bytes": 128520,
+      "package": "iya.banana.liquidglass27.dy",
+      "architecture": "iphoneos-arm64"
+    },
     {
       "version": "0.1.12-1",
       "scheme": "roothide",
