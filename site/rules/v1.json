@@ -1,1 +1,1 @@
-{"schema":1,"revision":1,"apps":{},"widgets":{}}
+{"schema":1,"revision":2,"apps":{"m.qidian.QDReaderAppStore":{"name":"起点读书","rules":[{"id":"qidian-bookshelf-root-background","match":{"class":"UIView","parent":"UIViewControllerWrapperView","controller":"QDBookShelfViewController"},"set":{"backgroundColor":"clear"}}]}},"widgets":{}}
