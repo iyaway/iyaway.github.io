@@ -1,0 +1,86 @@
+{
+  "package": "iya.banana.otaprefguard",
+  "name": "OTA更新屏蔽",
+  "web_name": "OTA更新屏蔽",
+  "tagline": "在系统设置中屏蔽 OTA 更新，支持恢复原值。",
+  "developer": "Banana",
+  "tint": "#1C6EF2",
+  "notice_style": "warning",
+  "notice": "iOS 17、18 已由用户实测；iOS 15、16 尚未实测。安装后需在设置中手动启用。请先关闭系统更新的自动下载和安装；不要与 OTADisabler 同用，卸载前请恢复并确认无冲突。",
+  "description": [
+    "OTA更新屏蔽提供系统设置入口，可查看当前状态、应用屏蔽配置，并在需要时恢复原值。",
+    "提供 Rootless 与 RootHide 两种安装包，界面支持简体中文、繁体中文和英文。安装或打开设置页不会自动启用。"
+  ],
+  "features": [
+    "设置内查看屏蔽配置和原值备份状态。",
+    "应用前保存原值，重复应用不会覆盖首次备份。",
+    "恢复时保留其他程序的改动；存在冲突会明确提示，并保留备份。",
+    "设置入口图标与三语名称随系统语言显示。",
+    "操作前确认，失败时显示结果；不自动重启设备或界面。"
+  ],
+  "compatibility": [
+    "适配目标：iOS 15–18；最低系统 iOS 15.0。",
+    "iOS 17、18 已由用户实测；iOS 15、16 尚未实测。",
+    "提供 Rootless／RootHide 对应版本，需要 PreferenceLoader。",
+    "实测反馈不代表全部机型、系统小版本及越狱环境组合均已验证。"
+  ],
+  "usage": [
+    "安装对应越狱环境的包，进入「设置 → OTA更新屏蔽」。",
+    "先在系统「软件更新 → 自动更新」中关闭自动下载和安装。",
+    "点击「应用 OTA 偏好」并确认，然后在本机「软件更新」中确认效果；不要下载或安装系统更新。",
+    "卸载前点击「恢复原值」，确认无冲突且原值备份已移除，再卸载。",
+    "不要与原版或转换版 OTADisabler 同用。"
+  ],
+  "screenshots": [],
+  "changelog": [
+    {
+      "version": "0.2.0",
+      "changes": [
+        "在系统设置中查看状态、启用 OTA 更新屏蔽与恢复原值。",
+        "提供 Rootless／RootHide 版本，支持简体中文、繁体中文与英文界面。",
+        "iOS 17、18 已由用户实测；iOS 15、16 尚未实测。"
+      ]
+    }
+  ],
+  "locales": {
+    "en": {
+      "name": "OTA Update Blocker",
+      "tagline": "Block OTA updates from Settings with an option to restore original values.",
+      "notice": "User-tested on iOS 17 and 18; iOS 15 and 16 remain untested. Enable manually in Settings after installation. First turn off automatic update downloads and installation. Do not use with OTADisabler. Restore and resolve any conflicts before uninstalling.",
+      "description": [
+        "OTA Update Blocker adds a Settings page to view the current state, apply update-blocking preferences and restore original values when needed.",
+        "Includes separate Rootless and RootHide packages with English, Simplified Chinese and Traditional Chinese interfaces. Installing the package or opening its page does not enable it automatically."
+      ],
+      "features": [
+        "View the current configuration and original-backup state in Settings.",
+        "Save original values before applying; repeated application keeps the first backup.",
+        "Preserve changes made by other software during restore, report conflicts and retain the backup when needed.",
+        "Localized Settings entry and page with a matching icon.",
+        "Confirmation before changes and clear failure results, without automatic device or interface restarts."
+      ],
+      "compatibility": [
+        "Targets iOS 15–18, with a minimum of iOS 15.0.",
+        "User-tested on iOS 17 and 18; iOS 15 and 16 remain untested.",
+        "Separate Rootless and RootHide packages. Requires PreferenceLoader.",
+        "User reports do not establish validation for every device, point release or jailbreak environment."
+      ],
+      "usage": [
+        "Install the package matching your jailbreak environment, then open Settings → OTA Update Blocker.",
+        "First turn off automatic downloads and installation in Software Update → Automatic Updates.",
+        "Tap Apply OTA preferences and confirm, then check Software Update on your device. Do not download or install an update.",
+        "Before uninstalling, use Restore original values and confirm that no conflicts or original backup remain.",
+        "Do not use with original or converted OTADisabler packages."
+      ],
+      "changelog": [
+        {
+          "version": "0.2.0",
+          "changes": [
+            "View status, enable OTA update blocking and restore original values from Settings.",
+            "Includes Rootless and RootHide packages with Simplified Chinese, Traditional Chinese and English interfaces.",
+            "User-tested on iOS 17 and 18; iOS 15 and 16 remain untested."
+          ]
+        }
+      ]
+    }
+  }
+}
