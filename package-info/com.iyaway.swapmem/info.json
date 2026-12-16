@@ -53,6 +53,12 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "1.2.1",
+      "changes": [
+        "增强参数自动检测的兼容性，支持更多 iOS 15 系统版本。"
+      ]
+    },
+    {
       "version": "1.2.0",
       "changes": [
         "新增 SWAP 回收策略，可选自然回收或保留文件，默认沿用保留文件。",
@@ -134,6 +140,12 @@
         "Actual usage comes from current system readings. Disk entries may include old files and differ from the active kernel count, which is verified only during a full check. Usage refresh is read-only, with separate sample times."
       ],
       "changelog": [
+        {
+          "version": "1.2.1",
+          "changes": [
+            "Improved automatic parameter detection compatibility across more iOS 15 versions."
+          ]
+        },
         {
           "version": "1.2.0",
           "changes": [
