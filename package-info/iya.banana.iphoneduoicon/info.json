@@ -95,7 +95,9 @@
     "胶囊电量支持自定义前缀和后缀，星环顶部电量可选择显示百分号。",
     "加入越南语界面，覆盖设置、更新引导、弹窗和胶囊状态文字。越南语翻译：Kitsudo。",
     "新增可选越南农历，支持数字或越南语月日，并标记闰月。",
-    "右侧胶囊新增「当前网络名称」预设，随连接显示 Wi-Fi 名称或当前数据卡的运营商名。"
+    "右侧胶囊新增「当前网络名称」预设，随连接显示 Wi-Fi 名称或当前数据卡的运营商名。",
+    "可独立在桌面、锁屏或控制中心同时隐藏 Lunora 与原生状态栏，默认关闭，App 内显示设置保持原样",
+    "右侧内容支持日期与时间＋日期预设、独立日期格式及 {date} 字段，胶囊和星环分别保存"
   ],
   "compatibility": [
     "iOS 15.1–26（主包不支持 iOS 15.0.x）",
@@ -136,10 +138,19 @@
     "在“时间／日期”或农历样式中设置独立农历格式：d/M 为数字日月，ddd/MMM 为汉字日月，留空沿用原有显示预设。",
     "音量边框位于“左侧信息胶囊 → 模块设置 → 音量”；左侧 Wi-Fi 底边标记位于“状态图标与边框”，活动标记样式位于“显示与交互”。",
     "右侧 Wi-Fi 底边标记用于胶囊模式，在 Duo 的网络设置中开启；来电专属显示在“右侧显示”中开启，支持胶囊、星环与 mini Dock。新选项默认保留原有效果。",
-    "需恢复初始配置时，先在维护页导出配置备份，再选择“彻底重置配置”并确认。重置后主开关关闭，不会自动注销；已导出的备份与启动失败保护保留。"
+    "需恢复初始配置时，先在维护页导出配置备份，再选择“彻底重置配置”并确认。重置后主开关关闭，不会自动注销；已导出的备份与启动失败保护保留。",
+    "在设置 → Lunora → 按场景隐藏状态栏中选择需要隐藏的场景；在右侧内容中选择日期或时间＋日期，并通过日期格式或 {date} 自定义显示。"
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "1.1.10",
+      "changes": [
+        "新增按场景隐藏：可独立在桌面、锁屏或控制中心同时隐藏 Lunora 与原生状态栏，默认关闭。",
+        "右侧内容新增日期与时间＋日期预设，支持独立日期格式及自定义内容组合。",
+        "修复点击解除启动保护时设置闪退的问题，保留已有配置与手动重试流程。"
+      ]
+    },
     {
       "version": "1.1.9",
       "changes": [
@@ -489,7 +500,9 @@
         "Customize the Capsule battery percentage with a prefix and suffix, and optionally show the percent sign above Orbit.",
         "Added Vietnamese for Settings, the update guide, alerts and capsule status text. Vietnamese translation by Kitsudo.",
         "Added the optional Vietnamese lunar calendar with numeric or Vietnamese month and day text, including leap months.",
-        "Added a Current Network Name preset for the right capsule to show the Wi-Fi name or the active data SIM’s carrier."
+        "Added a Current Network Name preset for the right capsule to show the Wi-Fi name or the active data SIM’s carrier.",
+        "Independently hide Lunora and the native status bar on the Home Screen, Lock Screen or in Control Center; off by default, with app display settings preserved",
+        "Right-side Date and Time and Date presets, independent date formats and a {date} field, with separate Capsule and Orbit settings"
       ],
       "compatibility": [
         "iOS 15.1–26 (the main package does not support iOS 15.0.x)",
@@ -523,16 +536,25 @@
         "Enable Full Edge Highlight separately for each liquid-glass surface; it is off by default. Battery settings separately control charging flow, always-on flow and colors.",
         "Choose Off, Swipe Up, Swipe Down or Double Tap for Iya Split integration in mini Dock settings. Behavior stays unchanged when Iya Split is unavailable or disabled.",
         "Choose which SIM to display in right-side network settings. Record and export a 60-second CPU diagnostic report from Maintenance when needed.",
-        "The first Settings visit on 1.1.5 shows the update and placement guide. It stays dismissed after completion and can be reopened from Maintenance.",
+        "The first Settings visit on 1.1.10 shows the update and placement guide. It stays dismissed after completion and can be reopened from Maintenance.",
         "Open Settings → Lunora → Behavior and Compatibility to enable Disable Lunora in Landscape or Mikkyy Compatibility. Both are off by default. Mikkyy compatibility does not force visibility during Control Center transitions, native reveal or deliberate hiding.",
         "Adjust notification-only favorites, notification tap behavior and Follow AmbientBadge Style in mini Dock settings. The notification-tap option appears only with notification-only favorites enabled and defaults to opening the app.",
         "If Settings reports startup protection, check the system and other tweaks, then allow the next startup from Maintenance and manually reload SpringBoard to retry. Existing settings are preserved.",
         "Set an independent lunar format in Time / Date or Lunar Date Style: d/M gives numeric day/month and ddd/MMM gives Chinese day/month names; leave it empty to retain the display preset.",
         "Enable the volume border under Left Information Capsule → Module Settings → Volume. Left Wi-Fi bottom marks are under Status Icons and Border, and activity styles are under Display and Interaction.",
         "Enable right Wi-Fi bottom marks in Duo network settings for Capsule mode. Incoming-call-only display is in Right Display and supports Capsule, Orbit and mini Dock. New options retain the original behavior by default.",
-        "Export a configuration backup before choosing Completely Reset Configuration in Maintenance. Confirming clears saved settings and leaves Lunora off without reloading SpringBoard; exported backups and startup protection are kept."
+        "Export a configuration backup before choosing Completely Reset Configuration in Maintenance. Confirming clears saved settings and leaves Lunora off without reloading SpringBoard; exported backups and startup protection are kept.",
+        "Choose scenes under Settings → Lunora → Hide Status Bar by Screen. In right-side content, choose Date or Time and Date and customize the date format or use {date}."
       ],
       "changelog": [
+        {
+          "version": "1.1.10",
+          "changes": [
+            "Added independent options to hide Lunora and the native status bar on the Home Screen, Lock Screen or in Control Center. All are off by default.",
+            "Added Date and Time and Date presets for right-side content, with independent date formats and custom content combinations.",
+            "Fixed a Settings crash when clearing startup protection, while preserving saved settings and the manual retry process."
+          ]
+        },
         {
           "version": "1.1.9",
           "changes": [
