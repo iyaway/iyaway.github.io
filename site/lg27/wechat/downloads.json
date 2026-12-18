@@ -1,9 +1,28 @@
 {
   "package": "iya.banana.liquidglass27.wc",
   "versions": [
+    "1.4.0-1",
     "1.4.0"
   ],
   "files": [
+    {
+      "version": "1.4.0-1",
+      "scheme": "roothide",
+      "path": "lg27/wechat/debs/1.4.0-1/LiquidGlass27WeChat_1.4.0-1_roothide.deb",
+      "sha256": "82f01d45e3be1445303f11b5f7efd82a0a569fdff1cfb13082c7328aa2176f70",
+      "bytes": 186610,
+      "package": "iya.banana.liquidglass27.wc",
+      "architecture": "iphoneos-arm64e"
+    },
+    {
+      "version": "1.4.0-1",
+      "scheme": "rootless",
+      "path": "lg27/wechat/debs/1.4.0-1/LiquidGlass27WeChat_1.4.0-1_rootless.deb",
+      "sha256": "679ab276ca8c0af682ff15665de27ee605d2f3359188626b07edf6b63cf19a43",
+      "bytes": 188340,
+      "package": "iya.banana.liquidglass27.wc",
+      "architecture": "iphoneos-arm64"
+    },
     {
       "version": "1.4.0",
       "scheme": "roothide",
