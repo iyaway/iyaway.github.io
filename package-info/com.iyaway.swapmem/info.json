@@ -9,14 +9,14 @@
   "notice": "自动模式默认开启：安装或升级后可能应用保存配置，可在设置关闭，熔断记录保留。新增自然回收效果与实际目录识别尚待实机验证；此前特定设备的 Panic 尚未定因，本版不宣称修复。内核调整可能导致重启或数据风险。",
   "description": [
     "SwapMem 提供 swap 容量、冻结策略与 App 保护名单。容量是上限，不是新增物理内存，也不预分配全部空间；保护提高挂起 App 的保留优先级，系统仍可能终止它们。",
-    "自动模式默认开启，在越狱环境启动后校验并应用保存配置，恢复此前已开启的 App 保护；手动停止的名单不自动拉起。可关闭自动模式，当前已应用的参数不会因此回滚。",
-    "连续两次已识别的 Panic 后禁止继续写入；未知重启原因或未确认写入也会暂停。熔断不会因升级、重启或开关切换自行清除，解除前需先排查原因。",
+    "自动模式默认开启。越狱环境启动后，SwapMem 校验并应用已保存的配置。自动服务或 App 后台保护意外退出时会尝试恢复。手动停止保护后不再自动恢复。关闭自动模式不会撤销已应用的参数。",
+    "SwapMem 会复查延迟生成的报告，连续确认两次 Panic 后暂停写入。仅重启原因不明不会阻止自启，本次启动中未确认或失败的写入仍会暂停。升级、重启或切换开关不会清除熔断，请先排查原因再手动解除。",
     "特别感谢：更多LCD护眼交流，关注B站「Gavin小明」"
   ],
   "features": [
     "640 MB、1 GB、2 GB、4 GB 四档容量上限",
     "自然回收／保留文件可选，默认沿用保留文件",
-    "实际已分配、已用、空闲与磁盘文件数，另列检测时的内核在用数",
+    "刷新 SWAP 用量时同步核对内核在用文件数，并单独列出磁盘文件数",
     "兼容更多 App 与多开场景，保护名单选择更清晰",
     "默认开启、可关闭的自动应用与保护恢复",
     "连续 Panic 熔断、异常状态暂停与手动解除",
@@ -48,10 +48,18 @@
     "应用级交换开关在 iOS 15 隐藏且不写入，16–18 可选开启或关闭；实际换出能力取决于平台支持。",
     "与原 SwapFix 避免并行使用，曾安装者先卸载并完整重启。",
     "“已保护”数量表示当前被管理器确认保护的 App 数量，不是阻止系统终止 App 的累计次数。",
-    "实际用量按系统当前读数显示。磁盘文件数可能含旧文件，不等于内核在用数；后者仅在完整检测时核对。刷新统计只读，各项采样时间分别显示。"
+    "点击“刷新 SWAP 用量”可同时查看已分配、已用、空闲容量和内核在用文件数。核对可能需要几秒。磁盘文件数可能包含旧文件。刷新只读，不修改参数或删除文件。"
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "1.2.2",
+      "changes": [
+        "优化自动启动机制，支持服务及 App 后台保护异常退出后自动恢复。",
+        "完善连续 Panic 熔断机制，提高重启异常识别的准确性。",
+        "优化 SWAP 用量刷新，同步更新内核实际在用文件数及核对时间。"
+      ]
+    },
     {
       "version": "1.2.1",
       "changes": [
@@ -98,14 +106,14 @@
       "notice": "Automatic mode defaults on and may apply saved settings after installation or upgrade. It can be disabled in Settings, and safety cutoff records are retained. Natural reclamation effects and actual directory detection still need device validation. Previously reported panics on a specific device remain unresolved; this release does not claim a fix. Kernel changes may cause reboots or data loss.",
       "description": [
         "SwapMem provides swap capacity, freezer settings, and an app protection list. Capacity is a limit, not additional physical RAM, and is not preallocated. Protection raises suspended apps’ retention priority; the system can still terminate them.",
-        "Automatic mode defaults on. At jailbreak startup it checks and applies saved settings and restores previously started app protection. A manually stopped list is not restored. Turning automatic mode off does not undo current kernel changes.",
-        "Two identified consecutive panics block further writes. Unknown reboot causes and unconfirmed writes also pause writing. Rebooting, upgrading, or toggling the switch does not clear a latched cutoff; investigate before resetting it.",
+        "Automatic mode is on by default. SwapMem checks and applies saved settings at jailbreak startup and tries to restore the service and app protection after unexpected exits. Stopping protection manually cancels its recovery. Turning off automatic mode leaves applied settings in place.",
+        "SwapMem rechecks delayed panic reports and blocks writes after two confirmed consecutive panics. An unknown reboot cause alone does not prevent startup. Failed or unconfirmed writes pause further changes in the same boot. Upgrades, restarts and switch changes do not clear the cutoff. Investigate before resetting it.",
         "Special thanks to the original author: 更多LCD护眼交流，关注B站「Gavin小明」"
       ],
       "features": [
         "640 MB, 1 GB, 2 GB, and 4 GB capacity limits",
         "Choose natural reclamation or retain files; retaining files remains the default",
-        "Actual allocated, used, and available swap plus disk file counts, separate from active files verified at the last check",
+        "Refresh swap usage and the active file count together, with a separate count of files on disk",
         "Compatibility with more apps and cloned-app setups, with clearer protection list selection",
         "Optional automatic application and protection restoration, enabled by default",
         "Consecutive-panic cutoff, abnormal-state pauses, and manual recovery",
@@ -137,9 +145,17 @@
         "The application-level swap switch is hidden and never written on iOS 15. On iOS 16–18 it can request on or off; actual swapping capabilities depend on the platform.",
         "Avoid running alongside the original SwapFix. Remove it and fully reboot before switching.",
         "The protected-app count shows apps currently confirmed as protected by the manager; it is not a cumulative count of prevented terminations.",
-        "Actual usage comes from current system readings. Disk entries may include old files and differ from the active kernel count, which is verified only during a full check. Usage refresh is read-only, with separate sample times."
+        "Tap Refresh swap usage to check allocated, used and available space together with the active file count. This may take a few seconds. The disk count can include old files. Refreshing does not change settings or delete files."
       ],
       "changelog": [
+        {
+          "version": "1.2.2",
+          "changes": [
+            "Improved automatic startup so the service and background app protection can recover after unexpected exits.",
+            "Improved detection of abnormal restarts for the consecutive kernel panic cutoff.",
+            "Refreshing swap usage now also updates the active swap file count and verification time."
+          ]
+        },
         {
           "version": "1.2.1",
           "changes": [
