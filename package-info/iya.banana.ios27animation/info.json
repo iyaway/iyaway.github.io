@@ -53,6 +53,12 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "1.0.17",
+      "changes": [
+        "改善解锁进入主屏幕和收起通知中心时普通 Dock 的上移动画，减少中途停顿和跳动。"
+      ]
+    },
+    {
       "version": "1.0.16",
       "changes": [
         "兼容 LiquidGlass27 大图标模式，改善 App 打开与收回时的图标尺寸衔接。"
@@ -267,6 +273,12 @@
         "Choose Magic Lamp in App Opening Animation or App Closing Animation. Each direction can be configured independently, and existing animation choices remain available."
       ],
       "changelog": [
+        {
+          "version": "1.0.17",
+          "changes": [
+            "Reduces stuttering as the standard Dock slides into view when you unlock to the Home Screen or dismiss Notification Center."
+          ]
+        },
         {
           "version": "1.0.16",
           "changes": [
