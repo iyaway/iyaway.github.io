@@ -35,7 +35,8 @@
     "iOS 15／16／17；iOS 18 实验性支持",
     "Rootless／RootHide 越狱环境",
     "需要有效激活与联网下载对应系统的载荷",
-    "iOS 15／16 的 iMessage 候选条覆盖与键盘闪烁为已知问题"
+    "iOS 15／16 的 iMessage 候选条覆盖与键盘闪烁为已知问题",
+    "尝试性支持 Bootstrap 越狱环境"
   ],
   "usage": [
     "首次安装请联网打开「设置 → LiquidGlass27」输入激活码。已有授权可直接升级基座；系统会尝试自动续签离线授权，到期后也可在设置中手动刷新授权。",
@@ -46,6 +47,15 @@
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "1.1.2-5",
+      "changes": [
+        "尝试性支持 Bootstrap 越狱环境",
+        "修复部分环境下激活失败的问题。",
+        "增强稳定性。",
+        "调整菜单结构。"
+      ]
+    },
     {
       "version": "1.1.1-5",
       "changes": [
@@ -169,7 +179,8 @@
         "iOS 15/16/17; experimental iOS 18 support",
         "Rootless and RootHide jailbreak environments",
         "Valid activation and an internet connection to download the matching payload are required",
-        "iMessage candidate-strip coverage and keyboard flicker on iOS 15/16 are known issues"
+        "iMessage candidate-strip coverage and keyboard flicker on iOS 15/16 are known issues",
+        "Experimental support for Bootstrap jailbreak environments"
       ],
       "usage": [
         "For a first installation, open Settings → LiquidGlass27 while online and enter your activation code. Existing users can update the base directly. Offline authorization renews automatically when possible; use Refresh Authorization in Settings if it expires.",
@@ -179,6 +190,15 @@
         "QQ group: 1126594257; Discord: https://discord.gg/vzWgenGeX6 ; Banana repository: https://iyaway.github.io/"
       ],
       "changelog": [
+        {
+          "version": "1.1.2-5",
+          "changes": [
+            "Add experimental support for Bootstrap jailbreak environments.",
+            "Fix activation failures in some environments.",
+            "Improve stability.",
+            "Adjust the menu structure."
+          ]
+        },
         {
           "version": "1.1.1-5",
           "changes": [
