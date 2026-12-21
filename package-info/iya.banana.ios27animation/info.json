@@ -32,7 +32,8 @@
     "新增锁屏数字密码键盘展开动画，跟随「解锁」动画设置。",
     "应用内菜单、桌面快捷菜单和底部操作表开合动画，可分别选择配置",
     "可选通知中心下拉透明背景与松手后的桌面图标发散动画",
-    "App 打开与最小化可分别选择“神奇效果”，沿用各自时长倍率"
+    "App 打开与最小化可分别选择“神奇效果”，沿用各自时长倍率",
+    "兼容 LiquidGlass27 大图标模式的 App 打开与收回衔接"
   ],
   "compatibility": [
     "iOS15–18",
@@ -51,6 +52,12 @@
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "1.0.16",
+      "changes": [
+        "兼容 LiquidGlass27 大图标模式，改善 App 打开与收回时的图标尺寸衔接。"
+      ]
+    },
     {
       "version": "1.0.15",
       "changes": [
@@ -241,7 +248,8 @@
         "Adds an entrance animation for the Lock Screen passcode keypad that follows the Unlock animation setting.",
         "Opening and closing animations for in-app menus, Home Screen quick actions, and action sheets, with independent configuration",
         "Optional transparent Notification Center pull-down with a quick Home Screen icon spread after release",
-        "Independent Magic Lamp options for app opening and minimizing, using their respective duration multipliers"
+        "Independent Magic Lamp options for app opening and minimizing, using their respective duration multipliers",
+        "App opening and minimizing handoff supports LiquidGlass27 large icons"
       ],
       "compatibility": [
         "iOS15–18",
@@ -259,6 +267,12 @@
         "Choose Magic Lamp in App Opening Animation or App Closing Animation. Each direction can be configured independently, and existing animation choices remain available."
       ],
       "changelog": [
+        {
+          "version": "1.0.16",
+          "changes": [
+            "Improves app opening and minimizing transitions with LiquidGlass27 large icons, keeping icon sizes consistent at handoff."
+          ]
+        },
         {
           "version": "1.0.15",
           "changes": [
