@@ -36,7 +36,7 @@
     "Rootless／RootHide 越狱环境",
     "需要有效激活与联网下载对应系统的载荷",
     "iOS 15／16 的 iMessage 候选条覆盖与键盘闪烁为已知问题",
-    "尝试性支持 Bootstrap 越狱环境"
+    "Bootstrap 越狱环境请使用独立版本。"
   ],
   "usage": [
     "首次安装请联网打开「设置 → LiquidGlass27」输入激活码。已有授权可直接升级基座；系统会尝试自动续签离线授权，到期后也可在设置中手动刷新授权。",
@@ -47,6 +47,13 @@
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "1.1.2-7",
+      "changes": [
+        "移除Bootstrap环境支持，Bootstrap 越狱环境调整为独立版本。",
+        "优化激活与自动续签兼容性。"
+      ]
+    },
     {
       "version": "1.1.2-5",
       "changes": [
@@ -180,7 +187,7 @@
         "Rootless and RootHide jailbreak environments",
         "Valid activation and an internet connection to download the matching payload are required",
         "iMessage candidate-strip coverage and keyboard flicker on iOS 15/16 are known issues",
-        "Experimental support for Bootstrap jailbreak environments"
+        "Use the separate edition for Bootstrap jailbreak environments."
       ],
       "usage": [
         "For a first installation, open Settings → LiquidGlass27 while online and enter your activation code. Existing users can update the base directly. Offline authorization renews automatically when possible; use Refresh Authorization in Settings if it expires.",
@@ -190,6 +197,13 @@
         "QQ group: 1126594257; Discord: https://discord.gg/vzWgenGeX6 ; Banana repository: https://iyaway.github.io/"
       ],
       "changelog": [
+        {
+          "version": "1.1.2-7",
+          "changes": [
+            "Bootstrap support has moved to a separate edition.",
+            "Improved compatibility for activation and automatic license renewal."
+          ]
+        },
         {
           "version": "1.1.2-5",
           "changes": [
