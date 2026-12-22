@@ -36,7 +36,8 @@
     "Rootless／RootHide 越狱环境",
     "需要有效激活与联网下载对应系统的载荷",
     "iOS 15／16 的 iMessage 候选条覆盖与键盘闪烁为已知问题",
-    "Bootstrap 越狱环境请使用独立版本。"
+    "Bootstrap 越狱环境请使用独立版本。",
+    "请安装与越狱环境对应的原生包。RootHide 用户请勿转换 Rootless 包。"
   ],
   "usage": [
     "首次安装请联网打开「设置 → LiquidGlass27」输入激活码。已有授权可直接升级基座；系统会尝试自动续签离线授权，到期后也可在设置中手动刷新授权。",
@@ -47,6 +48,13 @@
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "1.1.2-9",
+      "changes": [
+        "增加安装架构检查，拦截由 Rootless 转换到 RootHide 的安装包。",
+        "检测到运行目录不匹配时停止加载，并提示安装对应环境的原生版本。"
+      ]
+    },
     {
       "version": "1.1.2-7",
       "changes": [
@@ -187,7 +195,8 @@
         "Rootless and RootHide jailbreak environments",
         "Valid activation and an internet connection to download the matching payload are required",
         "iMessage candidate-strip coverage and keyboard flicker on iOS 15/16 are known issues",
-        "Use the separate edition for Bootstrap jailbreak environments."
+        "Use the separate edition for Bootstrap jailbreak environments.",
+        "Install the native package for your jailbreak. On RootHide, do not convert the Rootless package."
       ],
       "usage": [
         "For a first installation, open Settings → LiquidGlass27 while online and enter your activation code. Existing users can update the base directly. Offline authorization renews automatically when possible; use Refresh Authorization in Settings if it expires.",
@@ -197,6 +206,13 @@
         "QQ group: 1126594257; Discord: https://discord.gg/vzWgenGeX6 ; Banana repository: https://iyaway.github.io/"
       ],
       "changelog": [
+        {
+          "version": "1.1.2-9",
+          "changes": [
+            "Added an architecture check to block installation of Rootless packages converted for RootHide.",
+            "If the installation path is incompatible, the tweak stops loading and Settings prompts you to install the native package for your jailbreak."
+          ]
+        },
         {
           "version": "1.1.2-7",
           "changes": [
