@@ -1,6 +1,8 @@
 {
   "enabled": true,
   "provider": "https://banana-cc27-downloads.hxhlb.workers.dev/",
-  "packages": [],
+  "packages": [
+    "iya.banana.cc27"
+  ],
   "manifest": "restricted-manifest.json"
 }

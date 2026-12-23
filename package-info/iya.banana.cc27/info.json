@@ -1,0 +1,76 @@
+{
+  "package": "iya.banana.cc27",
+  "name": "CC27",
+  "tagline": "可编辑布局、多页与玻璃效果的控制中心",
+  "developer": "Banana",
+  "description": [
+    "为 iOS 15–18 提供独立的控制中心布局，支持模块编辑、尺寸调整与垂直多页。",
+    "搭配 LiquidGlass27 可呈现玻璃效果。"
+  ],
+  "notice": "免费下载需本机具有有效的 LiquidGlass27 激活记录。部分模块和效果取决于系统版本及设备环境。",
+  "notice_style": "default",
+  "features": [
+    "通过 + 按钮或长按空白进入编辑，拖动排列模块并调整尺寸。",
+    "添加和管理多个页面，使用上下滑动或右侧页栏切换。",
+    "使用独立布局，保留系统控制中心的原有设置。",
+    "兼容可独立加载的第三方 CCSupport 模块。"
+  ],
+  "compatibility": [
+    "iOS 15–18",
+    "Rootless / RootHide / Bootstrap",
+    "玻璃效果需要 LiquidGlass27 并开启其控制中心效果。",
+    "CCSupport 为可选项，第三方模块支持范围取决于系统及模块本身。",
+    "请勿与 ControlCenter18 或 ControlCenter26 同时启用。"
+  ],
+  "usage": [
+    "在软件包管理器中验证本机下载资格后安装。",
+    "在设置中启用 CC27，打开控制中心，点 + 或长按空白处编辑。",
+    "拖动模块移动位置，拖动右下角调整大小；通过右侧页栏或空白处上下滑动翻页。"
+  ],
+  "screenshots": [],
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "changes": [
+        "首次正式发布，支持独立布局、模块尺寸调整与垂直多页。"
+      ]
+    }
+  ],
+  "locales": {
+    "en": {
+      "name": "CC27",
+      "tagline": "Control Center with editable layouts, pages and glass effects",
+      "description": [
+        "An independent Control Center layout for iOS 15–18, with module editing, resizing and vertical pages.",
+        "Pair with LiquidGlass27 for glass effects."
+      ],
+      "notice": "Free downloads require a valid LiquidGlass27 activation on this device. Some modules and effects depend on the iOS version and device environment.",
+      "features": [
+        "Tap + or hold an empty area to edit, move modules and resize them.",
+        "Add and manage multiple pages, switching with vertical swipes or the page rail.",
+        "Keep an independent layout while preserving the system Control Center settings.",
+        "Use compatible CCSupport modules that support independent loading."
+      ],
+      "compatibility": [
+        "iOS 15–18",
+        "Rootless / RootHide / Bootstrap",
+        "Glass effects require LiquidGlass27 with its Control Center effects enabled.",
+        "CCSupport is optional; third-party module compatibility depends on the system and module.",
+        "Do not enable alongside ControlCenter18 or ControlCenter26."
+      ],
+      "usage": [
+        "Verify this device’s download eligibility in your package manager, then install.",
+        "Enable CC27 in Settings, open Control Center, then tap + or hold an empty area to edit.",
+        "Drag modules to move them and drag the bottom-right handle to resize. Use the page rail or swipe an empty area to change pages."
+      ],
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "changes": [
+            "Initial stable release with independent layouts, module resizing and vertical pages."
+          ]
+        }
+      ]
+    }
+  }
+}
