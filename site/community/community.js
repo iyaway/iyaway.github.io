@@ -32,8 +32,9 @@ for (const button of document.querySelectorAll("[data-copy]")) {
   });
 }
 
-for (const link of document.querySelectorAll(".join")) {
+for (const link of document.querySelectorAll('.join[href^="mqqapi:"]')) {
   link.addEventListener("click", () => {
     statusMessage.textContent = "正在尝试打开 QQ；若没有跳转，请使用旁边的复制群号按钮。";
   });
 }
+

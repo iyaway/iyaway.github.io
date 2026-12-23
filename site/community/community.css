@@ -27,6 +27,7 @@ section { background: var(--card); border: 1px solid var(--border); border-radiu
 h2 { margin: 0; font-size: 19px; }
 .badge { color: var(--muted); border: 1px solid var(--border); border-radius: 20px; padding: 4px 9px; font-size: 11px; white-space: nowrap; }
 .number { margin: 18px 0 24px; color: var(--text); font-size: clamp(26px, 7.6vw, 36px); font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: .025em; }
+.server-name { margin: 18px 0 24px; color: var(--text); font-size: 20px; line-height: 1.5; font-weight: 650; overflow-wrap: anywhere; }
 .actions { display: flex; gap: 10px; }
 .join, button { min-height: 46px; border-radius: 12px; font-size: 14px; font-weight: 650; text-decoration: none; display: inline-flex; justify-content: center; align-items: center; gap: 12px; padding: 12px 15px; }
 .join { flex: 1; background: var(--yellow); color: var(--ink); border: 1px solid var(--yellow); }
@@ -44,3 +45,4 @@ a:focus-visible, button:focus-visible { outline: 3px solid #1474d4; outline-offs
   section { padding: 20px 16px; }
   .actions { flex-direction: column; }
 }
+
