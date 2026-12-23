@@ -16,8 +16,8 @@ def load_policy(root):
     if url.scheme != "https" or not url.hostname or url.username or url.query or url.fragment or url.path != "/":
         raise ValueError("provider must be an HTTPS origin")
     ids = policy["packages"]
-    if not isinstance(ids, list) or not ids or len(ids) != len(set(ids)):
-        raise ValueError("explicit non-empty restricted package IDs required")
+    if not isinstance(ids, list) or len(ids) != len(set(ids)):
+        raise ValueError("explicit unique restricted package ID list required")
     if any(not isinstance(p, str) or not re.fullmatch(r"[a-z0-9][a-z0-9+.-]+", p) for p in ids):
         raise ValueError("invalid restricted package ID")
     policy["provider"] = endpoint

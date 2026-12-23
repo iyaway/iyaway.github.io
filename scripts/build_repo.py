@@ -699,8 +699,9 @@ def build(root: Path, output: Path) -> int:
             if control_value(extract_control(deb), "Package") in policy["packages"]:
                 raise ValueError(f"restricted package in public debs: {deb.name}; move outside repository first")
         for folder in (root / "site", root / "package-info"):
-            if any(folder.rglob("*.deb")):
-                raise ValueError("deb assets must not be embedded in site or depictions")
+            for deb in folder.rglob("*.deb"):
+                if control_value(extract_control(deb), "Package") in policy["packages"]:
+                    raise ValueError(f"restricted package in public asset: {deb.relative_to(root)}")
     if output.exists():
         shutil.rmtree(output)
     output.mkdir(parents=True)

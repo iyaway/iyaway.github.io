@@ -1,6 +1,6 @@
 {
-  "enabled": false,
-  "provider": "https://banana-invites-staging.example.com/",
+  "enabled": true,
+  "provider": "https://banana-cc27-downloads.hxhlb.workers.dev/",
   "packages": [],
   "manifest": "restricted-manifest.json"
 }

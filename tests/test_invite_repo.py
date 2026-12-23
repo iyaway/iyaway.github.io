@@ -37,11 +37,48 @@ class InviteBuildTests(unittest.TestCase):
             self.assertFalse((root/'public'/'payment_endpoint').exists())
             self.assertNotIn('commercial',(root/'public'/'Packages').read_text())
 
+    def test_enabled_without_packages_preserves_free_repo_and_enables_provider(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory); self.setup_repo(root)
+            (root/'invite-downloads.json').write_text('{"enabled":false}')
+            self.assertEqual(build_repo.build(root,root/'baseline'),1)
+            baseline=(root/'baseline'/'Packages').read_bytes()
+            (root/'invite-downloads.json').write_text(json.dumps({'enabled':True,'provider':'https://invite.example/','packages':[],'manifest':'restricted-manifest.json'}))
+            (root/'restricted-manifest.json').write_text('[]')
+            self.assertEqual(build_repo.build(root,root/'public'),1)
+            self.assertEqual((root/'public'/'Packages').read_bytes(),baseline)
+            self.assertEqual((root/'public'/'payment_endpoint').read_text(),'https://invite.example/\n')
+            self.assertEqual(list((root/'public'/'debs').iterdir()),[root/'public'/'debs'/'free.deb'])
+
+    def test_empty_package_list_rejects_artifact_rows(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory); self.setup_repo(root)
+            policy=json.loads((root/'invite-downloads.json').read_text()); policy['packages']=[]
+            (root/'invite-downloads.json').write_text(json.dumps(policy))
+            with self.assertRaisesRegex(ValueError,'manifest package/version/architecture not allowed'):
+                build_repo.build(root,root/'public')
+
     def test_public_restricted_file_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory); self.setup_repo(root)
             make_deb(root/'debs'/'misleading-name.deb','Package: com.banana.invite\nVersion: 1\nArchitecture: iphoneos-arm64\nDescription: old publicly released bytes\n')
             with self.assertRaisesRegex(ValueError,'restricted package in public'):
+                build_repo.build(root,root/'public')
+
+    def test_unrestricted_deb_assets_preserve_existing_downloads(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory); self.setup_repo(root)
+            asset=root/'site'/'client'/'debs'/'normal.deb'; asset.parent.mkdir(parents=True)
+            make_deb(asset,'Package: com.banana.client\nVersion: 1\nArchitecture: iphoneos-arm64\nDescription: Existing free client\n')
+            self.assertEqual(build_repo.build(root,root/'public'),3)
+            self.assertEqual((root/'public'/'client'/'debs'/'normal.deb').read_bytes(),asset.read_bytes())
+
+    def test_restricted_deb_asset_rejected_by_package_id(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory); self.setup_repo(root)
+            asset=root/'site'/'client'/'debs'/'misleading.deb'; asset.parent.mkdir(parents=True)
+            make_deb(asset,'Package: com.banana.invite\nVersion: 2\nArchitecture: iphoneos-arm64\nDescription: Private\n')
+            with self.assertRaisesRegex(ValueError,'restricted package in public asset'):
                 build_repo.build(root,root/'public')
 
     def test_duplicate_identity_rejected(self):
