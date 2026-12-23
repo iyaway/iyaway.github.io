@@ -9,9 +9,9 @@
       "tabname": "社群",
       "views": [
         {"class": "DepictionSubheaderView", "title": "加入 Banana 社群", "useBoldText": true},
-        {"class": "DepictionMarkdownView", "markdown": "无需点击「获取」或安装此条目。QQ 入口会打开网页，可在网页中唤起 QQ 或复制群号；Discord 入口直接打开服务器邀请。", "useSpacing": true},
-        {"class": "DepictionTableButtonView", "title": "加入 QQ 1 群 · 1126594257", "action": "https://iyaway.github.io/community/#group-one", "openExternal": true},
-        {"class": "DepictionTableButtonView", "title": "加入 QQ 2 群 · 1140458343", "action": "https://iyaway.github.io/community/#group-two", "openExternal": true},
+        {"class": "DepictionMarkdownView", "markdown": "无需点击「获取」或安装此条目。点击下方按钮，直接打开 QQ 官方群邀请或 Discord 邀请；复制群号可使用备用网页。", "useSpacing": true},
+        {"class": "DepictionTableButtonView", "title": "加入 QQ 1 群 · 1126594257", "action": "https://qm.qq.com/q/A3XCsS5Vqo", "openExternal": true},
+        {"class": "DepictionTableButtonView", "title": "加入 QQ 2 群 · 1140458343", "action": "https://qm.qq.com/q/Wyjsv0p84g", "openExternal": true},
         {"class": "DepictionTableButtonView", "title": "加入 Discord · Banana 社群", "action": "https://discord.gg/vzWgenGeX6", "openExternal": true},
         {"class": "DepictionSeparatorView"},
         {"class": "DepictionTableButtonView", "title": "打开网页 / 复制群号", "action": "https://iyaway.github.io/community/", "openExternal": true},
@@ -20,3 +20,4 @@
     }
   ]
 }
+

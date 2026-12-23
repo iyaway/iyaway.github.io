@@ -32,9 +32,10 @@ for (const button of document.querySelectorAll("[data-copy]")) {
   });
 }
 
-for (const link of document.querySelectorAll('.join[href^="mqqapi:"]')) {
+for (const link of document.querySelectorAll('.join[data-qq]')) {
   link.addEventListener("click", () => {
-    statusMessage.textContent = "正在尝试打开 QQ；若没有跳转，请使用旁边的复制群号按钮。";
+    statusMessage.textContent = "正在打开 QQ 官方群邀请；若没有跳转，可复制群号搜索。";
   });
 }
+
 
