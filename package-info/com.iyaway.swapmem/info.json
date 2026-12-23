@@ -6,12 +6,13 @@
   "developer": "gavin & Banana",
   "tint": "#FF3B30",
   "notice_style": "warning",
-  "notice": "自动模式默认开启：安装或升级后可能应用保存配置，可在设置关闭，熔断记录保留。新增自然回收效果与实际目录识别尚待实机验证；此前特定设备的 Panic 尚未定因，本版不宣称修复。内核调整可能导致重启或数据风险。",
+  "notice": "自动模式默认开启，安装或升级后可能应用保存配置。冻结额度自动重置独立控制，默认关闭。重置可能清除结转额度并增加 NAND 闪存磨损、耗电和发热。熔断记录保留，预算恢复时间仅为估算。此前特定设备 Panic 尚未定因，本版不宣称修复。",
   "description": [
     "SwapMem 提供 swap 容量、冻结策略与 App 保护名单。容量是上限，不是新增物理内存，也不预分配全部空间；保护提高挂起 App 的保留优先级，系统仍可能终止它们。",
     "自动模式默认开启。越狱环境启动后，SwapMem 校验并应用已保存的配置。自动服务或 App 后台保护意外退出时会尝试恢复。手动停止保护后不再自动恢复。关闭自动模式不会撤销已应用的参数。",
     "SwapMem 会复查延迟生成的报告，连续确认两次 Panic 后暂停写入。仅重启原因不明不会阻止自启，本次启动中未确认或失败的写入仍会暂停。升级、重启或切换开关不会清除熔断，请先排查原因再手动解除。",
-    "特别感谢：更多LCD护眼交流，关注B站「Gavin小明」"
+    "特别感谢：更多LCD护眼交流，关注B站「Gavin小明」",
+    "冻结额度管理可显示剩余预算并手动刷新。手动重置需二次确认，自动重置默认关闭；开启后与自动模式共同控制，每分钟检查，额度低于 10 MB 才尝试重置。"
   ],
   "features": [
     "640 MB、1 GB、2 GB、4 GB 四档容量上限",
@@ -26,7 +27,11 @@
     "首次功能说明、红色应用按钮、作者主页及社区入口",
     "简体中文、繁體中文与 English",
     "更完整的失败原因、写入保护提示与运行依赖",
-    "只读统计刷新、采样时间与策略更改后的重新检测"
+    "只读统计刷新、采样时间与策略更改后的重新检测",
+    "冻结额度显示、刷新、二次确认手动重置及可选自动重置",
+    "升级后自动核对当前参数，已生效时无需重复应用",
+    "冻结活动统计与预算周期剩余时间估算",
+    "可选系统冻结策略，默认沿用现有策略"
   ],
   "compatibility": [
     "iOS 15–18",
@@ -48,10 +53,22 @@
     "应用级交换开关在 iOS 15 隐藏且不写入，16–18 可选开启或关闭；实际换出能力取决于平台支持。",
     "与原 SwapFix 避免并行使用，曾安装者先卸载并完整重启。",
     "“已保护”数量表示当前被管理器确认保护的 App 数量，不是阻止系统终止 App 的累计次数。",
-    "点击“刷新 SWAP 用量”可同时查看已分配、已用、空闲容量和内核在用文件数。核对可能需要几秒。磁盘文件数可能包含旧文件。刷新只读，不修改参数或删除文件。"
+    "点击“刷新 SWAP 用量”可同时查看已分配、已用、空闲容量和内核在用文件数。核对可能需要几秒。磁盘文件数可能包含旧文件。刷新只读，不修改参数或删除文件。",
+    "自动重置冻结额度默认关闭。开启前请阅读风险提示。只有自动模式和自动重置均开启时，才会每分钟检查并在额度小于 10 MB 时尝试重置。成功后 1 小时内不自动重复，失败或结果未确认时暂停自动尝试，手动重置成功后恢复。",
+    "手动重置会显示最新额度并要求确认；若确认后额度或周期变化，请重新确认。重置可能减少结转余额，不保证实际后台留存改善。",
+    "开启系统冻结策略会保留六项冻结参数的当前值，SWAP 容量和回收选择仍生效。若先前已有调整，完整重启并重新越狱后再作对照。",
+    "预算刷新时间按首次观察到的周期和系统运行时钟估算，初次估算可能偏长，系统睡眠可能延后实际时刻。此估算不代表系统承诺的恢复期限。"
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "1.2.3",
+      "changes": [
+        "新增冻结额度管理，支持刷新、手动重置及可选的低额度自动重置。",
+        "优化升级后的自动核对，参数已生效时无需重复应用。",
+        "增加冻结活动统计、预算刷新时间估算和系统冻结策略对照选项。"
+      ]
+    },
     {
       "version": "1.2.2",
       "changes": [
@@ -103,12 +120,13 @@
     "en": {
       "name": "SwapMem",
       "tagline": "Choose swap reclamation behavior, view actual usage, and maintain background app protection.",
-      "notice": "Automatic mode defaults on and may apply saved settings after installation or upgrade. It can be disabled in Settings, and safety cutoff records are retained. Natural reclamation effects and actual directory detection still need device validation. Previously reported panics on a specific device remain unresolved; this release does not claim a fix. Kernel changes may cause reboots or data loss.",
+      "notice": "Automatic mode is on by default and may apply saved settings after installation or upgrade. Automatic freeze-budget resets are separately controlled and off by default. Resets may discard rolled-over credit and increase NAND flash wear, battery use and heat. Cutoff records are retained. Budget refresh times are estimates. Previously reported panics on a specific device remain unresolved; this release does not claim a fix.",
       "description": [
         "SwapMem provides swap capacity, freezer settings, and an app protection list. Capacity is a limit, not additional physical RAM, and is not preallocated. Protection raises suspended apps’ retention priority; the system can still terminate them.",
         "Automatic mode is on by default. SwapMem checks and applies saved settings at jailbreak startup and tries to restore the service and app protection after unexpected exits. Stopping protection manually cancels its recovery. Turning off automatic mode leaves applied settings in place.",
         "SwapMem rechecks delayed panic reports and blocks writes after two confirmed consecutive panics. An unknown reboot cause alone does not prevent startup. Failed or unconfirmed writes pause further changes in the same boot. Upgrades, restarts and switch changes do not clear the cutoff. Investigate before resetting it.",
-        "Special thanks to the original author: 更多LCD护眼交流，关注B站「Gavin小明」"
+        "Special thanks to the original author: 更多LCD护眼交流，关注B站「Gavin小明」",
+        "Freeze-budget management displays the remaining allowance with manual refresh. Manual resets require confirmation. Automatic resets are off by default and require automatic mode to be on; checks run once a minute and request resets below 10 MB."
       ],
       "features": [
         "640 MB, 1 GB, 2 GB, and 4 GB capacity limits",
@@ -123,7 +141,11 @@
         "First-entry guide, red Apply button, author profile, and community links",
         "English, Simplified Chinese, and Traditional Chinese",
         "More complete failure reasons, write-protection messages, and runtime dependencies",
-        "Read-only usage refresh, sample times, and a new check after changing policy"
+        "Read-only usage refresh, sample times, and a new check after changing policy",
+        "Remaining freeze allowance, refresh, confirmed manual resets and optional automatic resets",
+        "Automatic verification after upgrades, avoiding repeated application when settings are already effective",
+        "Freezer activity and estimated time to the next budget interval",
+        "Optional system freeze policy; existing adjustments remain the default"
       ],
       "compatibility": [
         "iOS 15–18",
@@ -145,9 +167,21 @@
         "The application-level swap switch is hidden and never written on iOS 15. On iOS 16–18 it can request on or off; actual swapping capabilities depend on the platform.",
         "Avoid running alongside the original SwapFix. Remove it and fully reboot before switching.",
         "The protected-app count shows apps currently confirmed as protected by the manager; it is not a cumulative count of prevented terminations.",
-        "Tap Refresh swap usage to check allocated, used and available space together with the active file count. This may take a few seconds. The disk count can include old files. Refreshing does not change settings or delete files."
+        "Tap Refresh swap usage to check allocated, used and available space together with the active file count. This may take a few seconds. The disk count can include old files. Refreshing does not change settings or delete files.",
+        "Automatic freeze-budget reset is off by default. Read the risk notice before enabling it. Both automatic mode and automatic budget reset must be enabled for once-per-minute checks and requests below 10 MB. Automatic resets wait at least an hour after success. Rejected or unconfirmed requests pause automatic attempts until a manual reset succeeds.",
+        "Manual reset shows the latest allowance and requires confirmation. If the allowance or interval changes, confirm again. Resets may reduce rolled-over credit and do not guarantee better background retention.",
+        "System freeze policy leaves six freezer settings unchanged while retaining swap capacity and reclamation choices. If adjustments were previously applied, fully reboot and jailbreak again before comparing.",
+        "Budget refresh time is estimated from the first observed interval and system uptime. Initial estimates may be too long, and system sleep may delay the wall-clock time. It is not a system-guaranteed recovery deadline."
       ],
       "changelog": [
+        {
+          "version": "1.2.3",
+          "changes": [
+            "Added freeze-budget management with refresh, manual resets and optional automatic resets at low budget.",
+            "Improved automatic verification after upgrades so settings already in effect do not need to be applied again.",
+            "Added freezer activity statistics, estimated budget refresh times and an optional system freeze policy for comparison."
+          ]
+        },
         {
           "version": "1.2.2",
           "changes": [
