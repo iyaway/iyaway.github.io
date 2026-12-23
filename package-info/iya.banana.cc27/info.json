@@ -30,6 +30,12 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "0.1.1",
+      "changes": [
+        "修复 2×2 网络模块展开后再收起时，按钮错位并遮挡其他控件的问题。"
+      ]
+    },
+    {
       "version": "0.1.0",
       "changes": [
         "首次正式发布，支持独立布局、模块尺寸调整与垂直多页。"
@@ -64,6 +70,12 @@
         "Drag modules to move them and drag the bottom-right handle to resize. Use the page rail or swipe an empty area to change pages."
       ],
       "changelog": [
+        {
+          "version": "0.1.1",
+          "changes": [
+            "Fixed an issue where buttons in the 2×2 connectivity module could overlap other controls after expanding and collapsing the module."
+          ]
+        },
         {
           "version": "0.1.0",
           "changes": [
