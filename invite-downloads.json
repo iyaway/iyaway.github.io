@@ -1,0 +1,6 @@
+{
+  "enabled": false,
+  "provider": "https://banana-invites-staging.example.com/",
+  "packages": [],
+  "manifest": "restricted-manifest.json"
+}

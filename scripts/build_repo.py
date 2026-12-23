@@ -19,6 +19,11 @@ from datetime import UTC, datetime
 from email.utils import format_datetime
 from pathlib import Path
 
+try:
+    from invite_repo import load_policy, restricted_paragraphs
+except ModuleNotFoundError:
+    from scripts.invite_repo import load_policy, restricted_paragraphs
+
 
 GENERATED_FIELDS = {
     "filename",
@@ -688,6 +693,14 @@ def write_release(output: Path, index_names: list[str], architectures: set[str])
 
 
 def build(root: Path, output: Path) -> int:
+    policy = load_policy(root)
+    if policy:
+        for deb in (root / "debs").glob("*.deb"):
+            if control_value(extract_control(deb), "Package") in policy["packages"]:
+                raise ValueError(f"restricted package in public debs: {deb.name}; move outside repository first")
+        for folder in (root / "site", root / "package-info"):
+            if any(folder.rglob("*.deb")):
+                raise ValueError("deb assets must not be embedded in site or depictions")
     if output.exists():
         shutil.rmtree(output)
     output.mkdir(parents=True)
@@ -719,6 +732,14 @@ def build(root: Path, output: Path) -> int:
             raise RuntimeError(f"{deb.name}: {error}") from error
         paragraphs.append(paragraph)
         architectures.add(architecture)
+
+    if policy:
+        for paragraph, architecture in restricted_paragraphs(
+            root, policy, parse_control, control_value, metadata_control_lines, package_infos
+        ):
+            paragraphs.append(paragraph)
+            architectures.add(architecture)
+        (output / "payment_endpoint").write_text(policy["provider"] + "\n", encoding="utf-8")
 
     packages = ("\n\n".join(paragraphs) + ("\n" if paragraphs else "")).encode()
     (output / "Packages").write_bytes(packages)
