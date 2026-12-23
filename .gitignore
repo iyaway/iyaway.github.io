@@ -2,3 +2,7 @@
 .DS_Store
 __pycache__/
 *.pyc
+/docs/
+/invite-provider/
+/scripts/publish_private.py
+/scripts/manage_invites.py
