@@ -1,0 +1,14 @@
+{
+  "class": "FeaturedBannersView",
+  "itemSize": "{320, 180}",
+  "itemCornerRadius": 14,
+  "banners": [
+    {
+      "url": "https://iyaway.github.io/community/qq-banner.png",
+      "title": "加入 QQ 群",
+      "package": "iya.banana.community",
+      "displayText": false,
+      "hideShadow": true
+    }
+  ]
+}
