@@ -6,7 +6,7 @@
   "developer": "Banana",
   "tint": "#639BCF",
   "notice_style": "warning",
-  "notice": "支持 iOS 15–18。iOS 15 在「壁纸库 15」选款。以下收藏夹操作提示适用于 iOS 16–18。部分画面、动态细节、横屏及强制 iPad 模式仍在适配。全量“刷新收藏夹”可能移除额外项目并影响相关已保存壁纸，请先保留需要的原始素材。 卸载按常规执行；需要清理本插件收藏入口时请先在设置内手动删除。卸载后不再提供本插件动态效果。",
+  "notice": "支持 iOS 15–18。iOS 15 安装或升级后请先注销一次（Respring），再到「壁纸库 15」选择壁纸。iOS 16–18 可在壁纸库中重载壁纸进程。以下收藏夹操作提示适用于 iOS 16–18。部分画面、动态细节、横屏及强制 iPad 模式仍在适配。全量“刷新收藏夹”可能移除额外项目并影响相关已保存壁纸，请先保留需要的原始素材。 卸载按常规执行；需要清理本插件收藏入口时请先在设置内手动删除。卸载后不再提供本插件动态效果。",
   "description": [
     "通过壁纸库按系列下载 iOS 18、26、27 的多款系统壁纸。iOS 15 在「壁纸库 15」选款并同时应用到锁屏和主屏，iOS 16–18 从系统墙纸图库添加。",
     "iOS 15–17 提供 9 个系列、42 款，iOS 18 提供 8 个移植系列、37 款，并保留系统自带的 Fluidity。"
@@ -21,7 +21,7 @@
     "Vitra 4 款、Marble 5 款、Duo（V68）2 款，款式在各自系列内切换。",
     "支持各系列已适配的解锁、唤醒、明暗和动态效果，具体效果依系列而异。",
     "浅色／深色／自动外观选项：Space、Celosia、V68及移植版Fluidity，选择保存到当前壁纸。",
-    "iOS 16–18：景深效果选项：Space（仅手机模式）、Celosia、Vitra、V68及移植版Fluidity；移植版Fluidity仅在iOS16／17提供。",
+    "景深效果支持 Duo、Space（仅手机模式）、Celosia、Vitra 和移植版 Fluidity。移植版 Fluidity 仅在 iOS 15–17 提供。",
     "iOS 16–18：统一启用开关、Celosia 自选颜色、收藏夹管理、精简诊断摘要与完整日志导出。",
     "设置和壁纸库支持简体中文、繁体中文、英文和越南语。",
     "iOS 16–18：“清理收藏夹”直接显示本机收藏缓存，提供预览、占用估算与勾选确认；系统、本插件、已保存引用或无法核实的项目受保护。",
@@ -40,6 +40,7 @@
   "usage": [
     "按越狱环境安装 Rootless 或 RootHide 包，并按包管理器提示完成必要的环境重新加载。",
     "iOS 15：从主屏打开「壁纸库 15」，或在「设置 → 系统壁纸 15」打开。下载系列后点选款式，同时应用到锁屏和主屏。可在库内恢复系统壁纸。",
+    "iOS 15 安装或升级后请注销一次（Respring），无需整机重启。在「壁纸库 15」打开已下载的系列，开启「景深效果」。默认关闭。如果正在使用这个系列，开关会直接生效。",
     "原 iOS 15 独立版用户可在源里搜索 StockWallpapers 并直接升级到最新版，保留已下载壁纸和当前选择。",
     "iOS 16–18：进入「设置 → 系统壁纸」，确认「启用实时壁纸」已打开。此后的系统墙纸图库和收藏夹说明适用于 iOS 16–18。",
     "从主屏幕打开「壁纸库」，或在插件设置中点「打开壁纸库」。选一个系列预览和下载。从旧版完整包直接升级会保留已安装的系列和已添加的壁纸配置。",
@@ -48,13 +49,13 @@
     "进入“设置 → 墙纸 → 添加新墙纸 → 收藏”查找系列。收藏缩略图可能不显示系列名称，点入预览后切换款式。",
     "在支持系列的编辑页选择外观或景深，点“完成”保存；取消编辑不会覆盖原选择。V68手动切换款式会退出自动外观。",
     "切换系统外观后，部分预览可能需要退出编辑页再重新进入刷新；无需删除或重新添加壁纸。",
-    "景深遵循系统小组件限制，遮挡效果取决于壁纸与时钟的重叠区域。",
+    "壁纸前景和时间数字重叠时才能看到景深遮挡。iOS 16–18 上，锁屏小组件可能限制景深效果。",
     "安装或更新后入口可能稍后出现。先稍候，退出“添加新墙纸”页面，再重新进入；只停留在旧页面可能仍看到缓存列表。",
     "仍未出现时，在插件设置的“收藏夹管理”中点“重新加载壁纸进程”，再点“打开 PosterBoard”；打开后从 App 切换器划掉，再重新进入添加页面。",
     "无需为刷新入口先删除已设置的壁纸。若仍异常，先打开一次“添加新墙纸”，返回插件的“诊断日志”点“刷新”，复制精简摘要，或导出完整日志文件，并提供具体系列、iOS 版本、越狱环境和异常界面。",
     "进入插件设置 → 清理收藏夹即可读取本机缓存列表，核对预览、标识与占用后勾选并确认。查看列表无需先打开墙纸图库；清理按需结束壁纸进程，保留受保护项、未选项目和保存配置。大小为估算，不保证全部可释放。",
     "“刷新列表”仅读取现有内容。“刷新收藏夹”仍是全量更新：阅读风险并确认后会打开墙纸图库执行，随后返回设置查看结果。额外收藏项目及相关已保存壁纸配置可能受影响；只执行一次，不自动重试，也不重置已移除的本插件系列选择。",
-    "更新后完全退出“设置”再打开，先使用“重新加载壁纸进程”，再打开一次“添加新墙纸”激活新功能。",
+    "iOS 16–18 更新后请完全退出「设置」，在「壁纸库」点刷新旁的重启按钮，再打开一次「添加新墙纸」。已添加的壁纸无需重建。",
     "在“设置 → 系统壁纸 → 管理本插件壁纸”直接查看本机收藏缓存与缩略图，查看列表无需先打开墙纸图库。勾选系列并确认，可移除单项或全部本插件入口；按需结束壁纸进程，保留已保存／当前配置、原素材和其他项目。",
     "需要恢复时点“恢复已移除的入口”，阅读全量刷新风险并确认；随后会打开墙纸图库，完成后返回管理页查看结果。",
     "如使用Lite测试版，请先卸载Lite，再直接升级完整版；不要先卸载完整版，已有壁纸无需重新添加。",
@@ -62,6 +63,14 @@
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "0.2.5",
+      "changes": [
+        "修复开启景深后，编辑预览能遮挡时钟、实际锁屏却不生效的问题。",
+        "iOS 15 的「壁纸库 15」新增景深开关，支持 Duo、Space、Celosia、Vitra 和 Fluidity。",
+        "改善大时钟与壁纸前景重叠时的显示，保留 Fluidity 的半透明效果。"
+      ]
+    },
     {
       "version": "0.2.4-3",
       "changes": [
@@ -161,7 +170,7 @@
     "en": {
       "name": "StockWallpapers",
       "tagline": "Enjoy stock wallpaper families and animations on iOS 15–18.",
-      "notice": "Supports iOS 15–18. Choose looks in Wallpaper Library 15 on iOS 15. The following Collections notes apply to iOS 16–18. Some visuals, animation details, landscape behavior and forced iPad mode remain under adaptation. A full Refresh Collections may remove additional items and affect related saved wallpapers. Keep the original materials you need before proceeding. Uninstall follows the normal system process. Remove owned Collections entries manually in Settings first if needed. Tweak-provided animation is no longer available after uninstall.",
+      "notice": "Supports iOS 15–18. On iOS 15, respring once after installing or upgrading, then open Wallpaper Library 15. On iOS 16–18, restart wallpaper processes in Wallpaper Library. The following Collections notes apply to iOS 16–18. Some visuals, animation details, landscape behavior and forced iPad mode remain under adaptation. A full Refresh Collections may remove additional items and affect related saved wallpapers. Keep the original materials you need before proceeding. Uninstall follows the normal system process. Remove owned Collections entries manually in Settings first if needed. Tweak-provided animation is no longer available after uninstall.",
       "description": [
         "Download selected stock wallpapers from iOS 18, 26 and 27 by collection. On iOS 15, choose a look in Wallpaper Library 15 for both screens. On iOS 16–18, add wallpapers in the system wallpaper gallery.",
         "iOS 15–17 offer nine collections and 42 looks. iOS 18 offers eight ported collections and 37 looks and keeps the system Fluidity collection."
@@ -176,7 +185,7 @@
         "Vitra has 4 looks, Marble has 5, and Duo (V68) has 2. Switch looks within each family.",
         "Supported unlock, wake, appearance and animation effects vary by family.",
         "Light, Dark and Automatic appearance options for Space, Celosia, V68 and ported Fluidity, saved per wallpaper.",
-        "iOS 16–18: Depth Effect options for Space (phone mode only), Celosia, Vitra, V68 and ported Fluidity. Ported Fluidity is available only on iOS 16/17.",
+        "Depth Effect is available for Duo, Space (phone mode only), Celosia, Vitra, and ported Fluidity. Ported Fluidity is offered on iOS 15–17 only.",
         "iOS 16–18: One enable switch, custom Celosia color, Collections management, compact diagnostic summaries and full log export.",
         "Settings and Wallpaper Library support Simplified Chinese, Traditional Chinese, English and Vietnamese.",
         "iOS 16–18: Clean Up Collections reads the local cache directly, with previews, estimated storage and selection confirmation. System, owned, saved-reference and unverifiable entries are protected.",
@@ -195,6 +204,7 @@
       "usage": [
         "Install the Rootless or RootHide package matching your jailbreak and complete any reload requested by the package manager.",
         "iOS 15: Open Wallpaper Library 15 from the Home Screen or Settings → StockWallpapers 15. Download a collection and select a look for both screens. You can restore the system wallpaper from the library.",
+        "On iOS 15, respring once after installing or updating. A full reboot is unnecessary. Open a downloaded collection in Wallpaper Library 15 and turn on Depth Effect. It is off by default. Changes apply immediately if the collection is already in use.",
         "If you use the previous standalone iOS 15 edition, upgrade directly to the latest StockWallpapers to keep your downloads and selection.",
         "iOS 16–18: Open Settings → StockWallpapers and confirm Enable Live Wallpapers is on. The following system wallpaper gallery and Collections instructions apply to iOS 16–18.",
         "Open Wallpaper Library from the Home Screen or from the tweak’s Settings. Select a collection to preview and download it. Upgrading over the previous full package keeps installed collections and saved wallpaper configurations.",
@@ -203,19 +213,27 @@
         "Find families in Settings → Wallpaper → Add New Wallpaper → Collections. Thumbnails may not show family names; open a preview to switch looks.",
         "Choose appearance or Depth Effect in a supported family and tap Done to save; cancelling keeps your previous selection. Manually switching V68 looks exits Automatic appearance.",
         "After changing system appearance, some previews may need to be closed and reopened to refresh. You do not need to delete or recreate the wallpaper.",
-        "Depth Effect follows system widget restrictions and depends on overlap between the wallpaper and clock.",
+        "Depth Effect is visible where the foreground overlaps the clock. Lock Screen widgets can limit the effect on iOS 16–18.",
         "Entries may appear after a delay. Wait briefly, leave Add New Wallpaper and reopen it; a page left open may retain its cached list.",
         "If entries remain missing, open Collections Management in this tweak’s Settings, tap Reload Wallpaper Processes, then Open PosterBoard. Swipe PosterBoard away in the app switcher and reopen Add New Wallpaper.",
         "You do not need to delete an existing wallpaper to refresh the gallery. If a problem remains, open Add New Wallpaper once, return to Diagnostic Log, tap Refresh and copy the compact summary or export the full log. Include the family, iOS version, jailbreak environment and affected screen.",
         "Open Settings → StockWallpapers → Clean Up Collections to read the local cache. Check previews, identifiers and storage, select items and confirm. Viewing the list does not require opening the wallpaper gallery first. Cleanup stops wallpaper processes if needed and keeps protected/unselected entries and saved configurations. Storage is an estimate, not guaranteed recovered space.",
         "Refresh List only reads existing content. Refresh Collections is still a full update: after its warning is confirmed, the wallpaper gallery opens to execute it; return to Settings afterward for the result. Additional items and related saved configurations may be affected. It runs once without retries and does not reset owned-family removal choices.",
-        "After updating, close Settings from the app switcher and reopen it. Use Reload Wallpaper Processes, then open Add New Wallpaper once to activate the new code.",
+        "After updating on iOS 16–18, close Settings from the app switcher, tap Restart next to Refresh in Wallpaper Library, then reopen Add New Wallpaper. You can keep your current wallpaper.",
         "Open Settings → StockWallpapers → Manage StockWallpapers Entries to view the local Collections cache and thumbnails directly. Viewing the list does not require opening the wallpaper gallery first. Select families and confirm individual or bulk entry removal. Wallpaper processes stop if needed; saved/current configurations, original resources and other entries are kept.",
         "To restore entries, choose Restore Removed Entries and confirm the full-refresh warning. The wallpaper gallery then opens; return to the manager afterward to check the result.",
         "If you use a Lite test package, remove Lite before upgrading the full package. Do not uninstall the full package first. Existing wallpapers do not need to be recreated.",
         "Users whose 0.1.4 uninstall failed can upgrade directly to this release, then uninstall normally. Use the manager before uninstalling if entry cleanup is needed; uninstall itself does not additionally clean Collections."
       ],
       "changelog": [
+        {
+          "version": "0.2.5",
+          "changes": [
+            "Fixed Depth Effect working in the editor but failing to cover the clock on the Lock Screen.",
+            "Added a Depth Effect switch in Wallpaper Library 15 for Duo, Space, Celosia, Vitra, and Fluidity on iOS 15.",
+            "Improved how wallpaper foregrounds overlap large clocks and preserved Fluidity’s translucent appearance."
+          ]
+        },
         {
           "version": "0.2.4-3",
           "changes": [
