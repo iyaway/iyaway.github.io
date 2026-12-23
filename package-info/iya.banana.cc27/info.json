@@ -30,6 +30,14 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "0.1.2~beta2",
+      "changes": [
+        "新增「使用 iOS 27 风格图标」开关，默认开启。使用第三方图标主题时可关闭，保留主题图标、动画和配色。",
+        "修复从展开的媒体播放器返回 App 后，再次打开控制中心时媒体卡片可能错位、点击无响应的问题。",
+        "优化下拉和翻页的流畅度，减少回弹时相邻页面反复刷新。"
+      ]
+    },
+    {
       "version": "0.1.1",
       "changes": [
         "修复 2×2 网络模块展开后再收起时，按钮错位并遮挡其他控件的问题。"
@@ -70,6 +78,14 @@
         "Drag modules to move them and drag the bottom-right handle to resize. Use the page rail or swipe an empty area to change pages."
       ],
       "changelog": [
+        {
+          "version": "0.1.2~beta2",
+          "changes": [
+            "Added “Use iOS 27 Icons”, enabled by default. Turn it off to keep the icons, animations, and colors of a third-party theme.",
+            "Fixed an issue where the media card could shift out of place and stop responding to taps after returning to an app from the expanded player and reopening Control Center.",
+            "Improved pull-down and paging animations by reducing repeated updates to adjacent pages during spring-back."
+          ]
+        },
         {
           "version": "0.1.1",
           "changes": [
