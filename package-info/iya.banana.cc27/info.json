@@ -30,6 +30,14 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "0.1.3",
+      "changes": [
+        "修复再次打开控制中心时亮度和音量百分比可能消失的问题，关闭 iOS 27 风格图标时也能直接显示。",
+        "长按展开亮度或音量时，百分比会随滑块数值更新。",
+        "新增百分比位置选项，可选上方、中间或下方，默认上方。"
+      ]
+    },
+    {
       "version": "0.1.2",
       "changes": [
         "在「管理页面」中点「编辑」，即可拖动调整整页顺序。控件布局和分页图标随页面一起移动。",
@@ -86,6 +94,14 @@
         "Drag modules to move them and drag the bottom-right handle to resize. Use the page rail or swipe an empty area to change pages."
       ],
       "changelog": [
+        {
+          "version": "0.1.3",
+          "changes": [
+            "Fixed brightness and volume percentages disappearing when reopening Control Center, including when iOS 27 icons are turned off.",
+            "Brightness and volume percentages now update while the slider is expanded.",
+            "Choose Top, Middle, or Bottom for both percentage labels. Top remains the default."
+          ]
+        },
         {
           "version": "0.1.2",
           "changes": [
