@@ -21,7 +21,7 @@
     "Vitra 4 款、Marble 5 款、Duo（V68）2 款，款式在各自系列内切换。",
     "支持各系列已适配的解锁、唤醒、明暗和动态效果，具体效果依系列而异。",
     "浅色／深色／自动外观选项：Space、Celosia、V68及移植版Fluidity，选择保存到当前壁纸。",
-    "景深效果支持 Duo、Space（仅手机模式）、Celosia、Vitra 和移植版 Fluidity。移植版 Fluidity 仅在 iOS 15–17 提供。",
+    "Duo、Space（仅手机模式）、Celosia、Vitra 和移植版 Fluidity 支持景深。iOS 16–18 可同时使用锁屏小组件和景深效果。移植版 Fluidity 仅在 iOS 15–17 提供。",
     "iOS 16–18：统一启用开关、Celosia 自选颜色、收藏夹管理、精简诊断摘要与完整日志导出。",
     "设置和壁纸库支持简体中文、繁体中文、英文和越南语。",
     "iOS 16–18：“清理收藏夹”直接显示本机收藏缓存，提供预览、占用估算与勾选确认；系统、本插件、已保存引用或无法核实的项目受保护。",
@@ -49,7 +49,7 @@
     "进入“设置 → 墙纸 → 添加新墙纸 → 收藏”查找系列。收藏缩略图可能不显示系列名称，点入预览后切换款式。",
     "在支持系列的编辑页选择外观或景深，点“完成”保存；取消编辑不会覆盖原选择。V68手动切换款式会退出自动外观。",
     "切换系统外观后，部分预览可能需要退出编辑页再重新进入刷新；无需删除或重新添加壁纸。",
-    "壁纸前景和时间数字重叠时才能看到景深遮挡。iOS 16–18 上，锁屏小组件可能限制景深效果。",
+    "只有壁纸前景与时钟数字重叠时才会看到遮挡。iOS 16–18 可保留小组件，单独为每张壁纸开启或关闭景深。如果旧壁纸未生效，请在锁屏编辑页手动关闭再开启景深，点「完成」保存，无需重新添加。",
     "安装或更新后入口可能稍后出现。先稍候，退出“添加新墙纸”页面，再重新进入；只停留在旧页面可能仍看到缓存列表。",
     "仍未出现时，在插件设置的“收藏夹管理”中点“重新加载壁纸进程”，再点“打开 PosterBoard”；打开后从 App 切换器划掉，再重新进入添加页面。",
     "无需为刷新入口先删除已设置的壁纸。若仍异常，先打开一次“添加新墙纸”，返回插件的“诊断日志”点“刷新”，复制精简摘要，或导出完整日志文件，并提供具体系列、iOS 版本、越狱环境和异常界面。",
@@ -63,6 +63,13 @@
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "0.2.6",
+      "changes": [
+        "iOS 16–18 上，支持景深的壁纸可同时显示锁屏小组件和景深效果。",
+        "每张壁纸单独保存景深开关，增删小组件后仍保留你的选择。"
+      ]
+    },
     {
       "version": "0.2.5",
       "changes": [
@@ -185,7 +192,7 @@
         "Vitra has 4 looks, Marble has 5, and Duo (V68) has 2. Switch looks within each family.",
         "Supported unlock, wake, appearance and animation effects vary by family.",
         "Light, Dark and Automatic appearance options for Space, Celosia, V68 and ported Fluidity, saved per wallpaper.",
-        "Depth Effect is available for Duo, Space (phone mode only), Celosia, Vitra, and ported Fluidity. Ported Fluidity is offered on iOS 15–17 only.",
+        "Duo, Space (phone mode only), Celosia, Vitra, and ported Fluidity support Depth Effect. On iOS 16–18, you can use it alongside Lock Screen widgets. Ported Fluidity is available only on iOS 15–17.",
         "iOS 16–18: One enable switch, custom Celosia color, Collections management, compact diagnostic summaries and full log export.",
         "Settings and Wallpaper Library support Simplified Chinese, Traditional Chinese, English and Vietnamese.",
         "iOS 16–18: Clean Up Collections reads the local cache directly, with previews, estimated storage and selection confirmation. System, owned, saved-reference and unverifiable entries are protected.",
@@ -213,7 +220,7 @@
         "Find families in Settings → Wallpaper → Add New Wallpaper → Collections. Thumbnails may not show family names; open a preview to switch looks.",
         "Choose appearance or Depth Effect in a supported family and tap Done to save; cancelling keeps your previous selection. Manually switching V68 looks exits Automatic appearance.",
         "After changing system appearance, some previews may need to be closed and reopened to refresh. You do not need to delete or recreate the wallpaper.",
-        "Depth Effect is visible where the foreground overlaps the clock. Lock Screen widgets can limit the effect on iOS 16–18.",
+        "Depth Effect is visible where the wallpaper foreground overlaps the clock. On iOS 16–18, keep your widgets and turn Depth Effect on or off for each wallpaper. If an existing wallpaper shows no effect, turn Depth Effect off and back on in the Lock Screen editor, then tap Done. You can keep the existing wallpaper.",
         "Entries may appear after a delay. Wait briefly, leave Add New Wallpaper and reopen it; a page left open may retain its cached list.",
         "If entries remain missing, open Collections Management in this tweak’s Settings, tap Reload Wallpaper Processes, then Open PosterBoard. Swipe PosterBoard away in the app switcher and reopen Add New Wallpaper.",
         "You do not need to delete an existing wallpaper to refresh the gallery. If a problem remains, open Add New Wallpaper once, return to Diagnostic Log, tap Refresh and copy the compact summary or export the full log. Include the family, iOS version, jailbreak environment and affected screen.",
@@ -226,6 +233,13 @@
         "Users whose 0.1.4 uninstall failed can upgrade directly to this release, then uninstall normally. Use the manager before uninstalling if entry cleanup is needed; uninstall itself does not additionally clean Collections."
       ],
       "changelog": [
+        {
+          "version": "0.2.6",
+          "changes": [
+            "On iOS 16–18, supported wallpapers can now display Lock Screen widgets and Depth Effect together.",
+            "Each wallpaper remembers your Depth Effect setting when you add or remove widgets."
+          ]
+        },
         {
           "version": "0.2.5",
           "changes": [
