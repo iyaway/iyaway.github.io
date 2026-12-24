@@ -1,7 +1,7 @@
 {
   "minVersion": "0.1",
   "class": "DepictionTabView",
-  "headerImage": "https://iyaway.github.io/community/qq-banner.png",
+  "headerImage": "https://iyaway.github.io/community/community-banner-v2.png",
   "tintColor": "#0A84FF",
   "tabs": [
     {
