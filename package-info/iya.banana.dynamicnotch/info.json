@@ -18,6 +18,7 @@
     "通知正文自动换行，可选自动展开和横屏使用系统通知，点击执行系统默认操作",
     "通知优先显示系统提供的联系人头像，缺失时保留 App 图标",
     "独立玻璃外观，可调填充、模糊、折射、厚度与边缘高光",
+    "支持可选的 LG27 玻璃渲染，保留填充颜色与不透明度调节",
     "支持上划收起／隐藏及恢复仍在进行的隐藏活动，上划来电小窗可停止本次来电提醒",
     "支持与 Lunora 配合的刘海闪避及收起恢复",
     "支持简体中文、繁體中文和 English 设置",
@@ -35,10 +36,19 @@
     "安装后前往“设置 → 动态刘海”启用并选择需要的活动类型。",
     "通知接管默认关闭。开启接管后，可选择自动展开，或通过“横屏时使用系统通知”让横屏通知继续走系统。",
     "轻点进入对应内容，长按展开，上划收起／隐藏；可在设置恢复仍在进行的隐藏活动。",
-    "开启玻璃后显示参数；低电量模式或减少透明度开启时使用黑底。"
+    "开启玻璃后显示参数；低电量模式或减少透明度开启时使用黑底。",
+    "在“外观”中打开“玻璃表面”，再打开“开启 LG27 玻璃渲染”。需要支持此功能的 LiquidGlass27，暂不可用时自动使用内置玻璃。"
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "0.1.5",
+      "changes": [
+        "新增可选的 LG27 玻璃渲染，默认关闭。LG27 不可用时自动使用内置玻璃。",
+        "关闭通知接管后，排队中的通知会立即清空。关闭活动模块后，已隐藏的同类活动也不会再被恢复。",
+        "修复关闭音乐模块后无法预览刘海的问题。"
+      ]
+    },
     {
       "version": "0.1.4",
       "changes": [
@@ -122,6 +132,7 @@
         "Wrapped notification text, optional automatic expansion, system notifications in landscape and native default actions on tap",
         "Contact avatars from supported system notifications, with app icons as a fallback",
         "Independent glass with adjustable fill, blur, refraction, thickness and edge highlights",
+        "Optional LG27 glass rendering with adjustable fill color and opacity",
         "Swipe to collapse or hide, restore ongoing activities, or silence an expanded incoming call",
         "Notch avoidance and restoration with Lunora",
         "English, Simplified Chinese and Traditional Chinese Settings",
@@ -139,9 +150,18 @@
         "Open Settings → DynamicNotch after installation, enable it and choose your activity types.",
         "Notification takeover is off by default. After enabling it, choose automatic expansion or use system notifications in landscape as needed.",
         "Tap to open content, hold to expand, and swipe up to collapse or hide. Restore hidden ongoing activities from Settings.",
-        "Glass controls appear when glass is enabled. Low Power Mode or Reduce Transparency switches the background to black."
+        "Glass controls appear when glass is enabled. Low Power Mode or Reduce Transparency switches the background to black.",
+        "Under Appearance, turn on glass and then enable LG27 rendering. This requires a compatible version of LiquidGlass27. Built-in glass takes over when LG27 is unavailable."
       ],
       "changelog": [
+        {
+          "version": "0.1.5",
+          "changes": [
+            "Added optional LG27 glass rendering. It is off by default and falls back to built-in glass when LG27 is unavailable.",
+            "Turning off notification takeover now clears queued alerts. Restoring hidden activities now skips disabled modules.",
+            "Fixed notch previews when the music module is off."
+          ]
+        },
         {
           "version": "0.1.4",
           "changes": [
