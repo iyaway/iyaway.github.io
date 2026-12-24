@@ -30,6 +30,14 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "0.1.2",
+      "changes": [
+        "在「管理页面」中点「编辑」，即可拖动调整整页顺序。控件布局和分页图标随页面一起移动。",
+        "添加控件页可单独开启背景模糊，默认开启。优化图库加载和搜索，减少重复加载预览。",
+        "亮度和音量可分别显示百分比，默认关闭。使用 iOS 27 风格图标时，图标颜色会随滑块填充高度调整。"
+      ]
+    },
+    {
       "version": "0.1.2~beta2",
       "changes": [
         "新增「使用 iOS 27 风格图标」开关，默认开启。使用第三方图标主题时可关闭，保留主题图标、动画和配色。",
@@ -78,6 +86,14 @@
         "Drag modules to move them and drag the bottom-right handle to resize. Use the page rail or swipe an empty area to change pages."
       ],
       "changelog": [
+        {
+          "version": "0.1.2",
+          "changes": [
+            "Tap Edit in Manage Pages to reorder pages. Each page keeps its control layout and page icon.",
+            "The Add Controls gallery now has its own background blur setting, enabled by default. The gallery reuses previews to reduce work when searching.",
+            "Show brightness and volume percentages independently. Both options are off by default. With iOS 27 icons enabled, icon colors adjust to the slider fill level."
+          ]
+        },
         {
           "version": "0.1.2~beta2",
           "changes": [
