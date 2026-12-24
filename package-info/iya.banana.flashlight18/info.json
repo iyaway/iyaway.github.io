@@ -5,12 +5,13 @@
   "tagline": "iOS27 风格手电筒面板，斜拖同时调节亮度与已适配机型的光束宽度。",
   "developer": "Banana",
   "tint": "#B4A3EE",
-  "notice": "本插件目前已适配 iPhone 14 Pro、14 Pro Max、15 Pro、15 Pro Max 的光束宽度调节，适用 iOS 16–17。这是插件适配范围，不是硬件能力上限。既有光束功能在15 Pro／iOS17.3.1／RootHide实测，本轮14 Pro Max／iOS16.5.1受影响用户反馈测试成功；其他组合与长期稳定性仍待验证。光束控制暂不可用时仍可使用面板和亮度。升级后优先使用插件内重载按钮；如提示权限错误或重载失败，请使用越狱工具重启用户空间。",
+  "notice": "玻璃背景默认关闭。使用此效果需要安装并启用支持 SDK 1 的 LiquidGlass27，且授权有效。未安装 LG27 也可使用原有面板。光束宽度目前适配 iOS 16–17 上的 iPhone 14 Pro、14 Pro Max、15 Pro 和 15 Pro Max。此名单仅说明插件适配范围。",
   "description": [
     "在 iOS15–17 上使用 iOS27 风格的手电筒面板，直接开关灯、调节亮度，并在已适配机型上改变实际照明光斑的宽度。",
     "有原生手电筒灵动岛活动时从岛内展开；无原生活动或无灵动岛时使用类似胶囊的入口。"
   ],
   "features": [
+    "展开面板可选 LG27 玻璃背景，浅色背景下也能看清手电筒和光束。玻璃不可用时自动保留原外观。",
     "亮灯后自动展开默认开启，可在设置中关闭；关闭后仍可手动展开。",
     "拖动和输入亮度期间保持面板，点击面板外的空白区域可收起。",
     "支持左右横屏，面板从侧边弹性展开与收起，旋转时保持显示。",
@@ -26,10 +27,10 @@
     "光束宽度：本插件目前适配14 Pro／14 Pro Max／15 Pro／15 Pro Max，适用iOS16–17。",
     "当前版本在其他目标机型仅提供亮度；不据此判断更新机型的硬件能力。",
     "Rootless／RootHide，分别安装对应包；需要PreferenceLoader。",
-    "既有光束功能在15 Pro／iOS17.3.1／RootHide实测，本轮14 Pro Max／16.5.1用户反馈成功；不扩大为所有机型／系统与长期稳定性验收。光束控制或界面资源不可用时保留对应回退。"
+    "既有光束功能在15 Pro／iOS17.3.1／RootHide实测，此前14 Pro Max／16.5.1用户反馈成功；不扩大为所有机型／系统与长期稳定性验收。光束控制或界面资源不可用时保留对应回退。"
   ],
   "usage": [
-    "升级后优先点击插件内“重载面板与光束服务”并确认；失败时用越狱工具重启用户空间。退出并重开设置，让新版兼容信息生效。",
+    "在“设置 → Flashlight18”打开“使用 LG27 玻璃效果”，开关即时生效。若旧版 LG27 中还有单独的 Flashlight18 适配，请关闭那一项。展开一次面板后，可在“LG27 兼容信息”查看状态。",
     "首次安装或光束后端未就绪时，可在设置中尝试“重载面板与光束服务”。操作会中断手电筒、播放或拍摄并重载界面；若提示失败，请使用越狱工具重启用户空间。",
     "进入“设置 → Flashlight18”，插件及“亮灯后自动展开”默认开启。光束宽度默认关闭，已适配机型需另行开启。",
     "从系统入口开灯后自动展开面板；关闭自动展开设置后，可点击或长按顶部／侧边入口手动展开。点击大手电筒开关灯，上下拖动调亮度，左右拖动调宽度；斜拖可同时改变两项。",
@@ -38,6 +39,13 @@
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "1.3.0",
+      "changes": [
+        "新增可选的 LG27 玻璃背景，默认关闭，可在设置中即时切换。",
+        "改善面板展开时的玻璃显示，让浅色背景上的图标和光束更清晰。"
+      ]
+    },
     {
       "version": "1.2.2",
       "changes": [
@@ -90,12 +98,13 @@
     "en": {
       "name": "Flashlight18",
       "tagline": "An iOS 27-style flashlight panel with simultaneous brightness and beam-width dragging on adapted models.",
-      "notice": "This tweak currently adapts beam-width control for iPhone 14 Pro, 14 Pro Max, 15 Pro and 15 Pro Max on iOS 16–17. This is its adaptation range, not a hardware capability limit. Existing beam control was tested on 15 Pro / iOS 17.3.1 / RootHide; the affected 14 Pro Max / iOS 16.5.1 user reports success with this revision. Other combinations and long-term stability still need validation. Panel and brightness remain available when beam control is unavailable. After upgrading, try the tweak's reload button first; if permission is denied or reload fails, reboot userspace with your jailbreak tool.",
+      "notice": "The optional glass background is off by default. It requires an enabled and activated version of LiquidGlass27 with SDK 1 support. The original panel works without LG27. This tweak currently supports beam width on iPhone 14 Pro, 14 Pro Max, 15 Pro and 15 Pro Max running iOS 16–17. This list describes the tweak’s coverage only.",
       "description": [
         "An iOS 27-style flashlight panel for iOS 15–17, with direct on/off, brightness adjustment and real beam-width control on adapted models.",
         "Expands inside the native flashlight Dynamic Island activity when available; otherwise uses a capsule-style entry."
       ],
       "features": [
+        "Choose LG27 glass for the expanded panel, with extra contrast for the icon and beam on light backgrounds. If glass is unavailable, the original panel stays visible.",
         "Automatic expansion when lit is on by default and can be disabled in Settings; manual expansion remains available.",
         "Keeps the panel open while dragging or entering brightness; tap outside it to dismiss.",
         "Supports both landscape orientations with spring opening and closing at the side, keeping the panel visible during rotation.",
@@ -114,7 +123,7 @@
         "Existing beam control was tested on 15 Pro / iOS 17.3.1 / RootHide; the affected 14 Pro Max / 16.5.1 user reports success. This does not establish full validation for all devices/systems or long-term stability. Beam and interface-resource fallbacks remain available."
       ],
       "usage": [
-        "After upgrading, confirm Reload panel and beam services in the tweak settings first. If it fails, reboot userspace using your jailbreak tool. Close and reopen Settings to load the updated compatibility page.",
+        "Turn on Use LG27 Glass in Settings → Flashlight18. Changes take effect immediately. If an older LG27 version has its own Flashlight18 option, turn that option off. Open the panel once, then check LG27 compatibility details.",
         "After first installation or when beam control is not ready, try Reload panel and beam services in Settings. It interrupts the flashlight, playback or recording and reloads the interface. If it fails, reboot userspace with your jailbreak tool.",
         "Open Settings → Flashlight18. The tweak and automatic expansion when lit are on by default. Enable beam width separately on adapted models, as it is off by default.",
         "Turn on the flashlight to expand automatically. With that setting off, tap or hold the top/side entry to expand manually. Tap the large icon to toggle, drag vertically for brightness, horizontally for width, or diagonally to adjust both.",
@@ -122,6 +131,13 @@
         "Tap outside the panel to dismiss it while keeping the light on. Turning the light off and on again follows the automatic-expansion setting."
       ],
       "changelog": [
+        {
+          "version": "1.3.0",
+          "changes": [
+            "Adds an optional LG27 glass background. It’s off by default and can be toggled instantly in Settings.",
+            "Improves glass rendering as the panel opens and makes the flashlight icon and beam easier to see against light backgrounds."
+          ]
+        },
         {
           "version": "1.2.2",
           "changes": [
