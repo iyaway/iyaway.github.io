@@ -30,6 +30,14 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "0.1.6",
+      "changes": [
+        "优化上下滑动的跟手动效、翻页回弹和快速折返，调整媒体、网络与家庭页的玻璃加载。",
+        "修复部分没有闪光灯的 iPad 打开控制中心时可能导致主屏幕重启的问题。",
+        "调整关机确认界面的打开方式，减少弹出后自动退出的情况。"
+      ]
+    },
+    {
       "version": "0.1.4",
       "changes": [
         "修复再次打开控制中心时，音量百分比有时要拖动滑块才显示的问题。"
@@ -100,6 +108,14 @@
         "Drag modules to move them and drag the bottom-right handle to resize. Use the page rail or swipe an empty area to change pages."
       ],
       "changelog": [
+        {
+          "version": "0.1.6",
+          "changes": [
+            "Improved page stretch, settling, quick reversals, and glass loading on media, connectivity, and Home pages.",
+            "Fixed a possible SpringBoard crash when opening Control Center on iPads without a camera flash.",
+            "Updated how the power menu opens to prevent it from closing unexpectedly."
+          ]
+        },
         {
           "version": "0.1.4",
           "changes": [
