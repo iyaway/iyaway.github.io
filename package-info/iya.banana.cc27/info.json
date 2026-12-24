@@ -30,6 +30,13 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "0.1.8",
+      "changes": [
+        "修复控制中心重新打开后，2×1 深色模式标题偶尔消失、相机图标偏向右下角的问题。",
+        "在设置 → CC27 中新增「翻页动画」开关，默认开启。关闭后，上下滑动使用系统分页效果。"
+      ]
+    },
+    {
       "version": "0.1.6",
       "changes": [
         "优化上下滑动的跟手动效、翻页回弹和快速折返，调整媒体、网络与家庭页的玻璃加载。",
@@ -108,6 +115,13 @@
         "Drag modules to move them and drag the bottom-right handle to resize. Use the page rail or swipe an empty area to change pages."
       ],
       "changelog": [
+        {
+          "version": "0.1.8",
+          "changes": [
+            "Fixed missing text on the 2×1 Dark Mode control and a misaligned Camera icon when reopening Control Center.",
+            "Added Page Animations in Settings → CC27. It’s on by default. Turn it off to use standard system paging for vertical swipes."
+          ]
+        },
         {
           "version": "0.1.6",
           "changes": [
