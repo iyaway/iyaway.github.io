@@ -158,5 +158,25 @@
       "SHA256": "e56b8491887c195fa28990bb0e1ae52bd59631dc6678aed7b9acb3e66b574b6d",
       "SHA512": "898295143045160bd00eb4d06a56f8fcec2b0c26c0675de13bd7bf1500e580b559e216592c7fb32153fbe9ef4cdb36b7c06dddecc8dda3a2036209103f0abbcf"
     }
+  },
+  {
+    "control": "Package: iya.banana.cc27\nName: CC27\nDescription: Independent Control Center layout with resizing, pages and LiquidGlass27 compatibility.\nMaintainer: Banana\nAuthor: Banana\nSection: Tweaks\nDepends: mobilesubstrate, preferenceloader, firmware (>= 15.0), firmware (<< 19.0)\nConflicts: com.controlcenter26, com.banana.cc27\nReplaces: com.banana.cc27\nArchitecture: iphoneos-arm64\nVersion: 0.1.9\nInstalled-Size: 4316",
+    "size": 784286,
+    "hashes": {
+      "MD5sum": "31d369ab1466db3c1cd812d471ad1645",
+      "SHA1": "73c5a72e3b45ff30a47186c33e5e339030462f1c",
+      "SHA256": "f9ea47fa3229d8ebf3a1636997da1b5b0462d63f97b3bab664a6a0cc97d93ae7",
+      "SHA512": "df0ea0afcb304d780ce11adcf67adc91f17f67f0434bd4021382ed950b24737a42829f1499fe62eefed2322ecb1b43648b1b7ef13917372b2f8b76e5b967e9f5"
+    }
+  },
+  {
+    "control": "Package: iya.banana.cc27\nName: CC27\nDescription: Independent Control Center layout with resizing, pages and LiquidGlass27 compatibility.\nMaintainer: Banana\nAuthor: Banana\nSection: Tweaks\nDepends: mobilesubstrate, preferenceloader, firmware (>= 15.0), firmware (<< 19.0)\nConflicts: com.controlcenter26, com.banana.cc27\nReplaces: com.banana.cc27\nArchitecture: iphoneos-arm64e\nVersion: 0.1.9\nInstalled-Size: 4316",
+    "size": 785410,
+    "hashes": {
+      "MD5sum": "96fe59f691fa1a9a053bbf559012e97e",
+      "SHA1": "5d38c0f87aa3d564e917322947da137ff6c3a570",
+      "SHA256": "1398da9444c6417ac348edbfc51566c50dfc4aba711bd1a9b2326dc294231081",
+      "SHA512": "4252d2e032025dd09548608b8ccc1f440813ddfb48702ef27f5c745248ef109e21f10457acbd8d8833d7a3bc4be8c413e40b7adebcaa56dae47efbeb16ea66f9"
+    }
   }
 ]

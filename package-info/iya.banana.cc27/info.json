@@ -30,6 +30,12 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "0.1.9",
+      "changes": [
+        "在设置 → CC27 中新增「流畅度诊断」。复现下拉或翻页卡顿后，可手动分享诊断文件。默认关闭，每次最多记录 90 秒。"
+      ]
+    },
+    {
       "version": "0.1.8",
       "changes": [
         "修复控制中心重新打开后，2×1 深色模式标题偶尔消失、相机图标偏向右下角的问题。",
@@ -115,6 +121,12 @@
         "Drag modules to move them and drag the bottom-right handle to resize. Use the page rail or swipe an empty area to change pages."
       ],
       "changelog": [
+        {
+          "version": "0.1.9",
+          "changes": [
+            "Added Performance Diagnostics in Settings → CC27. Record up to 90 seconds of lag when opening Control Center or switching pages, then share the report manually. Recording is off by default."
+          ]
+        },
         {
           "version": "0.1.8",
           "changes": [
