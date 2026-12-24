@@ -14,7 +14,8 @@
     "直接打开兼容的插件设置面板",
     "显示局域网 IP、存储占用与电池健康",
     "快速生成并复制密码",
-    "自定义入口名称及主页显示项目"
+    "自定义入口名称及主页显示项目",
+    "插件名称跟随系统语言显示，支持下拉刷新列表"
   ],
   "compatibility": [
     "iOS 18.0+",
@@ -23,11 +24,19 @@
   ],
   "usage": [
     "安装后打开系统“设置”。",
-    "点击插件入口查看并打开已安装插件的设置页面。",
-    "在列表底部的设置中调整入口名称和主页显示项目。"
+    "点击插件入口查看并打开已安装插件的设置页面；下拉列表可重新扫描。",
+    "点击插件列表右上角齿轮，调整入口名称和主页显示项目。"
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "0.4.4",
+      "changes": [
+        "改善设置首页卡片的定位与分组间距，减少动态刷新时的错位。",
+        "增强插件设置面板的加载兼容性，并完善名称本地化。",
+        "新增插件列表下拉刷新，优化列表加载与信息刷新性能。"
+      ]
+    },
     {
       "version": "0.4.3",
       "changes": [
@@ -50,7 +59,8 @@
         "Open compatible tweak settings directly",
         "Show local IP address, storage usage, and battery health",
         "Generate and copy passwords quickly",
-        "Customize the entry name and visible information rows"
+        "Customize the entry name and visible information rows",
+        "Localized tweak names and pull-to-refresh for the tweak list"
       ],
       "compatibility": [
         "iOS 18.0+",
@@ -59,10 +69,18 @@
       ],
       "usage": [
         "Open the system Settings app after installation.",
-        "Tap the tweaks entry to view and open installed preference panes.",
-        "Use Settings at the bottom of the list to customize the entry name and visible information rows."
+        "Tap the tweaks entry to open installed preference panes; pull down the list to rescan.",
+        "Tap the gear in the top-right corner of the tweak list to customize the entry name and visible home screen rows."
       ],
       "changelog": [
+        {
+          "version": "0.4.4",
+          "changes": [
+            "Improved card positioning and section spacing on the Settings home screen to reduce misalignment during updates.",
+            "Improved preference pane loading compatibility and localized tweak names.",
+            "Added pull-to-refresh for the tweak list and improved list loading and information refresh performance."
+          ]
+        },
         {
           "version": "0.4.3",
           "changes": [
