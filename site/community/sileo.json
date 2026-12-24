@@ -6,16 +6,30 @@
   "tabs": [
     {
       "class": "DepictionStackView",
-      "tabname": "社群",
+      "tabname": "中文",
       "views": [
         {"class": "DepictionSubheaderView", "title": "加入 Banana 社群", "useBoldText": true},
         {"class": "DepictionMarkdownView", "markdown": "无需点击「获取」或安装此条目。点击下方按钮，直接打开 QQ 官方群邀请或 Discord 邀请；复制群号可使用备用网页。", "useSpacing": true},
         {"class": "DepictionTableButtonView", "title": "加入 QQ 1 群 · 1126594257", "action": "https://qm.qq.com/q/A3XCsS5Vqo", "openExternal": true},
         {"class": "DepictionTableButtonView", "title": "加入 QQ 2 群 · 1140458343", "action": "https://qm.qq.com/q/Wyjsv0p84g", "openExternal": true},
-        {"class": "DepictionTableButtonView", "title": "加入 Discord · Banana 社群", "action": "https://discord.gg/vzWgenGeX6", "openExternal": true},
+        {"class": "DepictionTableButtonView", "title": "Join Discord · Banana Community", "action": "https://discord.gg/vzWgenGeX6", "openExternal": true},
         {"class": "DepictionSeparatorView"},
         {"class": "DepictionTableButtonView", "title": "打开网页 / 复制群号", "action": "https://iyaway.github.io/community/", "openExternal": true},
         {"class": "DepictionMarkdownView", "markdown": "入群以 QQ 或社群平台内确认及管理员设置为准。", "useSpacing": true}
+      ]
+    },
+    {
+      "class": "DepictionStackView",
+      "tabname": "English",
+      "views": [
+        {"class": "DepictionSubheaderView", "title": "Join the Banana Community", "useBoldText": true},
+        {"class": "DepictionMarkdownView", "markdown": "No need to tap Get or install this entry. Use the buttons below to open the official QQ group or Discord invites. To copy a group number, use the web page.", "useSpacing": true},
+        {"class": "DepictionTableButtonView", "title": "Join QQ Group 1 · 1126594257", "action": "https://qm.qq.com/q/A3XCsS5Vqo", "openExternal": true},
+        {"class": "DepictionTableButtonView", "title": "Join QQ Group 2 · 1140458343", "action": "https://qm.qq.com/q/Wyjsv0p84g", "openExternal": true},
+        {"class": "DepictionTableButtonView", "title": "Join Discord · Banana Community", "action": "https://discord.gg/vzWgenGeX6", "openExternal": true},
+        {"class": "DepictionSeparatorView"},
+        {"class": "DepictionTableButtonView", "title": "Open web page / Copy group numbers", "action": "https://iyaway.github.io/community/?lang=en", "openExternal": true},
+        {"class": "DepictionMarkdownView", "markdown": "Membership is subject to confirmation in QQ or Discord and the community administrators' settings.", "useSpacing": true}
       ]
     }
   ]

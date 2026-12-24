@@ -7,47 +7,53 @@
     <meta name="theme-color" content="#f5f2e9">
     <title>加入社群 · Banana</title>
     <link rel="icon" href="/icon.png">
-    <link rel="stylesheet" href="community.css?v=2">
+    <link rel="stylesheet" href="community.css?v=3">
   </head>
   <body>
     <main>
-      <a class="brand" href="/">Banana <span>COMMUNITY</span></a>
+      <div class="page-top">
+        <a class="brand" href="/">Banana <span>COMMUNITY</span></a>
+        <nav class="language-switcher" aria-label="Language">
+          <button type="button" data-language-button="zh-Hans" aria-pressed="true">中文</button>
+          <button type="button" data-language-button="en" aria-pressed="false">English</button>
+        </nav>
+      </div>
       <header>
-        <span class="eyebrow">交流 · 反馈 · 更新</span>
-        <h1>加入社群</h1>
-        <p>与大家聊聊插件体验，获取更新消息。</p>
+        <span class="eyebrow" data-i18n="eyebrow">交流 · 反馈 · 更新</span>
+        <h1 data-i18n="heading">加入社群</h1>
+        <p data-i18n="intro">与大家聊聊插件体验，获取更新消息。</p>
       </header>
       <div class="groups">
         <section aria-labelledby="group-one">
-          <div class="group-heading"><h2 id="group-one">Banana 1 群</h2><span class="badge">交流群</span></div>
+          <div class="group-heading"><h2 id="group-one" data-i18n="groupOne">Banana 1 群</h2><span class="badge" data-i18n="groupBadge">交流群</span></div>
           <p class="number">1126594257</p>
           <div class="actions">
-            <a class="join" data-qq="1126594257" href="https://qm.qq.com/q/A3XCsS5Vqo">打开 QQ 加群 <span aria-hidden="true">↗</span></a>
-            <button type="button" data-copy="1126594257">复制群号</button>
+            <a class="join" data-qq="1126594257" href="https://qm.qq.com/q/A3XCsS5Vqo"><span data-i18n="joinQQ">打开 QQ 加群</span> <span aria-hidden="true">↗</span></a>
+            <button type="button" data-copy="1126594257" data-i18n="copy">复制群号</button>
           </div>
         </section>
         <section aria-labelledby="group-two">
-          <div class="group-heading"><h2 id="group-two">Banana 2 群</h2><span class="badge">交流群</span></div>
+          <div class="group-heading"><h2 id="group-two" data-i18n="groupTwo">Banana 2 群</h2><span class="badge" data-i18n="groupBadge">交流群</span></div>
           <p class="number">1140458343</p>
           <div class="actions">
-            <a class="join" data-qq="1140458343" href="https://qm.qq.com/q/Wyjsv0p84g">打开 QQ 加群 <span aria-hidden="true">↗</span></a>
-            <button type="button" data-copy="1140458343">复制群号</button>
+            <a class="join" data-qq="1140458343" href="https://qm.qq.com/q/Wyjsv0p84g"><span data-i18n="joinQQ">打开 QQ 加群</span> <span aria-hidden="true">↗</span></a>
+            <button type="button" data-copy="1140458343" data-i18n="copy">复制群号</button>
           </div>
         </section>
         <section aria-labelledby="discord-title" id="discord">
-          <div class="group-heading"><h2 id="discord-title">Discord 社群</h2><span class="badge">Discord</span></div>
+          <div class="group-heading"><h2 id="discord-title" data-i18n="discordTitle">Discord 社群</h2><span class="badge">Discord</span></div>
           <p class="server-name">Banana's Tweak &amp; App</p>
           <div class="actions">
-            <a class="join discord" href="https://discord.gg/vzWgenGeX6" target="_blank" rel="noopener noreferrer">加入 Discord <span aria-hidden="true">↗</span></a>
+            <a class="join discord" href="https://discord.gg/vzWgenGeX6" target="_blank" rel="noopener noreferrer">Join Discord <span aria-hidden="true">↗</span></a>
           </div>
         </section>
       </div>
-      <p class="hint">QQ 入口直接打开官方群邀请，Discord 入口打开服务器邀请。若未能打开 QQ，可复制群号搜索；加入以平台内确认及社群设置为准。</p>
-      <p class="view-only">这里是社区网页，无需安装「Banana 社区」说明条目。</p>
+      <p class="hint" data-i18n="hint">QQ 入口直接打开官方群邀请，Discord 入口打开服务器邀请。若未能打开 QQ，可复制群号搜索；加入以平台内确认及社群设置为准。</p>
+      <p class="view-only" data-i18n="viewOnly">这里是社区网页，无需安装「Banana 社区」说明条目。</p>
       <p id="status" role="status" aria-live="polite"></p>
-      <footer>Banana · 一起交流，让体验更好。</footer>
+      <footer data-i18n="footer">Banana · 一起交流，让体验更好。</footer>
     </main>
-    <script src="community.js?v=3" defer></script>
+    <script src="community.js?v=4" defer></script>
   </body>
 </html>
 

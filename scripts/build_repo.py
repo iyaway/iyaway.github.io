@@ -197,7 +197,7 @@ def package_paragraph(
     # Current Sileo builds may omit legacy web depictions; keep community actions native.
     if package == "iya.banana.community":
         lines = [line for line in lines if not line.casefold().startswith("sileodepiction:")]
-        lines.append(f"SileoDepiction: {REPO_URL}/community/sileo.json?v=5")
+        lines.append(f"SileoDepiction: {REPO_URL}/community/sileo.json?v=6")
 
     architecture = control_value(fields, "Architecture") or "all"
     return "\n".join(lines), architecture
