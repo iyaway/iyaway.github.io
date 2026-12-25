@@ -15,6 +15,7 @@
     "胶囊时间、日期、农历、两行文字与可选自动缩小",
     "胶囊宽高与圆角重算、文字对齐、上下／左右偏移与灵动岛避让",
     "桌面、App 与可选锁屏显示，独立解锁／控制中心恢复动画；控制中心使用原生图标",
+    "桌面／锁屏／控制中心独立隐藏状态栏，默认关闭；所选场景同时隐藏星环／胶囊和系统状态栏",
     "可选第三方电池长按兼容，保留普通短按展开",
     "设置内一键导出当前避让配置、边界、布局与最近变化，以及单独标记的已有动画记录"
   ],
@@ -30,6 +31,7 @@
     "在首页调整整体缩放、胶囊宽高及各样式上下／左右偏移；在胶囊文字页配置时间、日期、农历和字体。",
     "自动缩小文字默认开启；关闭后按设定字号显示，超出文字区域时裁切。",
     "在首页设置锁屏显示及两项恢复动画；关闭锁屏显示后，解锁可从系统图标动画恢复星环／胶囊。",
+    "在首页「按场景隐藏状态栏」中分别设置桌面、锁屏、控制中心；开关默认关闭，App 内保持原行为，关闭总开关后恢复系统显隐。",
     "使用本插件时先关闭 Lunora V1 与 V2 的总开关。",
     "在电池页开启「兼容电池长按」前，请先在第三方插件中开启其电池长按功能；本插件不提供电池详情面板。",
     "在「电量百分比 → 星环电量位置」选择左侧、顶部或右侧；主页面底部可一键导出诊断。",
@@ -39,6 +41,13 @@
   "tint": "#248CFF",
   "notice_style": "warning",
   "changelog": [
+    {
+      "version": "0.1.8",
+      "changes": [
+        "新增桌面、锁屏和控制中心独立隐藏状态栏开关，默认关闭。",
+        "所选场景同时隐藏星环／胶囊与系统状态栏，App 内保持原有行为；关闭总开关后恢复系统显隐。"
+      ]
+    },
     {
       "version": "0.1.7",
       "changes": [
@@ -103,6 +112,7 @@
         "Capsule time, date, lunar date, two-line text and optional automatic text shrinking",
         "Capsule width and height with recalculated rounded ends, text alignment, vertical/horizontal offsets and Dynamic Island avoidance",
         "Home Screen, in-app and optional Lock Screen display, with independent unlock and Control Center return animations; native icons in Control Center",
+        "Separate, default-off status bar hiding for the Home Screen, Lock Screen and Control Center; hides Orbit/Capsule and native status icons together",
         "Optional third-party battery long-press compatibility with normal tap-to-expand retained",
         "One-tap export of current avoidance settings, boundaries, layout and recent changes, with saved animation records labeled separately"
       ],
@@ -118,12 +128,20 @@
         "Adjust overall scale, Capsule width/height and per-style vertical/horizontal offsets on the main page; configure time, date, lunar date and fonts on the Capsule text page.",
         "Automatic text shrinking is on by default. Disable it to use the selected font size and clip any text that exceeds the available area.",
         "Set Lock Screen display and the two return animation switches on the main page. With Lock Screen display off, unlocking can animate native icons back into Orbit or Capsule.",
+        "Use Hide Status Bar by Screen on the main page to select the Home Screen, Lock Screen or Control Center. All switches are off by default. In-app behavior is unchanged; disabling DuoIcon restores system visibility.",
         "Disable the main switches in Lunora V1 and V2 when using DuoIcon.",
         "Before enabling battery long-press compatibility on the Battery page, enable battery long-press behavior in the third-party tweak. DuoIcon does not provide a battery details panel.",
         "Choose Left, Top or Right under Battery Percentage → Orbit Percentage Position. Export diagnostics from the bottom of the main page.",
         "Open Signal Strength Display to enable cellular levels 0–4, connected Wi-Fi levels 0–3 and the separate 5G-A marker. All three switches are off by default and change display only."
       ],
       "changelog": [
+        {
+          "version": "0.1.8",
+          "changes": [
+            "Added separate, default-off status bar hiding switches for the Home Screen, Lock Screen and Control Center.",
+            "Selected screens hide Orbit/Capsule and the system status bar together. In-app behavior is unchanged, and disabling DuoIcon restores system visibility."
+          ]
+        },
         {
           "version": "0.1.7",
           "changes": [
