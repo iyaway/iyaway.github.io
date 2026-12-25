@@ -49,6 +49,12 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "1.1.2-10",
+      "changes": [
+        "组件设置菜单可随载荷更新，旧载荷继续使用原有设置页。"
+      ]
+    },
+    {
       "version": "1.1.2-9",
       "changes": [
         "增加安装架构检查，拦截由 Rootless 转换到 RootHide 的安装包。",
@@ -206,6 +212,12 @@
         "QQ group: 1126594257; Discord: https://discord.gg/vzWgenGeX6 ; Banana repository: https://iyaway.github.io/"
       ],
       "changelog": [
+        {
+          "version": "1.1.2-10",
+          "changes": [
+            "Component menus can now update with the payload. Older payloads keep their existing settings pages."
+          ]
+        },
         {
           "version": "1.1.2-9",
           "changes": [
