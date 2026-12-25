@@ -30,6 +30,12 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "0.1.12",
+      "changes": [
+        "调整 4×6 媒体卡片的两排推荐布局，避免第二排文字与播放信息重叠，并修正重复的 AirPlay 入口。"
+      ]
+    },
+    {
       "version": "0.1.11",
       "changes": [
         "恢复原有的控制中心加载配置，处理部分设备更新后只显示系统控制中心的问题。支持 iOS 和 iPadOS 15–17。"
@@ -135,6 +141,12 @@
         "Drag modules to move them and drag the bottom-right handle to resize. Use the page rail or swipe an empty area to change pages."
       ],
       "changelog": [
+        {
+          "version": "0.1.12",
+          "changes": [
+            "Adjusted the two rows of recommendations in the 4×6 media control to avoid overlapping playback details and a duplicate AirPlay button."
+          ]
+        },
         {
           "version": "0.1.11",
           "changes": [
