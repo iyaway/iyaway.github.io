@@ -4,7 +4,7 @@
   "tagline": "可编辑布局、多页与玻璃效果的控制中心",
   "developer": "Banana",
   "description": [
-    "为 iOS 15–18 提供独立的控制中心布局，支持模块编辑、尺寸调整与垂直多页。",
+    "为 iOS 和 iPadOS 15–17 提供独立的控制中心布局，支持模块编辑、尺寸调整与垂直多页。",
     "搭配 LiquidGlass27 可呈现玻璃效果。"
   ],
   "notice": "免费下载需本机具有有效的 LiquidGlass27 激活记录。部分模块和效果取决于系统版本及设备环境。",
@@ -16,7 +16,7 @@
     "兼容可独立加载的第三方 CCSupport 模块。"
   ],
   "compatibility": [
-    "iOS 15–18",
+    "iOS 和 iPadOS 15–17",
     "Rootless / RootHide / Bootstrap",
     "玻璃效果需要 LiquidGlass27 并开启其控制中心效果。",
     "CCSupport 为可选项，第三方模块支持范围取决于系统及模块本身。",
@@ -29,6 +29,14 @@
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "0.1.10",
+      "changes": [
+        "优化翻页响应，减少媒体页滑入时的同步布局。",
+        "iPad 适配横竖屏与编辑模式。本版仅支持 iOS 和 iPadOS 15–17。",
+        "修复长按深色模式后图标与文字重叠的问题。"
+      ]
+    },
     {
       "version": "0.1.9",
       "changes": [
@@ -98,7 +106,7 @@
       "name": "CC27",
       "tagline": "Control Center with editable layouts, pages and glass effects",
       "description": [
-        "An independent Control Center layout for iOS 15–18, with module editing, resizing and vertical pages.",
+        "An independent Control Center layout for iOS and iPadOS 15–17, with module editing, resizing and vertical pages.",
         "Pair with LiquidGlass27 for glass effects."
       ],
       "notice": "Free downloads require a valid LiquidGlass27 activation on this device. Some modules and effects depend on the iOS version and device environment.",
@@ -109,7 +117,7 @@
         "Use compatible CCSupport modules that support independent loading."
       ],
       "compatibility": [
-        "iOS 15–18",
+        "iOS and iPadOS 15–17",
         "Rootless / RootHide / Bootstrap",
         "Glass effects require LiquidGlass27 with its Control Center effects enabled.",
         "CCSupport is optional; third-party module compatibility depends on the system and module.",
@@ -121,6 +129,14 @@
         "Drag modules to move them and drag the bottom-right handle to resize. Use the page rail or swipe an empty area to change pages."
       ],
       "changelog": [
+        {
+          "version": "0.1.10",
+          "changes": [
+            "Improved page swipes and reduced synchronous layout work when the media page enters the screen.",
+            "Adjusted iPad layouts for portrait, landscape and editing. This version supports iOS and iPadOS 15–17 only.",
+            "Fixed overlapping text and icons after holding the Dark Mode control."
+          ]
+        },
         {
           "version": "0.1.9",
           "changes": [
