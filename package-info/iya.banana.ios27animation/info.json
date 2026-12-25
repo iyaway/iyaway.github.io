@@ -33,7 +33,8 @@
     "应用内菜单、桌面快捷菜单和底部操作表开合动画，可分别选择配置",
     "可选通知中心下拉透明背景与松手后的桌面图标发散动画",
     "App 打开与最小化可分别选择“神奇效果”，沿用各自时长倍率",
-    "兼容 LiquidGlass27 大图标模式的 App 打开与收回衔接"
+    "兼容 LiquidGlass27 大图标模式的 App 打开与收回衔接",
+    "灵动岛和刘海机型可选水滴横幅动画"
   ],
   "compatibility": [
     "iOS15–18",
@@ -48,10 +49,18 @@
     "设置中可复制QQ群号及Banana源地址，并打开Discord社区：https://discord.gg/vzWgenGeX6",
     "升级后请重新载入桌面，并关闭后重新打开系统“设置”。首次使用请保持联网；原有授权无需重新激活，如出现时间校验提示，请点击“立即续签”。 如使用Choicy，请允许本插件向SpringBoard注入，否则无法读取授权状态。",
     "菜单动画可按类别分别设置；“启用下拉动画”默认关闭，可在通知中心动画设置中开启。",
-    "在 App 打开动画或 App 关闭动画中选择“神奇效果”即可启用；两个方向可独立选择，原有动画选项保留。"
+    "在 App 打开动画或 App 关闭动画中选择“神奇效果”即可启用；两个方向可独立选择，原有动画选项保留。",
+    "在插件设置的「通知」中选择「水滴」或「水滴 + iOS27」。后者先滴落，再接上 iOS27 横幅弹簧动画。更新后如提示续签，请联网点击「立即续签」。"
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "1.0.18",
+      "changes": [
+        "通知横幅新增「水滴」和「水滴 + iOS27」。横幅从灵动岛或刘海滴落，收起时回到顶部。",
+        "更新后如需续签，授权状态会提示你点「立即续签」启用新功能。"
+      ]
+    },
     {
       "version": "1.0.17",
       "changes": [
@@ -255,7 +264,8 @@
         "Opening and closing animations for in-app menus, Home Screen quick actions, and action sheets, with independent configuration",
         "Optional transparent Notification Center pull-down with a quick Home Screen icon spread after release",
         "Independent Magic Lamp options for app opening and minimizing, using their respective duration multipliers",
-        "App opening and minimizing handoff supports LiquidGlass27 large icons"
+        "App opening and minimizing handoff supports LiquidGlass27 large icons",
+        "Optional droplet animations for notification banners on iPhones with a Dynamic Island or notch"
       ],
       "compatibility": [
         "iOS15–18",
@@ -270,9 +280,17 @@
         "Settings includes the QQ group, Banana repository, and Discord community: https://discord.gg/vzWgenGeX6",
         "After updating, respring, then fully close and reopen the system Settings app. Stay online for the first use. Existing licenses do not need reactivation; if a time-check message appears, tap “Renew Now”. If you use Choicy, allow this tweak to load in SpringBoard so license status can be read.",
         "Configure menu animations separately by category. The optional pull-down animation is off by default and can be enabled in Notification Center animation settings.",
-        "Choose Magic Lamp in App Opening Animation or App Closing Animation. Each direction can be configured independently, and existing animation choices remain available."
+        "Choose Magic Lamp in App Opening Animation or App Closing Animation. Each direction can be configured independently, and existing animation choices remain available.",
+        "In the tweak’s Notifications settings, choose Droplet or Droplet + iOS27. The latter follows the drop with the iOS27 banner spring animation. If prompted after updating, go online and tap “Renew now”."
       ],
       "changelog": [
+        {
+          "version": "1.0.18",
+          "changes": [
+            "Adds Droplet and Droplet + iOS27 for notification banners. Banners drop from the Dynamic Island or notch and retract to the top.",
+            "If renewal is needed after an update, the license status now prompts you to tap “Renew now” to enable new features."
+          ]
+        },
         {
           "version": "1.0.17",
           "changes": [
