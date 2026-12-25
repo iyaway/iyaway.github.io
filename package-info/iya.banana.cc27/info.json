@@ -30,6 +30,12 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "0.1.11",
+      "changes": [
+        "恢复原有的控制中心加载配置，处理部分设备更新后只显示系统控制中心的问题。支持 iOS 和 iPadOS 15–17。"
+      ]
+    },
+    {
       "version": "0.1.10",
       "changes": [
         "优化翻页响应，减少媒体页滑入时的同步布局。",
@@ -129,6 +135,12 @@
         "Drag modules to move them and drag the bottom-right handle to resize. Use the page rail or swipe an empty area to change pages."
       ],
       "changelog": [
+        {
+          "version": "0.1.11",
+          "changes": [
+            "Restored the previous loading configuration to address reports of only the stock Control Center appearing after an update. Supports iOS and iPadOS 15–17."
+          ]
+        },
         {
           "version": "0.1.10",
           "changes": [
