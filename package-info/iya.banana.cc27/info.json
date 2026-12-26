@@ -30,6 +30,14 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "0.1.20",
+      "changes": [
+        "优化首次下拉和翻页，延后加载其他页面的大卡片，减轻玻璃就绪前的黑底闪现。",
+        "控制其他扬声器与电视时保留系统大卡片，避免发现设备后列表突然变矮。",
+        "已配置配件且家庭模块可用时，默认布局会加入家庭页。更新媒体和家庭页图标，修复编辑时图标越变越大及亮度、音量图标偶尔丢色的问题。"
+      ]
+    },
+    {
       "version": "0.1.12",
       "changes": [
         "调整 4×6 媒体卡片的两排推荐布局，避免第二排文字与播放信息重叠，并修正重复的 AirPlay 入口。"
@@ -141,6 +149,14 @@
         "Drag modules to move them and drag the bottom-right handle to resize. Use the page rail or swipe an empty area to change pages."
       ],
       "changelog": [
+        {
+          "version": "0.1.20",
+          "changes": [
+            "Improved initial opening and paging by deferring large controls on other pages and softening dark flashes while glass loads.",
+            "The device list keeps the taller system cards as it discovers more speakers and TVs.",
+            "The default layout now adds a Home page when accessories are configured and the Home control is available. Updated the Media and Home page icons and fixed icons growing during editing or losing color on the brightness and volume sliders."
+          ]
+        },
         {
           "version": "0.1.12",
           "changes": [
