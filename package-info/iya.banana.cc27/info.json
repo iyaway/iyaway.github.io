@@ -30,6 +30,14 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "0.1.32",
+      "changes": [
+        "修复横屏下拉时音量条遮挡相邻控件、旋转屏幕后卡片错位，以及长按方向锁或静音后图标与文字重叠的问题。",
+        "改善家庭设备展开和收回时的玻璃效果，保持常用设备的位置稳定。调整媒体和网络面板旋转后的布局。",
+        "优化控制中心开合与翻页动画，改进 iPad 右侧面板和手势。可分别调节控制中心与添加控件页面的背景模糊强度。"
+      ]
+    },
+    {
       "version": "0.1.20",
       "changes": [
         "优化首次下拉和翻页，延后加载其他页面的大卡片，减轻玻璃就绪前的黑底闪现。",
@@ -149,6 +157,14 @@
         "Drag modules to move them and drag the bottom-right handle to resize. Use the page rail or swipe an empty area to change pages."
       ],
       "changelog": [
+        {
+          "version": "0.1.32",
+          "changes": [
+            "Fixed the volume slider overlapping nearby controls in landscape, misplaced tiles after rotation, and icons covering text after a long press on Rotation Lock or Silent Mode.",
+            "Improved glass transitions when opening and closing Home controls and kept accessory tiles in place. Adjusted media and connectivity panels after rotation.",
+            "Smoothed opening and paging animations and refined the right-side panel and gestures on iPad. You can now adjust background blur separately for Control Center and the Add Controls sheet."
+          ]
+        },
         {
           "version": "0.1.20",
           "changes": [
