@@ -30,6 +30,13 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "0.1.33",
+      "changes": [
+        "修复「添加控件」页首次打开时只要模糊强度大于零就显示为最大模糊的问题。",
+        "修复从低强度调到 100% 时效果可能停留在原档位的问题，改善普通材质下的背景显示。"
+      ]
+    },
+    {
       "version": "0.1.32",
       "changes": [
         "修复横屏下拉时音量条遮挡相邻控件、旋转屏幕后卡片错位，以及长按方向锁或静音后图标与文字重叠的问题。",
@@ -157,6 +164,13 @@
         "Drag modules to move them and drag the bottom-right handle to resize. Use the page rail or swipe an empty area to change pages."
       ],
       "changelog": [
+        {
+          "version": "0.1.33",
+          "changes": [
+            "Fixed the Add Controls sheet always opening at full blur when any nonzero strength was selected.",
+            "Fixed blur sometimes staying at a lower level after moving the slider to 100% and improved the background with standard materials."
+          ]
+        },
         {
           "version": "0.1.32",
           "changes": [
