@@ -30,14 +30,6 @@
   "screenshots": [],
   "changelog": [
     {
-      "version": "0.1.26",
-      "changes": [
-        "优化下拉和翻页动画，减少切换到音乐页时的卡顿。家庭配件刷新时，卡片大小更稳定。",
-        "调整 iPad 控制中心的展开和收回位置。右侧面板边缘的模糊逐渐淡出，点按左侧收起，上下滑动右侧翻页。",
-        "新增两条模糊强度滑块，可分别调整控制中心和添加控件页的背景。更新亮度、音量和网络图标的颜色。"
-      ]
-    },
-    {
       "version": "0.1.20",
       "changes": [
         "优化首次下拉和翻页，延后加载其他页面的大卡片，减轻玻璃就绪前的黑底闪现。",
@@ -157,14 +149,6 @@
         "Drag modules to move them and drag the bottom-right handle to resize. Use the page rail or swipe an empty area to change pages."
       ],
       "changelog": [
-        {
-          "version": "0.1.26",
-          "changes": [
-            "Improved opening and paging animations and reduced stutter when switching to the Music page. Home tiles keep a more consistent size as accessories refresh.",
-            "Adjusted where controls expand and collapse on iPad. Blur fades along the edge of the right panel. Tap the left side to dismiss Control Center or swipe vertically on the right to change pages.",
-            "Added separate blur sliders for Control Center and the Add Controls sheet. Updated the colors of the brightness, volume and connectivity icons."
-          ]
-        },
         {
           "version": "0.1.20",
           "changes": [
