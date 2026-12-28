@@ -30,6 +30,12 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "0.1.36",
+      "changes": [
+        "修复 2×2 网络组件中隔空投送按钮亮灭和菜单勾选与实际接收状态不一致的问题。"
+      ]
+    },
+    {
       "version": "0.1.35",
       "changes": [
         "4×4 和 4×6 网络组件中，个人热点和飞行模式各占一整行。VPN 保留在 2×2、4×8 和完整展开面板中。",
@@ -179,6 +185,12 @@
         "Drag modules to move them and drag the bottom-right handle to resize. Use the page rail or swipe an empty area to change pages."
       ],
       "changelog": [
+        {
+          "version": "0.1.36",
+          "changes": [
+            "Fixed an issue where the AirDrop button and menu checkmark in the 2×2 connectivity control could show the wrong receiving mode."
+          ]
+        },
         {
           "version": "0.1.35",
           "changes": [
