@@ -1,0 +1,97 @@
+{
+  "schema": 2,
+  "revision": 4,
+  "apps": {
+    "m.qidian.QDReaderAppStore": {
+      "name": "起点读书",
+      "rules": [
+        {
+          "id": "qidian-bookshelf-root-background",
+          "match": {
+            "class": "UIView",
+            "parent": "UIViewControllerWrapperView",
+            "controller": "QDReaderAppStore.QDBookShelfViewController"
+          },
+          "set": {
+            "backgroundColor": "clear"
+          }
+        }
+      ]
+    },
+    "com.apple.springboard": {
+      "name": "CopyLog",
+      "rules": [
+        {
+          "id": "copylog-history",
+          "match": {
+            "class": "UIVisualEffectView",
+            "parent": "UIView",
+            "rootController": "LogViewController",
+            "controller": "LogViewController"
+          },
+          "set": {
+            "glass": {
+              "material": "Alerts",
+              "unlessEnabled": "ThirdParty.CopyLog.Enabled"
+            }
+          }
+        },
+        {
+          "id": "copylog-editor",
+          "match": {
+            "class": "UIVisualEffectView",
+            "parent": "EditorView",
+            "rootController": "LogViewController",
+            "ancestors": [
+              "EditorView"
+            ]
+          },
+          "set": {
+            "glass": {
+              "material": "Alerts",
+              "unlessEnabled": "ThirdParty.CopyLog.Enabled"
+            }
+          }
+        },
+        {
+          "id": "copylog-card",
+          "match": {
+            "class": "CardContent",
+            "parent": "UIView",
+            "rootController": "LogViewController",
+            "ancestors": [
+              "UIView",
+              "UIView",
+              "CardView"
+            ]
+          },
+          "set": {
+            "glass": {
+              "material": "Alerts",
+              "unlessEnabled": "ThirdParty.CopyLog.Enabled",
+              "host": "parent",
+              "radius": 7
+            }
+          }
+        },
+        {
+          "id": "copylog-search",
+          "match": {
+            "class": "UITextField",
+            "parent": "UIView",
+            "rootController": "LogViewController",
+            "sibling": "CLCancelSearchButton",
+            "controller": "LogViewController"
+          },
+          "set": {
+            "glass": {
+              "material": "Alerts",
+              "unlessEnabled": "ThirdParty.CopyLog.Enabled"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "widgets": {}
+}
