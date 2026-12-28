@@ -34,7 +34,8 @@
     "可选通知中心下拉透明背景与松手后的桌面图标发散动画",
     "App 打开与最小化可分别选择“神奇效果”，沿用各自时长倍率",
     "兼容 LiquidGlass27 大图标模式的 App 打开与收回衔接",
-    "灵动岛和刘海机型可选水滴横幅动画"
+    "灵动岛和刘海机型可选水滴横幅动画",
+    "可选按钮变形菜单和水滴横幅上推联动"
   ],
   "compatibility": [
     "iOS15–18",
@@ -50,10 +51,19 @@
     "升级后请重新载入桌面，并关闭后重新打开系统“设置”。首次使用请保持联网；原有授权无需重新激活，如出现时间校验提示，请点击“立即续签”。 如使用Choicy，请允许本插件向SpringBoard注入，否则无法读取授权状态。",
     "菜单动画可按类别分别设置；“启用下拉动画”默认关闭，可在通知中心动画设置中开启。",
     "在 App 打开动画或 App 关闭动画中选择“神奇效果”即可启用；两个方向可独立选择，原有动画选项保留。",
-    "在插件设置的「通知」中选择「水滴」或「水滴 + iOS27」。后者先滴落，再接上 iOS27 横幅弹簧动画。更新后如提示续签，请联网点击「立即续签」。"
+    "在插件设置的「通知」中选择「水滴」或「水滴 + iOS27」。后者先滴落，再接上 iOS27 横幅弹簧动画。更新后如提示续签，请联网点击「立即续签」。",
+    "在「应用内菜单动画」中选择「iOS27 动画」，再开启「按钮变形展开菜单」。在「通知」中选择「水滴」或「水滴 + iOS27」，再开启上推联动。两项默认关闭。"
   ],
   "screenshots": [],
   "changelog": [
+    {
+      "version": "1.0.19-1",
+      "changes": [
+        "新增「按钮变形展开菜单」。按钮展开为玻璃菜单，轻弹后停稳，关闭时收回按钮。",
+        "水滴横幅支持上推联动。上滑时灵动岛或刘海伸展接住横幅，取消手势后横幅回弹。",
+        "修复 iOS 16 上部分工具栏按钮打开菜单时未触发变形动画的问题。"
+      ]
+    },
     {
       "version": "1.0.18",
       "changes": [
@@ -265,7 +275,8 @@
         "Optional transparent Notification Center pull-down with a quick Home Screen icon spread after release",
         "Independent Magic Lamp options for app opening and minimizing, using their respective duration multipliers",
         "App opening and minimizing handoff supports LiquidGlass27 large icons",
-        "Optional droplet animations for notification banners on iPhones with a Dynamic Island or notch"
+        "Optional droplet animations for notification banners on iPhones with a Dynamic Island or notch",
+        "Optional glass menu transitions and interactive swipe-up gestures for droplet banners"
       ],
       "compatibility": [
         "iOS15–18",
@@ -281,9 +292,18 @@
         "After updating, respring, then fully close and reopen the system Settings app. Stay online for the first use. Existing licenses do not need reactivation; if a time-check message appears, tap “Renew Now”. If you use Choicy, allow this tweak to load in SpringBoard so license status can be read.",
         "Configure menu animations separately by category. The optional pull-down animation is off by default and can be enabled in Notification Center animation settings.",
         "Choose Magic Lamp in App Opening Animation or App Closing Animation. Each direction can be configured independently, and existing animation choices remain available.",
-        "In the tweak’s Notifications settings, choose Droplet or Droplet + iOS27. The latter follows the drop with the iOS27 banner spring animation. If prompted after updating, go online and tap “Renew now”."
+        "In the tweak’s Notifications settings, choose Droplet or Droplet + iOS27. The latter follows the drop with the iOS27 banner spring animation. If prompted after updating, go online and tap “Renew now”.",
+        "Choose iOS27 for in-app menus and enable button morphing. For notification banners, choose Droplet or Droplet + iOS27 and enable the swipe-up interaction. Both switches are off by default."
       ],
       "changelog": [
+        {
+          "version": "1.0.19-1",
+          "changes": [
+            "Buttons can now expand into glass menus that settle with a gentle bounce and fold back into the button when dismissed.",
+            "Swipe up on a droplet banner to stretch the Dynamic Island or notch toward it. Cancel the gesture and the banner springs back.",
+            "Fixed an issue where some toolbar buttons on iOS 16 opened menus without the morph animation."
+          ]
+        },
         {
           "version": "1.0.18",
           "changes": [
