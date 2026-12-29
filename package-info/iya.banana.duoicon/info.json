@@ -42,6 +42,12 @@
   "notice_style": "warning",
   "changelog": [
     {
+      "version": "0.1.9",
+      "changes": [
+        "修复从桌面打开 App 时星环和电量文字短暂左移、随后跳回设定位置的问题。"
+      ]
+    },
+    {
       "version": "0.1.8",
       "changes": [
         "新增桌面、锁屏和控制中心独立隐藏状态栏开关，默认关闭。",
@@ -135,6 +141,12 @@
         "Open Signal Strength Display to enable cellular levels 0–4, connected Wi-Fi levels 0–3 and the separate 5G-A marker. All three switches are off by default and change display only."
       ],
       "changelog": [
+        {
+          "version": "0.1.9",
+          "changes": [
+            "Fixed Orbit and the battery percentage briefly shifting left and snapping back when opening an app from the Home Screen."
+          ]
+        },
         {
           "version": "0.1.8",
           "changes": [
