@@ -30,6 +30,12 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "0.1.37",
+      "changes": [
+        "加深 4×1 网络组件中已开启按钮的底色，与大尺寸组件保持一致，方便辨认开关状态。"
+      ]
+    },
+    {
       "version": "0.1.36",
       "changes": [
         "修复 2×2 网络组件中隔空投送按钮亮灭和菜单勾选与实际接收状态不一致的问题。"
@@ -185,6 +191,12 @@
         "Drag modules to move them and drag the bottom-right handle to resize. Use the page rail or swipe an empty area to change pages."
       ],
       "changelog": [
+        {
+          "version": "0.1.37",
+          "changes": [
+            "Active buttons in the 4×1 connectivity control now match the stronger background colors of larger layouts, making it easier to see which controls are on."
+          ]
+        },
         {
           "version": "0.1.36",
           "changes": [
