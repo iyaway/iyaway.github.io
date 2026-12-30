@@ -1,0 +1,157 @@
+{
+  "schema": 4,
+  "revision": 6,
+  "apps": {
+    "m.qidian.QDReaderAppStore": {
+      "name": "起点读书",
+      "rules": [
+        {
+          "id": "qidian-bookshelf-root-background",
+          "match": {
+            "class": "UIView",
+            "parent": "UIViewControllerWrapperView",
+            "controller": "QDReaderAppStore.QDBookShelfViewController"
+          },
+          "set": {
+            "backgroundColor": "clear"
+          }
+        }
+      ]
+    },
+    "com.apple.DocumentManagerUICore.Service": {
+      "name": "文件选择器",
+      "rules": [
+        {
+          "id": "document-picker-readability",
+          "match": {
+            "class": "BGDocumentPanelCarrier",
+            "parent": "DOCTabbedBrowserView"
+          },
+          "set": {
+            "glass": {
+              "material": "Alerts",
+              "priority": 50,
+              "maxTransparency": 0.45,
+              "minBlur": 1.25,
+              "backplate": {
+                "light": {"color": "#FFFFFF", "opacity": 0.4},
+                "dark": {"color": "#000000", "opacity": 0.4}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "com.apple.springboard": {
+      "name": "CopyLog",
+      "rules": [
+        {
+          "id": "copylog-history",
+          "match": {
+            "class": "UIVisualEffectView",
+            "parent": "UIView",
+            "rootController": "LogViewController",
+            "controller": "LogViewController"
+          },
+          "set": {
+            "glass": {
+              "material": "Alerts",
+              "unlessEnabled": "ThirdParty.CopyLog.Enabled",
+              "maxTransparency": 0.45,
+              "minBlur": 1.25,
+              "backplate": {
+                "light": {
+                  "color": "#000000",
+                  "opacity": 0.46
+                },
+                "dark": {
+                  "color": "#000000",
+                  "opacity": 0.4
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "copylog-editor",
+          "match": {
+            "class": "UIVisualEffectView",
+            "parent": "EditorView",
+            "rootController": "LogViewController",
+            "ancestors": [
+              "EditorView"
+            ]
+          },
+          "set": {
+            "glass": {
+              "material": "Alerts",
+              "unlessEnabled": "ThirdParty.CopyLog.Enabled",
+              "maxTransparency": 0.45,
+              "minBlur": 1.25,
+              "backplate": {
+                "light": {
+                  "color": "#000000",
+                  "opacity": 0.46
+                },
+                "dark": {
+                  "color": "#000000",
+                  "opacity": 0.4
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "copylog-card",
+          "match": {
+            "class": "CardContent",
+            "parent": "UIView",
+            "rootController": "LogViewController",
+            "ancestors": [
+              "UIView",
+              "UIView",
+              "CardView"
+            ]
+          },
+          "set": {
+            "glass": {
+              "material": "Alerts",
+              "unlessEnabled": "ThirdParty.CopyLog.Enabled",
+              "host": "parent",
+              "radius": 7,
+              "maxTransparency": 0.5,
+              "minBlur": 1,
+              "backplate": {
+                "color": "#FFFFFF",
+                "opacity": 0.55
+              }
+            }
+          }
+        },
+        {
+          "id": "copylog-search",
+          "match": {
+            "class": "UITextField",
+            "parent": "UIView",
+            "rootController": "LogViewController",
+            "sibling": "CLCancelSearchButton",
+            "controller": "LogViewController"
+          },
+          "set": {
+            "glass": {
+              "material": "Alerts",
+              "unlessEnabled": "ThirdParty.CopyLog.Enabled",
+              "maxTransparency": 0.45,
+              "minBlur": 1.15,
+              "backplate": {
+                "color": "#000000",
+                "opacity": 0.32
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "widgets": {}
+}
