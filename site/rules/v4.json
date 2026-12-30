@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "revision": 6,
+  "revision": 7,
   "apps": {
     "m.qidian.QDReaderAppStore": {
       "name": "起点读书",
@@ -31,12 +31,8 @@
             "glass": {
               "material": "Alerts",
               "priority": 50,
-              "maxTransparency": 0.45,
-              "minBlur": 1.25,
-              "backplate": {
-                "light": {"color": "#FFFFFF", "opacity": 0.4},
-                "dark": {"color": "#000000", "opacity": 0.4}
-              }
+              "maxTransparency": 0.2,
+              "minBlur": 3.0
             }
           }
         }
