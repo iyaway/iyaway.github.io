@@ -30,6 +30,14 @@
   "screenshots": [],
   "changelog": [
     {
+      "version": "0.1.38",
+      "changes": [
+        "在 4×1 和 2×2 网络组件中，长按 Wi-Fi、蓝牙或隔空投送图标可直接打开对应菜单。轻点仍可切换开关，长按空隙可展开整个组件。",
+        "修复网络横条展开时图标被压扁、关闭菜单后图标偏移，以及收回时飞行模式图标短暂变成白块的问题。",
+        "改善快速连续翻页时的手势响应。收起网络、亮度或音量面板时，同页播放器随其他控件一起渐显。"
+      ]
+    },
+    {
       "version": "0.1.37",
       "changes": [
         "加深 4×1 网络组件中已开启按钮的底色，与大尺寸组件保持一致，方便辨认开关状态。"
@@ -191,6 +199,14 @@
         "Drag modules to move them and drag the bottom-right handle to resize. Use the page rail or swipe an empty area to change pages."
       ],
       "changelog": [
+        {
+          "version": "0.1.38",
+          "changes": [
+            "In the 4×1 and 2×2 connectivity controls, press and hold Wi-Fi, Bluetooth, or AirDrop to open its menu. Tap to toggle, or press and hold a gap to expand the entire group.",
+            "Fixed icons getting squashed as the connectivity strip expanded or shifting after a menu closed. The Airplane Mode icon no longer briefly turns into a white disc when the group collapses.",
+            "Improved gesture response when swiping quickly between pages. The media player now fades back in with the other controls when you close the connectivity, brightness, or volume panel."
+          ]
+        },
         {
           "version": "0.1.37",
           "changes": [
