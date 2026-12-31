@@ -1,0 +1,106 @@
+{
+ "id": "iya.banana.duoicon.jinsb",
+ "name": "Lunora DuoIcon · 星环",
+ "version": "0.1.0-beta.1",
+ "author": "Banana",
+ "section": "Status Bar",
+ "only": "bar",
+ "description": "用星环显示电量、Wi-Fi 与蜂窝信号。支持自适应颜色、百分比位置、缩放和偏移。",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "请先关闭 DuoBar 等同位置的状态栏插件。控制中心保留系统图标。"
+  },
+  {
+   "kind": "choice",
+   "key": "percentage",
+   "title": "电量位置",
+   "options": [
+    "隐藏",
+    "左侧",
+    "顶部",
+    "右侧"
+   ],
+   "default": "右侧"
+  },
+  {
+   "kind": "choice",
+   "key": "color",
+   "title": "图标颜色",
+   "options": [
+    "自动",
+    "白色",
+    "黑色"
+   ],
+   "default": "自动"
+  },
+  {
+   "kind": "switch",
+   "key": "powerColors",
+   "title": "充电、低电量与低电量模式着色",
+   "default": true
+  },
+  {
+   "kind": "switch",
+   "key": "clearTrack",
+   "title": "隐藏电池余量底色",
+   "default": false
+  },
+  {
+   "kind": "switch",
+   "key": "clearIdle",
+   "title": "隐藏未点亮的信号",
+   "default": false
+  },
+  {
+   "kind": "slider",
+   "key": "scale",
+   "title": "星环缩放 (%)",
+   "min": 50,
+   "max": 150,
+   "default": 100,
+   "step": 5
+  },
+  {
+   "kind": "slider",
+   "key": "x",
+   "title": "水平偏移 (pt)",
+   "min": -24,
+   "max": 24,
+   "default": 0,
+   "step": 0.5
+  },
+  {
+   "kind": "slider",
+   "key": "y",
+   "title": "垂直偏移 (pt)",
+   "min": -24,
+   "max": 24,
+   "default": 0,
+   "step": 0.5
+  },
+  {
+   "kind": "slider",
+   "key": "network",
+   "title": "中心图标大小 (%)",
+   "min": 60,
+   "max": 110,
+   "default": 100,
+   "step": 5
+  },
+  {
+   "kind": "slider",
+   "key": "stroke",
+   "title": "电池弧线宽度 (%)",
+   "min": 60,
+   "max": 140,
+   "default": 100,
+   "step": 5
+  },
+  {
+   "kind": "note",
+   "title": "水平正值向右，垂直正值向下。空间不足时优先显示星环。"
+  }
+ ],
+ "script": "// Lunora DuoIcon for jinsb. Orbit geometry from our 0.1.9 native renderer.\n(() => {\n  \"use strict\";\n  const View = cls(\"UIView\"), Label = cls(\"UILabel\"), Font = cls(\"UIFont\");\n  const Path = cls(\"UIBezierPath\"), Shape = cls(\"CAShapeLayer\"), Color = cls(\"UIColor\");\n  const tag = 0x4c4e4f52;\n  const rad = d => d * Math.PI / 180;\n  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));\n  function optional(read, fallback = null) {\n    try { const v = read(); return v == null ? fallback : v; } catch (_) { return fallback; }\n  }\n  function number(key, initial, min, max) {\n    const n = pref(key);\n    return n != null && Number.isFinite(+n) ? clamp(+n, min, max) : initial;\n  }\n  function settings() {\n    return { position: pref(\"percentage\") || \"右侧\", color: pref(\"color\") || \"自动\",\n      power: !!(pref(\"powerColors\") ?? true), clearTrack: !!pref(\"clearTrack\"), clearIdle: !!pref(\"clearIdle\"),\n      scale: number(\"scale\",100,50,150)/100, x: number(\"x\",0,-24,24), y: number(\"y\",0,-24,24),\n      network: number(\"network\",100,60,110)/100, stroke: number(\"stroke\",100,60,140)/100 };\n  }\n  let config = settings(), enabled = true;\n  const nameOf = o => String(o.class().description());\n  const visible = o => !o.isHidden() && o.alpha() > 0.01;\n  const same = (a,b) => a === b || !!(a && b && a.isEqual_(b));\n  function isControlCenter(bar, win) {\n    if (/ControlCenter|CCUI/.test(nameOf(win))) return true;\n    let r = bar;\n    for (let i=0; i<16 && r; i++) {\n      if (/^CCUI|ControlCenter/.test(nameOf(r))) return true;\n      r = optional(() => r.nextResponder());\n    }\n    return false;\n  }\n\n  // Never substitute a full battery or a connected radio for missing data.\n  function snapshot(bar) {\n    const d = optional(() => bar.currentData()), a = optional(() => bar.currentAggregatedData());\n    const entry = key => optional(() => d.call(key)) || optional(() => a.call(key));\n    const battery = entry(\"mainBatteryEntry\");\n    if (!battery || !battery.isEnabled()) return null;\n    const capacity = battery.capacity();\n    if (capacity == null || !Number.isFinite(+capacity) || +capacity < 0 || +capacity > 100) return null;\n    const wifi = entry(\"wifiEntry\"), airplane = !!optional(() => entry(\"airplaneModeEntry\").isEnabled());\n    const status = optional(() => cls(\"UIDevice\").currentDevice().batteryState(),0);\n    const result = { pct:Math.round(+capacity), airplane, lines:[], network:\"\",\n      low:!!optional(() => battery.saverModeActive()) || !!optional(() => cls(\"NSProcessInfo\").processInfo().isLowPowerModeEnabled()),\n      charging:status===2 || status===3 || optional(() => battery.state())===1,\n      wifi:wifi && wifi.isEnabled() ? clamp(+wifi.displayValue(),0,3) : -1 };\n    if (!airplane) {\n      for (const key of [\"cellularEntry\",\"secondaryCellularEntry\"]) {\n        const line = entry(key);\n        if (line && line.isEnabled()) result.lines.push(clamp(+line.displayValue(),0,4));\n        else if (line && optional(() => line.showsSOSWhenDisabled())) result.network = \"SOS\";\n      }\n      if (result.lines.length) result.network = \"\";\n    }\n    return result;\n  }\n\n  // Match only glyphs this package replaces. Do not mask a whole right-hand\n  // region: VPN, location, recording and privacy indicators belong to iOS.\n  const service = /^(?:[2345]G(?:[+ᴀA]|\\s?(?:UW|UC))?|LTE\\+?|EDGE|E|GPRS|SOS|CDMA|1x|H\\+?)$/i;\n  function cluster(host, bounds, old) {\n    const out = { targets:[], battery:null, tint:null, network:\"\" };\n    const middle = bounds[0]+bounds[2]/2;\n    function visit(parent, depth) {\n      if (depth>10) return;\n      for (const child of parent.subviews() || []) {\n        if (child.tag()===tag) continue;\n        const name = nameOf(child);\n        const battery = /^(?:_?STUIStatusBar|_?UI)(?:Static)?BatteryView$/.test(name);\n        const radio = /^_?(?:STUI|UI)StatusBar(?:Wifi|Cellular|Signal|AirplaneMode)/i.test(name);\n        const text = /(?:StatusBar.*StringView|Label)$/.test(name);\n        if (!battery && !radio && !text) {\n          if (visible(child)) visit(child,depth+1);\n          continue;\n        }\n        const rect = child.convertRect_toView_(child.bounds(),host);\n        if (!rect || rect[2]<=0 || rect[3]<=0 || rect[0]+rect[2]/2<=middle || rect[0]>=bounds[0]+bounds[2]) continue;\n        if (child.alpha()<=.01 || (child.isHidden() && !old.some(v=>same(v,child)))) continue;\n        if (text && !battery && !radio) {\n          const str = String(optional(() => child.text(),\"\")).trim();\n          if (service.test(str)) out.network=str;\n          else if (!/^\\d{1,3}\\s*%$/.test(str)) continue;\n        }\n        if (battery && (!out.battery || rect[3]<out.battery[3])) out.battery=rect;\n        if (!out.tint && radio) out.tint=optional(() => child.activeColor());\n        if (!out.tint && text) out.tint=optional(() => child.textColor());\n        out.targets.push(child);\n      }\n    }\n    visit(host,0);\n    return out;\n  }\n\n  function placement(host, bar, bounds, battery) {\n    const [x,y,w,h]=bounds, [bx,by,bw,bh]=battery;\n    if (!(w>0 && h>0 && bh>0)) return null;\n    let left=x+w/2+2;\n    const island=optional(() => host.convertRect_fromView_(bar.avoidanceFrame(),bar));\n    if (island && island[2]>0 && island[3]>0 && island[0]<w*.75 && island[0]+island[2]<x+w)\n      left=Math.max(left,island[0]+island[2]+2);\n    const right=x+w-4, room=right-left;\n    const s=Math.min(config.scale,(h-1)/24);\n    if (s<.5 || room<24*s) return null;\n    const side=config.position===\"左侧\" || config.position===\"右侧\";\n    const position=side && room<65*s ? \"隐藏\" : config.position;\n    const lead=position===\"左侧\"?41:0, trail=position===\"右侧\"?41:0;\n    const size=(lead+24+trail)*s, height=24*s;\n    // No native size override. Anchor to the battery's outside edge and\n    // reserve a fixed 100% field so digits changing never move the ring.\n    const px=clamp(bx+bw-size+config.x,left,right-size);\n    const py=clamp(by+bh/2-height/2+config.y,y+.5,y+h-.5-height);\n    return {frame:[px,py,size,height],s,position,cx:lead+12};\n  }\n\n  function draw(state, pose, ink) {\n    const {s,cx,position}=pose, base=view([0,0,pose.frame[2],pose.frame[3]]);\n    const layer=base.layer(), pt=(x,y)=>[(cx+x)*s,(12+y)*s];\n    const idle=ink.colorWithAlphaComponent_(config.clearIdle?0:.22);\n    let power=ink;\n    if (config.power) {\n      if(state.low) power=Color.systemYellowColor();\n      else if(state.charging) power=Color.systemGreenColor();\n      else if(state.pct<=20) power=Color.systemRedColor();\n    }\n    function paint(p,c,width=0) {\n      const l=Shape.layer();\n      l.setPath_(p.CGPath());\n      if(width) {\n        l.setFillColor_(Color.clearColor().CGColor());\n        l.setStrokeColor_(c.CGColor()); l.setLineWidth_(width*s); l.setLineCap_(\"round\");\n      } else l.setFillColor_(c.CGColor());\n      layer.addSublayer_(l);\n    }\n    function arc(center,r,a,b,c,width) {\n      if(b<=a) return;\n      paint(Path.bezierPathWithArcCenter_radius_startAngle_endAngle_clockwise_(center,r*s,rad(a),rad(b),true),c,width);\n    }\n    function label(text,x,y,w,h,size,color,align,weight) {\n      const l=Label.alloc().initWithFrame_([x*s,y*s,w*s,h*s]);\n      l.setFont_(Font.systemFontOfSize_weight_(size*s,weight));\n      l.setText_(text);l.setTextColor_(color);l.setTextAlignment_(align);\n      l.setAdjustsFontSizeToFitWidth_(true);l.setMinimumScaleFactor_(.45);\n      base.addSubview_(l);\n    }\n    const top=position===\"顶部\", pct=String(state.pct);\n    const gap=top?Math.asin(Math.min(1,(pct.length*2.1+2)/10.6))*180/Math.PI:0;\n    const wifiWidth=2*(5.6*Math.cos(rad(40))+.9)*1.08;\n    const stroke=wifiWidth*.14*config.stroke, inset=Math.max(0,stroke-2.2)*90/(Math.PI*10.6);\n    const half=120-gap-inset;\n    function ring(amount,color) {\n      const span=2*half*amount;\n      if (!top) arc(pt(0,0),10.6,150+inset,150+inset+span,color,stroke);\n      else {\n        arc(pt(0,0),10.6,150+inset,150+inset+Math.min(half,span),color,stroke);\n        arc(pt(0,0),10.6,270+gap,270+gap+span-half,color,stroke);\n      }\n    }\n    if (!config.clearTrack) ring(1,ink.colorWithAlphaComponent_(.22));\n    ring(state.pct/100,power);\n    if(top) label(pct,cx-8,-1,16,9,7.2,power,1,.56);\n    if(position===\"左侧\") label(pct+\"%\",0,0,38,24,14,power,2,.3);\n    if(position===\"右侧\") label(pct+\"%\",cx+15,0,38,24,14,power,0,.3);\n    const dual=state.lines.length===2;\n    const dotRadius=Math.min(wifiWidth*.19/2,10.6*Math.sin(rad(dual?6.5:10))-.125)*config.stroke;\n    state.lines.forEach((bars,line)=>{\n      for(let i=0;i<4;i++) {\n        const angle=rad(dual?(line?82.5-13*i:97.5+13*i):120-20*i);\n        arc(pt(10.6*Math.cos(angle),10.6*Math.sin(angle)),dotRadius,0,360,i<bars?ink:idle,0);\n      }\n    });\n    function symbol(name,size,dy) {\n      const img=cls(\"UIImage\").systemImageNamed_(name);\n      if(!img) return;\n      const iv=cls(\"UIImageView\").alloc().initWithImage_(img);\n      iv.setFrame_([(cx-size/2)*s,(12+dy-size/2)*s,size*s,size*s]);\n      iv.setTintColor_(ink);iv.setContentMode_(1);base.addSubview_(iv);\n    }\n    const k=config.network;\n    if (state.wifi>=0) {\n      const fit=18*k/wifiWidth;\n      const radius=(18*k-1.8*fit)/(2*Math.cos(rad(40)));\n      const cy=(radius+.9*fit-1.025*1.08*fit)/2+(top?1:0);\n      arc(pt(0,cy),radius,-140,-40,state.wifi>=3?ink:idle,1.8*fit);\n      arc(pt(0,cy),radius*3.1/5.6,-140,-40,state.wifi>=2?ink:idle,1.8*fit);\n      const tip=Path.bezierPath(), f=(x,y)=>pt(x*fit*1.08,cy+y*fit*1.08);\n      tip.moveToPoint_(f(-1.4,-.95));\n      tip.addCurveToPoint_controlPoint1_controlPoint2_(f(1.4,-.95),f(-1,-1.7),f(1,-1.7));\n      tip.addCurveToPoint_controlPoint1_controlPoint2_(f(1.15,.05),f(1.65,-.55),f(1.45,-.2));\n      tip.addLineToPoint_(f(.4,.85));tip.addQuadCurveToPoint_controlPoint_(f(-.4,.85),f(0,1.2));\n      tip.addLineToPoint_(f(-1.15,.05));\n      tip.addCurveToPoint_controlPoint1_controlPoint2_(f(-1.4,-.95),f(-1.45,-.2),f(-1.65,-.55));\n      tip.closePath();paint(tip,state.wifi>0?ink:idle);\n      if(state.airplane) symbol(\"airplane\",5.5,8.7);\n    } else if (state.airplane) symbol(\"airplane\",13*k,0);\n    else if (state.network) label(state.network,cx-9*k,top?6:4,18*k,16,14*k,ink,1,.3);\n    else symbol(state.lines.length ? \"antenna.radiowaves.left.and.right\" : \"xmark\",12*k,0);\n    return base;\n  }\n  function view(frame) {\n    const v=View.alloc().initWithFrame_(frame);\n    v.setUserInteractionEnabled_(false);\n    return v;\n  }\n  function networkName(bar) {\n    const items=optional(() => bar.items(),{});\n    const data=optional(() => bar.currentData()) || optional(() => bar.currentAggregatedData());\n    for(const item of Object.values(items)) {\n      if(!item || !/Cellular.*Item/.test(nameOf(item))) continue;\n      const key=optional(() => item.cellularDataEntryKey());\n      if(key!==\"cellularEntry\" && key!==\"secondaryCellularEntry\") continue;\n      const line=optional(() => data.call(key));\n      if(!line || !line.isEnabled()) continue;\n      const type=String(optional(() => item.call(\"_stringForCellularType:\",line.type()),\"\"));\n      if(service.test(type)) return type;\n    }\n    return \"\";\n  }\n\n  // Proxies may be new JS objects on every call. Use UIKit identity, and\n  // keep references only for bars present in the most recent refresh.\n  const active=[];\n  function release(slot) {\n    slot.masked.forEach(v=>optional(() => v.setHidden_(false)));\n    slot.masked=[];\n    if(slot.root) optional(() => slot.root.removeFromSuperview());\n    slot.root=null;slot.key=null;\n  }\n  function update(bar,slot) {\n    const win=bar.window();\n    if (!win || !visible(bar) || !visible(win) || isControlCenter(bar,win)) return release(slot);\n    const state=snapshot(bar);\n    if(!state) return release(slot);\n    const host=optional(() => bar.foregroundView()) || bar;\n    if(slot.root && !same(slot.root.superview(),host)) release(slot);\n    const bounds=host.bounds();\n    const group=cluster(host,bounds,slot.masked);\n    if(!group.battery) return release(slot);\n    const pose=placement(host,bar,bounds,group.battery);\n    if(!pose) return release(slot);\n    if(state.wifi<0 && !state.airplane)\n      state.network=group.network || state.network || optional(()=>networkName(bar),\"\");\n    const ink=config.color===\"黑色\"?Color.blackColor():config.color===\"白色\"?Color.whiteColor():\n      optional(()=>bar.styleAttributes().imageTintColor()) || group.tint ||\n      optional(()=>bar.styleAttributes().foregroundColor()) || Color.labelColor();\n    const key=JSON.stringify([state,pose.s,pose.position,String(ink.description()),config]);\n    if(!slot.root) {\n      const stale=host.viewWithTag_(tag);\n      if(stale) stale.removeFromSuperview();\n      const root=view(pose.frame);\n      root.setTag_(tag);\n      whenGone(root,\"setHidden:\",1);\n      slot.root=root;\n    }\n    const root=slot.root;\n    if(slot.key!==key) {\n      const next=draw(state,pose,ink);\n      for(const old of root.subviews() || []) old.removeFromSuperview();\n      root.addSubview_(next);\n      slot.key=key;\n    }\n    if(!root.superview()) host.addSubview_(root);\n    if(root.frame().some((v,i)=>Math.abs(v-pose.frame[i])>.01)) root.setFrame_(pose.frame);\n    if(root.isHidden()) root.setHidden_(false);\n    // Only suppress the native views after replacement artwork exists.\n    for(const old of slot.masked) {\n      if(!group.targets.some(v=>same(old,v))) optional(()=>old.setHidden_(false));\n    }\n    const previous=slot.masked;\n    slot.masked=group.targets;\n    for(const v of group.targets) {\n      if(!previous.some(old=>same(v,old))) whenGone(v,\"setHidden:\",0);\n      if(!v.isHidden()) v.setHidden_(true);\n    }\n  }\n  let warned=false;\n  function refresh() {\n    if(!enabled) return;\n    const bars=views(\"STUIStatusBar\") || [];\n    for(const slot of active) slot.seen=false;\n    for(const bar of bars) {\n      let slot=active.find(o=>same(o.bar,bar));\n      if(!slot) {slot={bar,masked:[],root:null,key:null};active.push(slot);}\n      slot.seen=true;\n      try {update(bar,slot);}\n      catch(error) {\n        release(slot);\n        if(!warned) {log(\"Orbit: \"+String(error));warned=true;}\n      }\n    }\n    for(let i=active.length-1;i>=0;i--) {\n      if(!active[i].seen) {release(active[i]);active.splice(i,1);}\n    }\n  }\n  let pending=false;\n  function schedule() {\n    if(pending || !enabled) return;\n    pending=true;\n    after(.05,()=>{pending=false;refresh();});\n  }\n  onPrefs(()=>{config=settings();schedule();});\n  onSwitch(on=>{\n    enabled=!!on;pending=false;\n    if(!enabled) {active.forEach(release);active.length=0;}\n    else {config=settings();schedule();}\n  });\n  hook(\"STUIStatusBar\",\"layoutSubviews\",(bar,original)=>{original();schedule();});\n  every(5,schedule);\n  schedule();\n})();\n"
+}

@@ -1,0 +1,19 @@
+{
+ "name": "Banana · jinsb",
+ "description": "Lunora DuoIcon · 星环测试源",
+ "icon": "icon.png",
+ "packages": [
+  {
+   "id": "iya.banana.duoicon.jinsb",
+   "name": "Lunora DuoIcon · 星环",
+   "version": "0.1.0-beta.1",
+   "author": "Banana",
+   "section": "Status Bar",
+   "only": "bar",
+   "description": "用星环显示电量、Wi-Fi 与蜂窝信号。支持自适应颜色、百分比位置、缩放和偏移。",
+   "file": "packages/iya.banana.duoicon.jinsb-0.1.0-beta.1.json",
+   "sha256": "86b109e525cad0a10bb9731b373956117a35464bc70cc52e54f6817522789058",
+   "icon": "icons/duoicon.png"
+  }
+ ]
+}
