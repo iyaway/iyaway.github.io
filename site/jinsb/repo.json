@@ -6,13 +6,13 @@
   {
    "id": "iya.banana.duoicon.jinsb",
    "name": "Lunora DuoIcon · 星环",
-   "version": "0.1.0-beta.1",
+   "version": "0.1.0-beta.2",
    "author": "Banana",
    "section": "Status Bar",
    "only": "bar",
-   "description": "用星环显示电量、Wi-Fi 与蜂窝信号。支持自适应颜色、百分比位置、缩放和偏移。",
-   "file": "packages/iya.banana.duoicon.jinsb-0.1.0-beta.1.json",
-   "sha256": "86b109e525cad0a10bb9731b373956117a35464bc70cc52e54f6817522789058",
+   "description": "星环与胶囊两种样式。胶囊支持时间、日期、农历和双行文字，可调宽高、位置与文字反色。",
+   "file": "packages/iya.banana.duoicon.jinsb-0.1.0-beta.2.json",
+   "sha256": "b86b60fdff3503d1a0f5e3f528be145a79ee5fd04e370a35312685323ed94288",
    "icon": "icons/duoicon.png"
   }
  ]

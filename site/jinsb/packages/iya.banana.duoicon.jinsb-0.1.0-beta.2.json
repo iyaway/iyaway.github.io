@@ -1,0 +1,275 @@
+{
+ "id": "iya.banana.duoicon.jinsb",
+ "name": "Lunora DuoIcon · 星环",
+ "version": "0.1.0-beta.2",
+ "author": "Banana",
+ "section": "Status Bar",
+ "only": "bar",
+ "description": "星环与胶囊两种样式。胶囊支持时间、日期、农历和双行文字，可调宽高、位置与文字反色。",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "请先关闭 DuoBar 等同位置的状态栏插件。控制中心保留系统图标。"
+  },
+  {
+   "kind": "choice",
+   "key": "style",
+   "title": "显示样式",
+   "options": [
+    "星环",
+    "胶囊"
+   ],
+   "default": "星环"
+  },
+  {
+   "kind": "choice",
+   "key": "percentage",
+   "title": "星环电量位置",
+   "options": [
+    "隐藏",
+    "左侧",
+    "顶部",
+    "右侧"
+   ],
+   "default": "右侧"
+  },
+  {
+   "kind": "choice",
+   "key": "color",
+   "title": "图标颜色",
+   "options": [
+    "自动",
+    "白色",
+    "黑色"
+   ],
+   "default": "自动"
+  },
+  {
+   "kind": "switch",
+   "key": "powerColors",
+   "title": "充电、低电量与低电量模式着色",
+   "default": true
+  },
+  {
+   "kind": "switch",
+   "key": "clearTrack",
+   "title": "隐藏电池余量底色",
+   "default": false
+  },
+  {
+   "kind": "switch",
+   "key": "clearIdle",
+   "title": "隐藏未点亮的信号",
+   "default": false
+  },
+  {
+   "kind": "slider",
+   "key": "scale",
+   "title": "星环缩放 (%)",
+   "min": 50,
+   "max": 150,
+   "default": 100,
+   "step": 5
+  },
+  {
+   "kind": "slider",
+   "key": "x",
+   "title": "星环水平偏移 (pt)",
+   "min": -24,
+   "max": 24,
+   "default": 0,
+   "step": 0.5
+  },
+  {
+   "kind": "slider",
+   "key": "y",
+   "title": "星环垂直偏移 (pt)",
+   "min": -24,
+   "max": 24,
+   "default": 0,
+   "step": 0.5
+  },
+  {
+   "kind": "slider",
+   "key": "network",
+   "title": "中心图标大小 (%)",
+   "min": 60,
+   "max": 110,
+   "default": 100,
+   "step": 5
+  },
+  {
+   "kind": "slider",
+   "key": "stroke",
+   "title": "电池线宽 (%)",
+   "min": 60,
+   "max": 140,
+   "default": 100,
+   "step": 5
+  },
+  {
+   "kind": "note",
+   "title": "胶囊设置 · 文字内容不会改变外框宽度。空间不足时自动缩窄或显示星环。"
+  },
+  {
+   "kind": "switch",
+   "key": "capPct",
+   "title": "胶囊顶部电量",
+   "default": true
+  },
+  {
+   "kind": "choice",
+   "key": "row1",
+   "title": "第一行",
+   "options": [
+    "时间",
+    "日期",
+    "农历"
+   ],
+   "default": "时间"
+  },
+  {
+   "kind": "choice",
+   "key": "row2",
+   "title": "第二行",
+   "options": [
+    "无",
+    "时间",
+    "日期",
+    "农历"
+   ],
+   "default": "无"
+  },
+  {
+   "kind": "choice",
+   "key": "clock",
+   "title": "时间格式",
+   "options": [
+    "HH:mm",
+    "HH:mm:ss",
+    "H:mm",
+    "h:mm",
+    "h:mm a",
+    "h:mm:ss a"
+   ],
+   "default": "HH:mm"
+  },
+  {
+   "kind": "choice",
+   "key": "date",
+   "title": "日期格式",
+   "options": [
+    "MM.dd",
+    "MM/dd",
+    "yyyy-MM-dd",
+    "M月d日",
+    "M月d日 EEE",
+    "MMMM d",
+    "EEEE"
+   ],
+   "default": "MM.dd"
+  },
+  {
+   "kind": "choice",
+   "key": "lunar",
+   "title": "农历格式",
+   "options": [
+    "月日",
+    "月",
+    "日"
+   ],
+   "default": "月日"
+  },
+  {
+   "kind": "choice",
+   "key": "align",
+   "title": "文字对齐",
+   "options": [
+    "左对齐",
+    "居中",
+    "右对齐"
+   ],
+   "default": "居中"
+  },
+  {
+   "kind": "switch",
+   "key": "invert",
+   "title": "文字反色",
+   "default": false
+  },
+  {
+   "kind": "switch",
+   "key": "autoFit",
+   "title": "自动缩小文字",
+   "default": true
+  },
+  {
+   "kind": "slider",
+   "key": "font",
+   "title": "文字大小 (%)",
+   "min": 50,
+   "max": 150,
+   "step": 5,
+   "default": 100
+  },
+  {
+   "kind": "slider",
+   "key": "textX",
+   "title": "文字水平偏移 (pt)",
+   "min": -12,
+   "max": 12,
+   "step": 0.5,
+   "default": 0
+  },
+  {
+   "kind": "slider",
+   "key": "capScale",
+   "title": "胶囊缩放 (%)",
+   "min": 50,
+   "max": 150,
+   "step": 5,
+   "default": 100
+  },
+  {
+   "kind": "slider",
+   "key": "width",
+   "title": "胶囊宽度调整 (pt)",
+   "min": -200,
+   "max": 200,
+   "step": 1,
+   "default": 0
+  },
+  {
+   "kind": "slider",
+   "key": "height",
+   "title": "胶囊高度调整 (pt)",
+   "min": -24,
+   "max": 24,
+   "step": 0.5,
+   "default": 0
+  },
+  {
+   "kind": "slider",
+   "key": "capX",
+   "title": "胶囊水平偏移 (pt)",
+   "min": -24,
+   "max": 24,
+   "step": 0.5,
+   "default": 0
+  },
+  {
+   "kind": "slider",
+   "key": "capY",
+   "title": "胶囊垂直偏移 (pt)",
+   "min": -24,
+   "max": 24,
+   "step": 0.5,
+   "default": 0
+  },
+  {
+   "kind": "note",
+   "title": "水平正值向右，垂直正值向下。两种样式的缩放与位置分别保存。"
+  }
+ ],
+ "script": "// Lunora DuoIcon for jinsb. Geometry adapted from the 0.1.9 native renderer.\n(() => {\n  \"use strict\";\n  const View = cls(\"UIView\"), Label = cls(\"UILabel\"), Font = cls(\"UIFont\");\n  const Path = cls(\"UIBezierPath\"), Shape = cls(\"CAShapeLayer\"), Color = cls(\"UIColor\");\n  const tag = 0x4c4e4f52;\n  const rad = d => d * Math.PI / 180;\n  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));\n  function optional(read, fallback = null) {\n    try { const v = read(); return v == null ? fallback : v; } catch (_) { return fallback; }\n  }\n  function number(key, initial, min, max) {\n    const n = pref(key);\n    return n != null && Number.isFinite(+n) ? clamp(+n, min, max) : initial;\n  }\n  function settings() {\n    return { position: pref(\"percentage\") || \"右侧\", color: pref(\"color\") || \"自动\",\n      capsule:pref(\"style\")===\"胶囊\", capPct:!!(pref(\"capPct\") ?? true),\n      rows:[pref(\"row1\") || \"时间\",pref(\"row2\") || \"无\"].filter(v=>v!==\"无\"),\n      clock:pref(\"clock\") || \"HH:mm\", date:pref(\"date\") || \"MM.dd\", lunar:pref(\"lunar\") || \"月日\",\n      align:({\"左对齐\":0,\"右对齐\":2})[pref(\"align\")] ?? 1, invert:!!pref(\"invert\"), fit:!!(pref(\"autoFit\") ?? true),\n      font:number(\"font\",100,50,150)/100, textX:number(\"textX\",0,-12,12),\n      capScale:number(\"capScale\",100,50,150)/100, capX:number(\"capX\",0,-24,24), capY:number(\"capY\",0,-24,24),\n      width:number(\"width\",0,-200,200), height:number(\"height\",0,-24,24),\n      power: !!(pref(\"powerColors\") ?? true), clearTrack: !!pref(\"clearTrack\"), clearIdle: !!pref(\"clearIdle\"),\n      scale: number(\"scale\",100,50,150)/100, x: number(\"x\",0,-24,24), y: number(\"y\",0,-24,24),\n      network: number(\"network\",100,60,110)/100, stroke: number(\"stroke\",100,60,140)/100 };\n  }\n  let config = settings(), enabled = true;\n  const pad = n => String(n).padStart(2,\"0\");\n  let lunarKey=\"\", lunarText=\"\";\n  function lunarDate(now) {\n    const key=now.toDateString()+config.lunar;\n    if(key===lunarKey) return lunarText;\n    lunarKey=key;\n    lunarText=optional(()=>{\n      const fmt=new Intl.DateTimeFormat(\"zh-CN-u-ca-chinese\",{month:\"long\",day:\"numeric\"});\n      if(fmt.resolvedOptions().calendar!==\"chinese\") return \"—\";\n      const parts=fmt.formatToParts(now);\n      const month=parts.find(p=>p.type===\"month\").value;\n      // Apple ICU may already give \"初一\"; other engines return \"1\".\n      let day=parts.find(p=>p.type===\"day\").value;\n      const d=Number(day);\n      if(d>=1 && d<=30) day=d===10?\"初十\":d===20?\"二十\":d===30?\"三十\":\n        [\"初\",\"十\",\"廿\"][Math.floor(d/10)]+\"〇一二三四五六七八九\"[d%10];\n      return config.lunar===\"月\"?month:config.lunar===\"日\"?day:month+day;\n    },\"—\");\n    return lunarText;\n  }\n  function rowText(kind,now) {\n    if(kind===\"农历\") return lunarDate(now);\n    if(kind===\"时间\") {\n      const hour=now.getHours();\n      const tokens={HH:pad(hour),H:hour,h:hour%12||12,mm:pad(now.getMinutes()),ss:pad(now.getSeconds()),a:hour<12?\"上午\":\"下午\"};\n      return config.clock.replace(/HH|H|h|mm|ss|a/g,k=>tokens[k]);\n    }\n    const m=now.getMonth()+1,d=now.getDate(),week=\"日一二三四五六\"[now.getDay()];\n    const tokens={yyyy:now.getFullYear(),MMMM:[\"一\",\"二\",\"三\",\"四\",\"五\",\"六\",\"七\",\"八\",\"九\",\"十\",\"十一\",\"十二\"][m-1]+\"月\",\n      MM:pad(m),M:m,dd:pad(d),d,EEE:\"周\"+week,EEEE:\"星期\"+week};\n    return config.date.replace(/yyyy|MMMM|MM|M|dd|d|EEEE|EEE/g,k=>tokens[k]);\n  }\n  const nameOf = o => String(o.class().description());\n  const visible = o => !o.isHidden() && o.alpha() > 0.01;\n  const same = (a,b) => a === b || !!(a && b && a.isEqual_(b));\n  function isControlCenter(bar, win) {\n    if (/ControlCenter|CCUI/.test(nameOf(win))) return true;\n    let r = bar;\n    for (let i=0; i<16 && r; i++) {\n      if (/^CCUI|ControlCenter/.test(nameOf(r))) return true;\n      r = optional(() => r.nextResponder());\n    }\n    return false;\n  }\n\n  // Never substitute a full battery or a connected radio for missing data.\n  function snapshot(bar) {\n    const d = optional(() => bar.currentData()), a = optional(() => bar.currentAggregatedData());\n    const entry = key => optional(() => d.call(key)) || optional(() => a.call(key));\n    const battery = entry(\"mainBatteryEntry\");\n    if (!battery || !battery.isEnabled()) return null;\n    const capacity = battery.capacity();\n    if (capacity == null || !Number.isFinite(+capacity) || +capacity < 0 || +capacity > 100) return null;\n    const wifi = entry(\"wifiEntry\"), airplane = !!optional(() => entry(\"airplaneModeEntry\").isEnabled());\n    const status = optional(() => cls(\"UIDevice\").currentDevice().batteryState(),0);\n    const result = { pct:Math.round(+capacity), airplane, lines:[], network:\"\",\n      low:!!optional(() => battery.saverModeActive()) || !!optional(() => cls(\"NSProcessInfo\").processInfo().isLowPowerModeEnabled()),\n      charging:status===2 || status===3 || optional(() => battery.state())===1,\n      wifi:wifi && wifi.isEnabled() ? clamp(+wifi.displayValue(),0,3) : -1 };\n    if (!airplane) {\n      for (const key of [\"cellularEntry\",\"secondaryCellularEntry\"]) {\n        const line = entry(key);\n        if (line && line.isEnabled()) result.lines.push(clamp(+line.displayValue(),0,4));\n        else if (line && optional(() => line.showsSOSWhenDisabled())) result.network = \"SOS\";\n      }\n      if (result.lines.length) result.network = \"\";\n    }\n    return result;\n  }\n\n  // Match only glyphs this package replaces. Do not mask a whole right-hand\n  // region: VPN, location, recording and privacy indicators belong to iOS.\n  const service = /^(?:[2345]G(?:[+ᴀA]|\\s?(?:UW|UC))?|LTE\\+?|EDGE|E|GPRS|SOS|CDMA|1x|H\\+?)$/i;\n  function cluster(host, bounds, old) {\n    const out = { targets:[], battery:null, tint:null, network:\"\",reserved:0 };\n    const middle = bounds[0]+bounds[2]/2;\n    function visit(parent, depth) {\n      if (depth>10) return;\n      for (const child of parent.subviews() || []) {\n        if (child.tag()===tag) continue;\n        const name = nameOf(child);\n        const battery = /^(?:_?STUIStatusBar|_?UI)(?:Static)?BatteryView$/.test(name);\n        const radio = /^_?(?:STUI|UI)StatusBar(?:Wifi|Cellular|Signal|AirplaneMode)/i.test(name);\n        const text = /(?:StatusBar.*StringView|Label)$/.test(name);\n        if (config.capsule && /StatusBar.*(?:VPN|Privacy|Location|Recording)/i.test(name) && visible(child)) {\n          const r=child.convertRect_toView_(child.bounds(),host);\n          if(r && r[0]>middle && r[2]>0) out.reserved=Math.max(out.reserved,r[0]+r[2]+2);\n        }\n        if (!battery && !radio && !text) {\n          if (visible(child)) visit(child,depth+1);\n          continue;\n        }\n        const rect = child.convertRect_toView_(child.bounds(),host);\n        if (!rect || rect[2]<=0 || rect[3]<=0 || rect[0]+rect[2]/2<=middle || rect[0]>=bounds[0]+bounds[2]) continue;\n        if (child.alpha()<=.01 || (child.isHidden() && !old.some(v=>same(v,child)))) continue;\n        if (text && !battery && !radio) {\n          const str = String(optional(() => child.text(),\"\")).trim();\n          if (service.test(str)) out.network=str;\n          else if (!/^\\d{1,3}\\s*%$/.test(str)) continue;\n        }\n        if (battery && (!out.battery || rect[3]<out.battery[3])) out.battery=rect;\n        if (!out.tint && radio) out.tint=optional(() => child.activeColor());\n        if (!out.tint && text) out.tint=optional(() => child.textColor());\n        out.targets.push(child);\n      }\n    }\n    visit(host,0);\n    return out;\n  }\n\n  function placement(host, bar, bounds, battery, reserved) {\n    const [x,y,w,h]=bounds, [bx,by,bw,bh]=battery;\n    if (!(w>0 && h>0 && bh>0)) return null;\n    let left=x+w/2+2;\n    const island=optional(() => host.convertRect_fromView_(bar.avoidanceFrame(),bar));\n    if (island && island[2]>0 && island[3]>0 && island[0]<w*.75 && island[0]+island[2]<x+w)\n      left=Math.max(left,island[0]+island[2]+2);\n    const right=x+w-4, room=right-left;\n    if (config.capsule) {\n      const s=config.capScale, start=Math.max(left,reserved);\n      const end=Math.min(right,bx+bw+config.capX);\n      const width=Math.min(end-start,Math.max(54*s,76*s+config.width));\n      const height=Math.min(h-1,width*.55,clamp(24*s+config.height,17*s,40*s));\n      if (width>=54*s && height>=17*s) {\n        const py=clamp(by+bh/2-height/2+config.capY,y+.5,y+h-.5-height);\n        const cx=width/s-Math.max(15.5,height/s/2+2);\n        return {frame:[end-width,py,width,height],s,cx,capsule:true};\n      }\n    }\n    const s=Math.min(config.scale,(h-1)/24);\n    if (s<.5 || room<24*s) return null;\n    const side=config.position===\"左侧\" || config.position===\"右侧\";\n    const position=side && room<65*s ? \"隐藏\" : config.position;\n    const lead=position===\"左侧\"?41:0, trail=position===\"右侧\"?41:0;\n    const size=(lead+24+trail)*s, height=24*s;\n    // No native size override. Anchor to the battery's outside edge and\n    // reserve a fixed 100% field so digits changing never move the ring.\n    const px=clamp(bx+bw-size+config.x,left,right-size);\n    const py=clamp(by+bh/2-height/2+config.y,y+.5,y+h-.5-height);\n    return {frame:[px,py,size,height],s,position,cx:lead+12};\n  }\n\n  function draw(state, pose, ink, rows) {\n    const {s,cx,position}=pose, base=view([0,0,pose.frame[2],pose.frame[3]]);\n    const layer=base.layer(), cyBase=pose.capsule?pose.frame[3]/s/2+1:12;\n    const pt=(x,y)=>[(cx+x)*s,(cyBase+y)*s];\n    const idle=ink.colorWithAlphaComponent_(config.clearIdle?0:.22);\n    let power=ink;\n    if (config.power) {\n      if(state.low) power=Color.systemYellowColor();\n      else if(state.charging) power=Color.systemGreenColor();\n      else if(state.pct<=20) power=Color.systemRedColor();\n    }\n    function paint(p,c,width=0,from=0,to=1) {\n      const l=Shape.layer();\n      l.setPath_(p.CGPath());\n      if(width) {\n        l.setFillColor_(Color.clearColor().CGColor());\n        l.setStrokeColor_(c.CGColor()); l.setLineWidth_(width*s); l.setLineCap_(\"round\");\n      } else l.setFillColor_(c.CGColor());\n      if(from>0) l.setStrokeStart_(from);\n      if(to<1) l.setStrokeEnd_(to);\n      layer.addSublayer_(l);\n    }\n    function arc(center,r,a,b,c,width) {\n      if(b<=a) return;\n      paint(Path.bezierPathWithArcCenter_radius_startAngle_endAngle_clockwise_(center,r*s,rad(a),rad(b),true),c,width);\n    }\n    function label(text,x,y,w,h,size,color,align,weight,fit=true) {\n      const l=Label.alloc().initWithFrame_([x*s,y*s,w*s,h*s]);\n      l.setFont_(Font.systemFontOfSize_weight_(size*s,weight));\n      l.setText_(text);l.setTextColor_(color);l.setTextAlignment_(align);\n      l.setAdjustsFontSizeToFitWidth_(fit);l.setMinimumScaleFactor_(.35);\n      base.addSubview_(l);\n      return l;\n    }\n    const top=position===\"顶部\", pct=String(state.pct);\n    const gap=top?Math.asin(Math.min(1,(pct.length*2.1+2)/10.6))*180/Math.PI:0;\n    const wifiWidth=2*(5.6*Math.cos(rad(40))+.9)*1.08;\n    const stroke=wifiWidth*.14*config.stroke, inset=Math.max(0,stroke-2.2)*90/(Math.PI*10.6);\n    const half=120-gap-inset;\n    function orbit() {\n      function ring(amount,color) {\n        const span=2*half*amount;\n        if (!top) arc(pt(0,0),10.6,150+inset,150+inset+span,color,stroke);\n        else {\n          arc(pt(0,0),10.6,150+inset,150+inset+Math.min(half,span),color,stroke);\n          arc(pt(0,0),10.6,270+gap,270+gap+span-half,color,stroke);\n        }\n      }\n      if (!config.clearTrack) ring(1,ink.colorWithAlphaComponent_(.22));\n      ring(state.pct/100,power);\n      if(top) label(pct,cx-8,-1,16,9,7.2,power,1,.56);\n      if(position===\"左侧\") label(pct+\"%\",0,0,38,24,14,power,2,.3);\n      if(position===\"右侧\") label(pct+\"%\",cx+15,0,38,24,14,power,0,.3);\n      const dual=state.lines.length===2;\n      const dotRadius=Math.min(wifiWidth*.19/2,10.6*Math.sin(rad(dual?6.5:10))-.125)*config.stroke;\n      state.lines.forEach((bars,line)=>{\n        for(let i=0;i<4;i++) {\n          const angle=rad(dual?(line?82.5-13*i:97.5+13*i):120-20*i);\n          arc(pt(10.6*Math.cos(angle),10.6*Math.sin(angle)),dotRadius,0,360,i<bars?ink:idle,0);\n        }\n      });\n    }\n    function capsule() {\n      // Trace from bottom center. Stroke ranges use perimeter distance, so\n      // resizing preserves round ends and leaves separate slots for both SIMs.\n      const w=pose.frame[2]/s, h=pose.frame[3]/s, r=(h-6)/2;\n      const half=w/2-2-r, length=4*half+2*Math.PI*r;\n      const path=Path.bezierPath();\n      path.moveToPoint_([w*s/2,(h-2)*s]);\n      path.addLineToPoint_([(2+r)*s,(h-2)*s]);\n      path.addArcWithCenter_radius_startAngle_endAngle_clockwise_([(2+r)*s,cyBase*s],r*s,rad(90),rad(270),true);\n      path.addLineToPoint_([(w-2-r)*s,4*s]);\n      path.addArcWithCenter_radius_startAngle_endAngle_clockwise_([(w-2-r)*s,cyBase*s],r*s,rad(-90),rad(90),true);\n      path.closePath();\n      function segment(a,b,c) {\n        if(b>a) paint(path,c,stroke,a/length,b/length);\n      }\n      const gap=Math.max(3.2,stroke+1);\n      const lane=half+Math.PI*r/6;\n      const begin=state.lines.length===2?lane+gap:0;\n      const end=length-(state.lines.length?lane+gap:0);\n      const topCenter=length/2+cx-w/2;\n      const ranges=config.capPct?[[begin,topCenter-10],[topCenter+10,end]]:[[begin,end]];\n      let charge=ranges.reduce((sum,[a,b])=>sum+b-a,0)*state.pct/100;\n      for(const [a,b] of ranges) {\n        if(!config.clearTrack) segment(a,b,ink.colorWithAlphaComponent_(.22));\n        segment(a,Math.min(a+charge,b),power);\n        charge=Math.max(0,charge-(b-a));\n      }\n      state.lines.forEach((bars,line)=>{\n        const left=state.lines.length===2 && line===0;\n        const part=(lane-gap*3-2)/4;\n        for(let i=0;i<4;i++) {\n          const d=lane-i*(part+gap);\n          segment(left?d-part:length-d,left?d:length-d+part,i<bars?ink:idle);\n        }\n      });\n      function inverted(l) {\n        if(!config.invert) return;\n        optional(()=>{l.layer().setCompositingFilter_(\"differenceBlendMode\");l.setTextColor_(Color.whiteColor());});\n      }\n      if(config.capPct) inverted(label(pct,cx-8,0,16,8,7,power,1,.56));\n      const rowHeight=(h-9)/config.rows.length;\n      const pad=Math.max(6,r*.45+2);\n      const right=cx-10, offset=clamp(config.textX/s,-(right-pad)/2,(right-pad)/2);\n      const now=new Date();\n      config.rows.forEach((kind,i)=>{\n        const text=rowText(kind,now), size=Math.min(rowHeight*.92,config.rows.length>1?10:14)*config.font;\n        const l=label(text,pad+Math.max(0,offset),5.5+i*rowHeight,right-pad-Math.abs(offset),\n          rowHeight,size,ink,config.align,.3,config.fit);\n        inverted(l);\n        rows.push({kind,label:l,text});\n      });\n    }\n    if(pose.capsule) capsule();else orbit();\n    function symbol(name,size,dy) {\n      const img=cls(\"UIImage\").systemImageNamed_(name);\n      if(!img) return;\n      const iv=cls(\"UIImageView\").alloc().initWithImage_(img);\n      iv.setFrame_([(cx-size/2)*s,(cyBase+dy-size/2)*s,size*s,size*s]);\n      iv.setTintColor_(ink);iv.setContentMode_(1);base.addSubview_(iv);\n    }\n    const k=pose.capsule?Math.min(.98,(pose.frame[3]/s-(config.capPct?13:9))/13,.8*config.network):config.network;\n    if (state.wifi>=0) {\n      const fit=18*k/wifiWidth;\n      const radius=(18*k-1.8*fit)/(2*Math.cos(rad(40)));\n      const cy=(radius+.9*fit-1.025*1.08*fit)/2+(top?1:0);\n      arc(pt(0,cy),radius,-140,-40,state.wifi>=3?ink:idle,1.8*fit);\n      arc(pt(0,cy),radius*3.1/5.6,-140,-40,state.wifi>=2?ink:idle,1.8*fit);\n      const tip=Path.bezierPath(), f=(x,y)=>pt(x*fit*1.08,cy+y*fit*1.08);\n      tip.moveToPoint_(f(-1.4,-.95));\n      tip.addCurveToPoint_controlPoint1_controlPoint2_(f(1.4,-.95),f(-1,-1.7),f(1,-1.7));\n      tip.addCurveToPoint_controlPoint1_controlPoint2_(f(1.15,.05),f(1.65,-.55),f(1.45,-.2));\n      tip.addLineToPoint_(f(.4,.85));tip.addQuadCurveToPoint_controlPoint_(f(-.4,.85),f(0,1.2));\n      tip.addLineToPoint_(f(-1.15,.05));\n      tip.addCurveToPoint_controlPoint1_controlPoint2_(f(-1.4,-.95),f(-1.45,-.2),f(-1.65,-.55));\n      tip.closePath();paint(tip,state.wifi>0?ink:idle);\n      if(state.airplane) symbol(\"airplane\",5.5,pose.capsule?pose.frame[3]/s/2-3:8.7);\n    } else if (state.airplane) symbol(\"airplane\",13*k,0);\n    else if (state.network) label(state.network,cx-9*k,pose.capsule?cyBase-8*k:(top?6:4),18*k,pose.capsule?16*k:16,14*k,ink,1,.3);\n    else symbol(state.lines.length ? \"antenna.radiowaves.left.and.right\" : \"xmark\",12*k,0);\n    return base;\n  }\n  function view(frame) {\n    const v=View.alloc().initWithFrame_(frame);\n    v.setUserInteractionEnabled_(false);\n    return v;\n  }\n  function networkName(bar) {\n    const items=optional(() => bar.items(),{});\n    const data=optional(() => bar.currentData()) || optional(() => bar.currentAggregatedData());\n    for(const item of Object.values(items)) {\n      if(!item || !/Cellular.*Item/.test(nameOf(item))) continue;\n      const key=optional(() => item.cellularDataEntryKey());\n      if(key!==\"cellularEntry\" && key!==\"secondaryCellularEntry\") continue;\n      const line=optional(() => data.call(key));\n      if(!line || !line.isEnabled()) continue;\n      const type=String(optional(() => item.call(\"_stringForCellularType:\",line.type()),\"\"));\n      if(service.test(type)) return type;\n    }\n    return \"\";\n  }\n\n  // Proxies may be new JS objects on every call. Use UIKit identity, and\n  // keep references only for bars present in the most recent refresh.\n  const active=[];\n  // Update just the visible labels on wall-clock boundaries, even when\n  // SpringBoard does not relayout. Never rebuild the shell on a clock tick.\n  let clockGeneration=0,clockPending=false;\n  function syncClock() {\n    if(clockPending || !enabled || !active.some(slot=>slot.rows.length)) return;\n    const interval=config.rows.includes(\"时间\") && config.clock.includes(\"ss\") ? 1000 : 60000;\n    const token=clockGeneration;\n    clockPending=true;\n    after((interval-Date.now()%interval+20)/1000,()=>{\n      if(token!==clockGeneration) return;\n      clockPending=false;\n      const now=new Date();\n      for(const slot of active) for(const row of slot.rows) {\n        const text=rowText(row.kind,now);\n        if(text!==row.text) {row.label.setText_(text);row.text=text;}\n      }\n      syncClock();\n    });\n  }\n  function release(slot) {\n    slot.masked.forEach(v=>optional(() => v.setHidden_(false)));\n    slot.masked=[];\n    if(slot.root) optional(() => slot.root.removeFromSuperview());\n    slot.root=null;slot.key=null;slot.rows=[];\n  }\n  function update(bar,slot) {\n    const win=bar.window();\n    if (!win || !visible(bar) || !visible(win) || isControlCenter(bar,win)) return release(slot);\n    const state=snapshot(bar);\n    if(!state) return release(slot);\n    const host=optional(() => bar.foregroundView()) || bar;\n    if(slot.root && !same(slot.root.superview(),host)) release(slot);\n    const bounds=host.bounds();\n    const group=cluster(host,bounds,slot.masked);\n    if(!group.battery) return release(slot);\n    const pose=placement(host,bar,bounds,group.battery,group.reserved);\n    if(!pose) return release(slot);\n    if(state.wifi<0 && !state.airplane)\n      state.network=group.network || state.network || optional(()=>networkName(bar),\"\");\n    const ink=config.color===\"黑色\"?Color.blackColor():config.color===\"白色\"?Color.whiteColor():\n      optional(()=>bar.styleAttributes().imageTintColor()) || group.tint ||\n      optional(()=>bar.styleAttributes().foregroundColor()) || Color.labelColor();\n    const key=JSON.stringify([state,pose.s,pose.position,pose.frame.slice(2),String(ink.description()),config]);\n    if(!slot.root) {\n      const stale=host.viewWithTag_(tag);\n      if(stale) stale.removeFromSuperview();\n      const root=view(pose.frame);\n      root.setTag_(tag);\n      whenGone(root,\"setHidden:\",1);\n      slot.root=root;\n    }\n    const root=slot.root;\n    if(slot.key!==key) {\n      const rows=[],next=draw(state,pose,ink,rows);\n      for(const old of root.subviews() || []) old.removeFromSuperview();\n      root.addSubview_(next);\n      slot.key=key;slot.rows=rows;\n    }\n    if(!root.superview()) host.addSubview_(root);\n    if(root.frame().some((v,i)=>Math.abs(v-pose.frame[i])>.01)) root.setFrame_(pose.frame);\n    if(root.isHidden()) root.setHidden_(false);\n    // Only suppress the native views after replacement artwork exists.\n    for(const old of slot.masked) {\n      if(!group.targets.some(v=>same(old,v))) optional(()=>old.setHidden_(false));\n    }\n    const previous=slot.masked;\n    slot.masked=group.targets;\n    for(const v of group.targets) {\n      if(!previous.some(old=>same(v,old))) whenGone(v,\"setHidden:\",0);\n      if(!v.isHidden()) v.setHidden_(true);\n    }\n  }\n  let warned=false;\n  function refresh() {\n    if(!enabled) return;\n    const bars=views(\"STUIStatusBar\") || [];\n    for(const slot of active) slot.seen=false;\n    for(const bar of bars) {\n      let slot=active.find(o=>same(o.bar,bar));\n      if(!slot) {slot={bar,masked:[],root:null,key:null,rows:[]};active.push(slot);}\n      slot.seen=true;\n      try {update(bar,slot);}\n      catch(error) {\n        release(slot);\n        if(!warned) {log(\"DuoIcon: \"+String(error));warned=true;}\n      }\n    }\n    for(let i=active.length-1;i>=0;i--) {\n      if(!active[i].seen) {release(active[i]);active.splice(i,1);}\n    }\n    syncClock();\n  }\n  let pending=false;\n  function schedule() {\n    if(pending || !enabled) return;\n    pending=true;\n    after(.05,()=>{pending=false;refresh();});\n  }\n  onPrefs(()=>{clockGeneration++;clockPending=false;config=settings();schedule();});\n  onSwitch(on=>{\n    clockGeneration++;clockPending=false;\n    enabled=!!on;pending=false;\n    if(!enabled) {active.forEach(release);active.length=0;}\n    else {config=settings();schedule();}\n  });\n  hook(\"STUIStatusBar\",\"layoutSubviews\",(bar,original)=>{original();schedule();});\n  every(5,schedule);\n  schedule();\n})();\n"
+}
